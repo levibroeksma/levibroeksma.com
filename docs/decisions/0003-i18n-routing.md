@@ -1,6 +1,6 @@
 # 0003. Prefixed locales with a country-based root redirect
 
-- **Status:** Proposed (awaiting Levi's confirmation)
+- **Status:** Accepted
 - **Date:** 2026-12-02
 
 ## Context
