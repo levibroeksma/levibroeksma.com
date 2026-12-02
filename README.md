@@ -22,3 +22,17 @@ Planning. The architecture is documented, and the implementation hasn't started 
 ## Development
 
 Setup and commands will be added once the project is scaffolded. The planned tools are Node LTS and pnpm.
+
+Use the commit message template:
+
+```sh
+git config commit.template .gitmessage
+```
+
+## Workflow
+
+- Branches are named `<type>/<short-description>`, for example `feat/contact-form`.
+- PR titles follow [Conventional Commits](https://www.conventionalcommits.org). PRs are squash-merged, so the title becomes the commit on `main`.
+- [release-please](https://github.com/googleapis/release-please) keeps a Release PR open. Merging it publishes a GitHub Release and deploys the site.
+
+See [ADR 0008](docs/decisions/0008-versioning-and-releases.md), [ADR 0009](docs/decisions/0009-git-workflow.md) and [ADR 0010](docs/decisions/0010-ci-and-automation.md).

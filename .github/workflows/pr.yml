@@ -1,0 +1,60 @@
+name: Pull request
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr-title:
+    name: PR title
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    steps:
+      - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            perf
+            refactor
+            docs
+            style
+            test
+            build
+            ci
+            chore
+            revert
+          subjectPattern: ^(?![A-Z]).+[^.]$
+          subjectPatternError: |
+            The summary "{subject}" in "{title}" must start with a lowercase letter and must not end with a period.
+
+  branch-name:
+    name: Branch name
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch name
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          pattern='^(feat|fix|perf|refactor|docs|style|test|build|ci|chore|revert)/[a-z0-9]+(-[a-z0-9]+)*$'
+          if [[ "$BRANCH" =~ ^dependabot/ || "$BRANCH" =~ ^release-please-- ]]; then
+            echo "Automation branch '$BRANCH' is exempt."
+            exit 0
+          fi
+          if [[ "$BRANCH" =~ $pattern ]]; then
+            echo "Branch name '$BRANCH' is valid."
+            exit 0
+          fi
+          echo "::error::Branch '$BRANCH' must be '<type>/<short-kebab-description>', for example 'feat/contact-form' or 'fix/12-nl-date-format'. See docs/decisions/0009-git-workflow.md."
+          exit 1

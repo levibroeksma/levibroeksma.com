@@ -44,9 +44,43 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 
 ### Workflow
 
-- Before considering work done, run the typecheck, lint, tests, and build. The commands will be added here once the project is scaffolded.
-- Use small, focused commits with messages that explain why.
-- Work on a branch and open a pull request. Don't push to `main`.
+- Before considering work done, run `pnpm check` (typecheck, lint, tests, build). The command is added when the project is scaffolded.
+- Never push to `main`. All changes go through a pull request.
+- **Only Levi merges.** Never merge a PR, never enable auto-merge, and never merge or edit the Release PR.
+
+### Branches
+
+- Name every branch `<type>/<short-kebab-description>`, optionally with an issue number: `feat/contact-form`, `fix/12-nl-date-format`, `docs/adr-preview-deploys`.
+- `<type>` is one of the Conventional Commit types below. Lowercase letters, digits and hyphens only.
+- Don't use tool-generated names such as `claude/…`. If your environment suggests or checks out such a branch, create a correctly named branch from the latest `main` instead and push that. This rule is Levi's standing permission to do so.
+- A `Branch name` check fails the PR otherwise. See [ADR 0009](docs/decisions/0009-git-workflow.md).
+
+### Commits, PR titles and versions
+
+- PRs are squash-merged, so **the PR title becomes the commit on `main`** and decides the next version. It must be a Conventional Commit: `type(scope): summary`, with an imperative, lowercase summary and no trailing period. A `PR title` check enforces it.
+- Types and their effect on the version (see [ADR 0008](docs/decisions/0008-versioning-and-releases.md)):
+
+  | Type | Use for | Version |
+  | ---- | ------- | ------- |
+  | `feat` | New section, feature, content type or project case study | minor |
+  | `fix` | Bug fixes, content corrections and updates | patch |
+  | `perf` | Performance improvements | patch |
+  | `refactor`, `style`, `test`, `docs`, `build`, `ci`, `chore` | Everything that doesn't change what visitors get | none |
+  | `revert` | Reverting an earlier change | patch |
+
+- Mark breaking changes (redesign, changed URLs) with `!`: `feat(i18n)!: rename /en/work to /en/projects`.
+- Common scopes: `content`, `i18n`, `cv`, `contact`, `worker`, `design`, `deps`.
+- Write branch commits in the same format (`.gitmessage`), small and focused, with a body that explains why.
+- Fill in the PR body from `.github/pull_request_template.md`, and link the issue with `Closes #N`.
+- Never edit `version` in `package.json`, `.release-please-manifest.json`, `CHANGELOG.md` or tags. release-please owns them. To force a version, add a `Release-As: x.y.z` line to the PR body.
+- Production deploys only happen when Levi merges the Release PR.
+
+### CI and automation
+
+- Required checks: `PR title`, `Branch name`, and the `CI` job once it exists. Fix failures; never skip or disable a check or test to get green.
+- Pin third-party GitHub Actions to a full commit SHA with the version in a comment, and give workflows least-privilege `permissions`.
+- Dependabot opens grouped update PRs on Mondays. Don't merge them; Levi does.
+- When a ruleset or workflow job name changes, update `.github/rulesets/main.json` and the docs in the same PR.
 
 ## Commands
 
