@@ -3,6 +3,7 @@
 The design system grows component by component. Each part starts as an approved design and only then becomes code (see [ADR 0012](decisions/0012-design-system-foundations.md)).
 
 - **Source:** the "Blended portrait" menu bar and hero, approved by Levi on 2026-12-03. The mockup (desktop light and dark, phone light and dark, phone menu open) is a private artifact because it contains Levi's photo; it is not in this public repository.
+- **Source:** the "Sticky split" about section, approved by Levi on 2026-12-03 (private mockup artifact, desktop and phone in both themes).
 - **Code:** tokens in [`src/styles/tokens.css`](../src/styles/tokens.css), globals in [`src/styles/global.css`](../src/styles/global.css). Components use scoped `<style>` blocks built on these tokens.
 - **Status:** tokens and fonts are in place. The components below are specified, not built yet.
 
@@ -18,19 +19,24 @@ The design system grows component by component. Each part starts as an approved 
 
 All colours are tokens. Values are `light / dark`.
 
-| Token                  | Light                 | Dark                   | Use                                    |
-| ---------------------- | --------------------- | ---------------------- | -------------------------------------- |
-| `--color-bg`           | `#eef2f9`             | `#050a18`              | Page background, outer edges           |
-| `--color-surface`      | `#e2e9f6`             | `#081129`              | Hero and section background            |
-| `--color-ink`          | `#0b1530`             | `#eaf0ff`              | Headings and primary text              |
-| `--color-ink-muted`    | `#4f5c7a`             | `#93a1c4`              | Body copy, inactive links, labels      |
-| `--color-accent`       | `#2658f0`             | `#4d7cff`              | Accent text, italic name, active state |
-| `--color-accent-fill`  | `#2658f0`             | `#3d6af0`              | Solid button and icon-button fill      |
-| `--color-on-accent`    | `#fff`                | `#fff`                 | Text on `--color-accent-fill`          |
-| `--color-glass`        | white 55%             | `rgb(30 52 120)` 38%   | Glass surfaces (pills, tags)           |
-| `--color-glass-border` | `#2658f0` 22%         | `rgb(130 165 255)` 28% | Glass outlines, outlined numbers       |
-| `--color-thread`       | `#2658f0` 35%         | `rgb(120 155 255)` 50% | Threads that tags and buttons hang on  |
-| `--color-glow`         | accent 30% in surface | accent 30% in surface  | Centre of the radial glow              |
+| Token                        | Light                 | Dark                   | Use                                    |
+| ---------------------------- | --------------------- | ---------------------- | -------------------------------------- |
+| `--color-bg`                 | `#eef2f9`             | `#050a18`              | Page background, outer edges           |
+| `--color-surface`            | `#e2e9f6`             | `#081129`              | Hero and section background            |
+| `--color-ink`                | `#0b1530`             | `#eaf0ff`              | Headings and primary text              |
+| `--color-ink-muted`          | `#4f5c7a`             | `#93a1c4`              | Body copy, inactive links, labels      |
+| `--color-accent`             | `#2658f0`             | `#4d7cff`              | Accent text, italic name, active state |
+| `--color-accent-fill`        | `#2658f0`             | `#3d6af0`              | Solid button and icon-button fill      |
+| `--color-on-accent`          | `#fff`                | `#fff`                 | Text on `--color-accent-fill`          |
+| `--color-glass`              | white 55%             | `rgb(30 52 120)` 38%   | Glass surfaces (pills, tags)           |
+| `--color-glass-border`       | `#2658f0` 22%         | `rgb(130 165 255)` 28% | Glass outlines, outlined numbers       |
+| `--color-thread`             | `#2658f0` 35%         | `rgb(120 155 255)` 50% | Threads that tags and buttons hang on  |
+| `--color-glow`               | accent 30% in surface | accent 30% in surface  | Centre of the radial glow              |
+| `--color-card`               | `#d6e0f2`             | `#0c1838`              | Top of a card's gradient (to surface)  |
+| `--color-card-border-active` | accent 55%            | accent 55%             | Border of the highlighted card         |
+| `--color-number`             | accent 13%            | accent 13%             | Faint cropped numbers                  |
+| `--color-number-active`      | accent 30%            | accent 30%             | Cropped number in the highlighted card |
+| `--color-ring`               | accent 20%            | accent 20%             | Circle line shared by stacked cards    |
 
 ### Contrast (WCAG 2.2 AA)
 
@@ -42,11 +48,15 @@ All colours are tokens. Values are `light / dark`.
 | Accent on bg             | 5.01  | 5.31  |
 | Accent on surface        | 4.61  | 5.03  |
 | On-accent on accent-fill | 5.62  | 4.65  |
+| Ink on card              | 13.57 | 15.30 |
+| Muted on card            | 5.03  | 6.76  |
+| Accent on card           | 4.23  | 4.69  |
 
 Rules that follow from this:
 
 - Accent text passes AA on both `--color-bg` and `--color-surface` in both themes, at any size.
 - Text never sits on the centre of the glow. The glow is behind the photo; text stays on the plain surface.
+- On `--color-card`, light accent is 4.23: accent text inside cards is only used at 24px or larger (card titles), where 3:1 is enough.
 - White text on the dark `--color-accent` (`#4d7cff`) is 3.72, which fails, so solid fills use `--color-accent-fill`.
 - The light accent is `#2658f0`, slightly darker than the mockup's `#2a5bf0`, which was 4.47:1 on `--color-surface` and failed AA for small text.
 
@@ -62,16 +72,19 @@ These two are the only deliberate changes from the approved mockup; both are bar
 
 All three are self-hosted via Fontsource. No font CDN.
 
-| Token             | Value                                 | Use                        |
-| ----------------- | ------------------------------------- | -------------------------- |
-| `--text-hero`     | `clamp(3.25rem, …, 6rem)` (52 → 96px) | Hero name                  |
-| `--text-menu`     | `4rem` (64px)                         | Phone menu links           |
-| `--text-lead`     | `clamp(1rem, …, 1.125rem)`            | Hero intro                 |
-| `--text-body`     | `1rem`                                | Body copy                  |
-| `--text-button`   | `0.9375rem` (15px)                    | Buttons, role label        |
-| `--text-label`    | `0.8125rem` (13px)                    | Navigation, tags, switches |
-| `--leading-tight` | `0.95`                                | Display type               |
-| `--leading-body`  | `1.55`                                | Running text               |
+| Token               | Value                                         | Use                        |
+| ------------------- | --------------------------------------------- | -------------------------- |
+| `--text-hero`       | `clamp(3.25rem, …, 6rem)` (52 → 96px)         | Hero name                  |
+| `--text-menu`       | `4rem` (64px)                                 | Phone menu links           |
+| `--text-lead`       | `clamp(1rem, …, 1.125rem)`                    | Hero intro                 |
+| `--text-body`       | `1rem`                                        | Body copy                  |
+| `--text-button`     | `0.9375rem` (15px)                            | Buttons, role label        |
+| `--text-label`      | `0.8125rem` (13px)                            | Navigation, tags, switches |
+| `--text-statement`  | `clamp(3.125rem, …, 4.75rem)` (50 → 76px)     | About statement            |
+| `--text-card-title` | `clamp(1.5625rem, …, 2rem)` (25 → 32px)       | Card titles                |
+| `--text-number`     | `clamp(7.875rem, …, 10.625rem)` (126 → 170px) | Cropped card numbers       |
+| `--leading-tight`   | `0.95`                                        | Display type               |
+| `--leading-body`    | `1.55`                                        | Running text               |
 
 Display type uses `--tracking-display` (`-0.02em`). Navigation links are lowercase mono; phone menu links use capitals in the italic serif.
 
@@ -90,6 +103,9 @@ Display type uses `--tracking-display` (`-0.02em`). Navigation links are lowerca
 - **Photo fade:** a frameless cut-out with a vertical mask, solid until 70% and transparent at the bottom, so it blends into the section. Slightly desaturated (`saturate(0.85)`, plus `brightness(0.95)` in dark mode).
 - **Outlined number:** very large Outfit 800 with a transparent fill and a 1px `--color-glass-border` stroke, cropped off the section edge. Decorative only (`aria-hidden`).
 - **Accent shadow:** `--shadow-accent` under solid accent buttons.
+- **Card:** `--radius-sheet`, gradient from `--color-card` (top left) to `--color-surface`, `--border-hairline` solid `--color-glass-border`. The highlighted card swaps to `--color-card-border-active` and `--shadow-card-active`.
+- **Cropped number:** Outfit 800 at `--text-number`, letter-spacing `-0.06em`, filled with `--color-number`, placed at `left: -0.24em` so about 55% of the leading 0 shows. Unlike the hero's outlined "5+", it has a fill and no stroke. Decorative (`aria-hidden`).
+- **Shared ring:** one circle drawn through several stacked cards, visible inside the cards but not in the gaps: a 2px `--color-ring` line, no fill. Each card draws its own slice with the same centre (positioned per card, clipped by the card's `overflow: hidden`). It stays clear of the cropped numbers.
 
 ## Components
 
@@ -142,6 +158,17 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - Photo on the right with the photo fade and the glow behind it; StackTags in two layers around it; FollowRail in between; outlined "5+" cropped off the bottom-left.
 - Phone: photo centred at the top, text block below it, no FollowRail or outlined number.
 
+### AboutSection ("Sticky split")
+
+- First section below the hero, on the plain `--color-bg` with a soft radial glow at the top left behind the statement. Two columns on desktop (gap about 80px), padding 96px × `--gutter`.
+- **Left column, sticky** (`position: sticky`, top about 96px): kicker in mono accent ("// over mij" / "// about me"), the statement in `--font-display` `--text-statement` (line-height 1.02, max 12ch) with one phrase in italic accent, the intro in `--text-lead` muted (career: design since 2016, frontend since 2018, full stack since 2021), and a glass Button "Lees mijn cv" / "Read my CV".
+- **Statement:** one of several lines, picked at random on each page load (server-rendered default, swapped on the client; no timed rotation). Lines live in content, per language.
+- **Right column:** three equal cards (`grid-auto-rows: 1fr`, gap 18px), each with a cropped number 01–03, a title in `--font-display` `--text-card-title` on one line (`white-space: nowrap`, with an italic accent phrase) and a body in `--text-body` muted of about two lines. Copy is chosen so every title fits one line at 390px.
+- The card currently in view is highlighted (active border, shadow and `--color-number-active`); the first card is highlighted by default. With `prefers-reduced-motion` the highlight changes without transition.
+- A shared ring runs through the three cards, centred right of the numbers.
+- **Phone:** one column, not sticky: kicker, statement (50px), intro, then the cards; the CV button is hidden here because the hero already has it. Card padding leaves room for the larger numbers.
+- Semantics: a `<section>` with the statement as its `<h2>`; cards are an ordered list with `<h3>` titles.
+
 ## Accessibility
 
 - Contrast as above; checked by axe in e2e tests for every page in both languages.
@@ -153,4 +180,4 @@ Specified from the approved design. Built one by one in later PRs, each with its
 
 - Motion: no animations or transitions are designed yet.
 - Theme toggle: the theme follows the system setting; a manual toggle is not designed.
-- Everything below the hero: sections, cards, CV, project pages, footer and the contact form.
+- Everything below the about section: experience, stack, project tiles, CV page, project pages, footer and the contact form.
