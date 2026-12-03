@@ -21,7 +21,7 @@
         { "type": "test", "section": "Tests" },
         { "type": "build", "section": "Build" },
         { "type": "ci", "section": "CI" },
-        { "type": "chore", "section": "Chores" }
+        { "type": "chore", "section": "Chores", "hidden": true }
       ]
     }
   }

@@ -68,13 +68,14 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 - PRs are squash-merged, so **the PR title becomes the commit on `main`** and decides the next version. It must be a Conventional Commit: `type(scope): summary`, with an imperative, lowercase summary and no trailing period. A `PR title` check enforces it.
 - Types (see [ADR 0009](docs/decisions/0009-git-workflow.md)):
 
-  | Type                                                        | Use for                                                  |
-  | ----------------------------------------------------------- | -------------------------------------------------------- |
-  | `feat`                                                      | New section, feature, content type or project case study |
-  | `fix`                                                       | Bug fixes, content corrections and updates               |
-  | `perf`                                                      | Performance improvements                                 |
-  | `refactor`, `style`, `test`, `docs`, `build`, `ci`, `chore` | Everything that doesn't change what visitors get         |
-  | `revert`                                                    | Reverting an earlier change                              |
+  | Type                                               | Use for                                                  |
+  | -------------------------------------------------- | -------------------------------------------------------- |
+  | `feat`                                             | New section, feature, content type or project case study |
+  | `fix`                                              | Bug fixes, content corrections and updates               |
+  | `perf`                                             | Performance improvements                                 |
+  | `refactor`, `style`, `test`, `docs`, `build`, `ci` | Everything that doesn't change what visitors get         |
+  | `chore`                                            | Only when the answer is "other: no raise" (see below)    |
+  | `revert`                                           | Reverting an earlier change                              |
 
 - Mark breaking changes (redesign, changed URLs) with `!`: `feat(i18n)!: rename /en/work to /en/projects`.
 - Common scopes: `content`, `i18n`, `cv`, `contact`, `worker`, `design`, `deps`.
@@ -90,16 +91,16 @@ Every merged PR raises the version ([ADR 0013](docs/decisions/0013-version-bump-
 2. Ask one question with exactly four options: **major**, **minor**, **patch** and **other**. Mark the suggestion as recommended and include its reason. Use your environment's question tool (a decision card or `AskUserQuestion`); otherwise ask in plain text. The person's answer overrules the suggestion.
 3. Apply the answer:
 
-   | Answer | PR title                                 | Extra                                                                                    |
-   | ------ | ---------------------------------------- | ---------------------------------------------------------------------------------------- |
-   | major  | `!` after the type or scope (`feat!: …`) | Explain what breaks in the PR body                                                       |
-   | minor  | type `feat`                              |                                                                                          |
-   | patch  | any type except `feat`, without `!`      |                                                                                          |
-   | other  | any type                                 | Ask for the exact version. Add `Release-As: x.y.z` to the PR body and as a commit footer |
+   | Answer | PR title                                        | Extra                                                                                                                                                                   |
+   | ------ | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | major  | `!` after the type or scope (`feat!: …`)        | Explain what breaks in the PR body                                                                                                                                      |
+   | minor  | type `feat`                                     |                                                                                                                                                                         |
+   | patch  | any type except `feat` and `chore`, without `!` |                                                                                                                                                                         |
+   | other  | any type, or `chore` for no raise               | Ask a follow-up: an exact version, or no raise. For an exact version, add `Release-As: x.y.z` to the PR body and as a commit footer. For no raise, use the `chore` type |
 
 4. Fill in the `Version:` line of the PR template, for example `Version: minor (suggested: patch)`. The `PR title` check fails if it doesn't match the title.
 
-If the answer doesn't fit the type that describes the change (minor for a docs-only PR, for example), say so and offer "other" with an exact version rather than mislabelling the change.
+If the answer doesn't fit the type that describes the change (minor for a docs-only PR, for example), say so and offer "other" with an exact version rather than mislabelling the change. Never use `chore` unless the answer was "other: no raise".
 
 - Production deploys only happen when Levi merges the Release PR.
 

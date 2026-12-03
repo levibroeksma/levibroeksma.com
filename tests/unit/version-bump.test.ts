@@ -12,7 +12,8 @@ describe("bumpFromTitle", () => {
     expect(bumpFromTitle("feat!: redesign the site")).toBe("major");
     expect(bumpFromTitle("fix(i18n)!: rename /en/work")).toBe("major");
     expect(bumpFromTitle("docs: explain releases")).toBe("patch");
-    expect(bumpFromTitle("chore(deps): bump astro")).toBe("patch");
+    expect(bumpFromTitle("ci: pin actions")).toBe("patch");
+    expect(bumpFromTitle("chore(deps): bump astro")).toBe("none");
     expect(bumpFromTitle("Not conventional")).toBeNull();
   });
 });
@@ -73,6 +74,13 @@ describe("checkPullRequest", () => {
     expect(checkPullRequest({ ...pr, body: "Version: other" })).toHaveLength(1);
     expect(checkPullRequest({ ...pr, body: "Version: other\nRelease-As: 1.0.0" })).toEqual([]);
     expect(checkPullRequest({ ...pr, body: "Version: patch\nRelease-As: 1.0.0" })).toHaveLength(1);
+  });
+
+  it("allows other without Release-As only for a chore title (no raise)", () => {
+    expect(checkPullRequest({ ...pr, title: "chore: tidy", body: "Version: other" })).toEqual([]);
+    expect(checkPullRequest({ ...pr, title: "chore: tidy", body: "Version: patch" })).toHaveLength(
+      1,
+    );
   });
 
   it("skips Dependabot and Release PRs", () => {

@@ -7,8 +7,9 @@ Version: <!-- major | minor | patch | other --> (suggested: <!-- from `pnpm bump
 
 <!--
 Every merged PR raises the version (ADR 0013). The title must match the choice:
-major = `!` after the type, minor = `feat`, patch = any other type.
-other = an exact version: add a `Release-As: x.y.z` line here and as a footer of a branch commit.
+major = `!` after the type, minor = `feat`, patch = any other type except `chore`.
+other = an exact version (add a `Release-As: x.y.z` line here and as a footer of a branch commit),
+or no raise (use the `chore` type).
 -->
 
 ## What and why

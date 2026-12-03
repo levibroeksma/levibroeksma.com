@@ -11,20 +11,21 @@ The repository squash-merges with the branch's commit messages as the commit bod
 
 ## Decision
 
-- **Every merged PR raises the version.** All changelog sections are visible in `release-please-config.json`, so `docs`, `chore`, `ci` and the other types also produce a release.
+- **Every merged PR raises the version, unless the author explicitly chooses no raise.** All changelog sections except `chore` are visible in `release-please-config.json`, so `docs`, `ci` and the other types also produce a release. `chore` stays hidden and is reserved for "no raise".
 - **Before opening a PR, the author is asked: major, minor, patch or other.** `pnpm bump:suggest` suggests one from the branch's commits and files, with a reason and the resulting versions. The suggestion is marked as recommended; the person can overrule it. Agents ask and wait for the answer before opening the PR (AGENTS.md).
 - **The PR title carries the choice to release-please:**
 
-  | Choice | Title                                     | Result               |
-  | ------ | ----------------------------------------- | -------------------- |
-  | major  | `!` after the type or scope (`feat!: …`)  | `x.0.0`              |
-  | minor  | `feat`                                    | `0.x.0`              |
-  | patch  | any other type                            | `0.0.x`              |
-  | other  | any type, plus a `Release-As: x.y.z` line | exactly that version |
+  | Choice               | Title                                     | Result                      |
+  | -------------------- | ----------------------------------------- | --------------------------- |
+  | major                | `!` after the type or scope (`feat!: …`)  | `x.0.0`                     |
+  | minor                | `feat`                                    | `0.x.0`                     |
+  | patch                | any other type except `chore`             | `0.0.x`                     |
+  | other: exact version | any type, plus a `Release-As: x.y.z` line | exactly that version        |
+  | other: no raise      | `chore`                                   | ships with the next release |
 
 - `bump-minor-pre-major` is `false`, so a major before launch goes to `1.0.0`. `1.0.0` comes with the first production deploy, so the first major is the launch.
-- "Other" sets an exact version, for example `1.0.0` at launch or a jump to a chosen number. Because every merge must raise the version, there is no "no release" option. The `Release-As:` line goes in the PR body and as a footer of a branch commit, so it reaches `main` whatever the squash setting is.
-- **The PR body records the choice:** `Version: minor (suggested: patch)`. The `PR title` check runs `scripts/version-bump.mjs check` and fails if the line is missing or doesn't match the title. Dependabot and Release PRs are exempt: their titles decide (`fix(deps)` and `chore(deps)` are patches).
+- "Other" asks a follow-up: an exact version, or no raise. An exact version is for example `1.0.0` at launch or a jump to a chosen number. No raise is for changes that should ride along with the next release. The `Release-As:` line goes in the PR body and as a footer of a branch commit, so it reaches `main` whatever the squash setting is.
+- **The PR body records the choice:** `Version: minor (suggested: patch)`. The `PR title` check runs `scripts/version-bump.mjs check` and fails if the line is missing or doesn't match the title. Dependabot and Release PRs are exempt: their titles decide (`fix(deps)` is a patch, `chore(deps)` doesn't raise the version).
 - The suggestion rules: a breaking commit or a removed or moved page is major; a `feat` commit or a new page, content entry or component is minor; anything else is patch.
 
 This replaces the version rules in ADR 0008. Release-please, the Release PR and release = deploy stay as they are.
@@ -39,4 +40,4 @@ This replaces the version rules in ADR 0008. Release-please, the Release PR and 
 
 - **Labels per PR read by a custom workflow:** release-please can't read labels, so the workflow would have to compute versions itself and replace release-please's main job.
 - **A computed `Release-As:` on every PR:** exact, but stale as soon as another PR merges first.
-- **Keep the type alone deciding:** no question to answer, but `docs` and `chore` PRs would not raise the version.
+- **Keep the type alone deciding:** no question to answer, but `docs`, `ci` and similar PRs would not raise the version.

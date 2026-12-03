@@ -35,7 +35,7 @@ Only from the release workflow, see [ADR 0008](0008-versioning-and-releases.md).
 ### Dependencies
 
 - Dependabot, weekly on Monday, for npm and GitHub Actions. Minor and patch updates are grouped into one PR per ecosystem. Majors get their own PR.
-- Commit prefixes: `fix(deps)` for production npm dependencies, `chore(deps)` for dev dependencies and Actions. Both are patch releases since [ADR 0013](0013-version-bump-per-pr.md).
+- Commit prefixes: `fix(deps)` for production npm dependencies, `chore(deps)` for dev dependencies and Actions. `fix(deps)` is a patch release; `chore(deps)` doesn't raise the version ([ADR 0013](0013-version-bump-per-pr.md)).
 - Levi reviews and merges Dependabot PRs. No auto-merge.
 
 ### Supply chain and security

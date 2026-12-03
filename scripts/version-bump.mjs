@@ -8,7 +8,8 @@
  *   node scripts/version-bump.mjs check            check a PR (TITLE, BODY, BRANCH env)
  *
  * The PR title carries the choice to release-please: `!` is major, `feat` is
- * minor, any other type is patch, and "other" is an exact `Release-As: x.y.z`.
+ * minor, any other type is patch. "Other" is either an exact version
+ * (`Release-As: x.y.z`) or no raise (`chore`, hidden from the changelog).
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -16,6 +17,7 @@ import { fileURLToPath } from "node:url";
 
 /** @typedef {"major" | "minor" | "patch"} Bump */
 /** @typedef {Bump | "other"} Choice */
+/** @typedef {Bump | "none"} TitleBump */
 
 export const choices = /** @type {const} */ (["major", "minor", "patch", "other"]);
 
@@ -26,13 +28,14 @@ const versionLinePattern = /^Version:\s*(major|minor|patch|other)\b/im;
 /**
  * The bump release-please derives from a squash-commit title.
  * @param {string} title
- * @returns {Bump | null} null when the title isn't a Conventional Commit
+ * @returns {TitleBump | null} null when the title isn't a Conventional Commit
  */
 export function bumpFromTitle(title) {
   const match = titlePattern.exec(title);
   if (!match?.groups) return null;
   if (match.groups["breaking"]) return "major";
-  return match.groups["type"] === "feat" ? "minor" : "patch";
+  if (match.groups["type"] === "feat") return "minor";
+  return match.groups["type"] === "chore" ? "none" : "patch";
 }
 
 /**
@@ -98,23 +101,26 @@ export function checkPullRequest({ title, body, branch }) {
   }
 
   const releaseAs = releaseAsPattern.exec(body)?.[1];
+  const fromTitle = bumpFromTitle(title);
   if (chosen === "other") {
-    return releaseAs ? [] : ['"Version: other" needs a "Release-As: x.y.z" line in the PR body.'];
+    if (releaseAs || fromTitle === "none") return [];
+    return [
+      '"Version: other" needs a "Release-As: x.y.z" line for an exact version, or a chore title for no raise.',
+    ];
   }
   if (releaseAs)
     return [
       `"Release-As: ${releaseAs}" sets an exact version, so the Version line must be "other".`,
     ];
 
-  const fromTitle = bumpFromTitle(title);
   if (fromTitle && fromTitle !== chosen) {
     const fix = {
       major: "add ! after the type",
       minor: "use the feat type",
-      patch: "use a type other than feat, without !",
+      patch: "use a type other than feat or chore, without !",
     }[/** @type {Bump} */ (chosen)];
     return [
-      `Version is "${chosen}", but the title gives ${fromTitle}. To release a ${chosen}, ${fix}.`,
+      `Version is "${chosen}", but the title gives ${fromTitle === "none" ? "no raise" : fromTitle}. To release a ${chosen}, ${fix}.`,
     ];
   }
   return [];
