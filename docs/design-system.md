@@ -24,12 +24,12 @@ All colours are tokens. Values are `light / dark`.
 | `--color-surface`      | `#e2e9f6`             | `#081129`              | Hero and section background            |
 | `--color-ink`          | `#0b1530`             | `#eaf0ff`              | Headings and primary text              |
 | `--color-ink-muted`    | `#4f5c7a`             | `#93a1c4`              | Body copy, inactive links, labels      |
-| `--color-accent`       | `#2a5bf0`             | `#4d7cff`              | Accent text, italic name, active state |
-| `--color-accent-fill`  | `#2a5bf0`             | `#3d6af0`              | Solid button and icon-button fill      |
+| `--color-accent`       | `#2658f0`             | `#4d7cff`              | Accent text, italic name, active state |
+| `--color-accent-fill`  | `#2658f0`             | `#3d6af0`              | Solid button and icon-button fill      |
 | `--color-on-accent`    | `#fff`                | `#fff`                 | Text on `--color-accent-fill`          |
 | `--color-glass`        | white 55%             | `rgb(30 52 120)` 38%   | Glass surfaces (pills, tags)           |
-| `--color-glass-border` | `#2a5bf0` 22%         | `rgb(130 165 255)` 28% | Glass outlines, outlined numbers       |
-| `--color-thread`       | `#2a5bf0` 35%         | `rgb(120 155 255)` 50% | Threads that tags and buttons hang on  |
+| `--color-glass-border` | `#2658f0` 22%         | `rgb(130 165 255)` 28% | Glass outlines, outlined numbers       |
+| `--color-thread`       | `#2658f0` 35%         | `rgb(120 155 255)` 50% | Threads that tags and buttons hang on  |
 | `--color-glow`         | accent 30% in surface | accent 30% in surface  | Centre of the radial glow              |
 
 ### Contrast (WCAG 2.2 AA)
@@ -39,15 +39,18 @@ All colours are tokens. Values are `light / dark`.
 | Ink on bg                | 16.07 | 17.31 |
 | Muted on bg              | 5.95  | 7.65  |
 | Muted on surface         | 5.48  | 7.25  |
-| Accent on bg             | 4.85  | 5.31  |
-| Accent on surface        | 4.47  | 5.03  |
-| On-accent on accent-fill | 5.45  | 4.65  |
+| Accent on bg             | 5.01  | 5.31  |
+| Accent on surface        | 4.61  | 5.03  |
+| On-accent on accent-fill | 5.62  | 4.65  |
 
 Rules that follow from this:
 
-- In light mode, accent text on `--color-surface` is only for large text (24px+, or 18.66px+ bold), such as the italic name in the hero. Small accent text sits on `--color-bg` or uses `--color-ink`.
+- Accent text passes AA on both `--color-bg` and `--color-surface` in both themes, at any size.
 - Text never sits on the centre of the glow. The glow is behind the photo; text stays on the plain surface.
-- White text on the dark `--color-accent` (`#4d7cff`) is 3.72, which fails, so solid fills use `--color-accent-fill`. This is the one deliberate change from the approved mockup; it is barely visible.
+- White text on the dark `--color-accent` (`#4d7cff`) is 3.72, which fails, so solid fills use `--color-accent-fill`.
+- The light accent is `#2658f0`, slightly darker than the mockup's `#2a5bf0`, which was 4.47:1 on `--color-surface` and failed AA for small text.
+
+These two are the only deliberate changes from the approved mockup; both are barely visible.
 
 ## Typography
 
