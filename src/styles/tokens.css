@@ -17,12 +17,12 @@
   --color-surface: light-dark(#e2e9f6, #081129);
   --color-ink: light-dark(#0b1530, #eaf0ff);
   --color-ink-muted: light-dark(#4f5c7a, #93a1c4);
-  --color-accent: light-dark(#2a5bf0, #4d7cff);
-  --color-accent-fill: light-dark(#2a5bf0, #3d6af0);
+  --color-accent: light-dark(#2658f0, #4d7cff);
+  --color-accent-fill: light-dark(#2658f0, #3d6af0);
   --color-on-accent: #fff;
   --color-glass: light-dark(rgb(255 255 255 / 55%), rgb(30 52 120 / 38%));
-  --color-glass-border: light-dark(rgb(42 91 240 / 22%), rgb(130 165 255 / 28%));
-  --color-thread: light-dark(rgb(42 91 240 / 35%), rgb(120 155 255 / 50%));
+  --color-glass-border: light-dark(rgb(38 88 240 / 22%), rgb(130 165 255 / 28%));
+  --color-thread: light-dark(rgb(38 88 240 / 35%), rgb(120 155 255 / 50%));
   --color-glow: color-mix(in srgb, var(--color-accent) 30%, var(--color-surface));
 
   /* Typography */
