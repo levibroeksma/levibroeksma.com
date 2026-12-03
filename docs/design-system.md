@@ -4,6 +4,7 @@ The design system grows component by component. Each part starts as an approved 
 
 - **Source:** the "Blended portrait" menu bar and hero, approved by Levi on 2026-12-03. The mockup (desktop light and dark, phone light and dark, phone menu open) is a private artifact because it contains Levi's photo; it is not in this public repository.
 - **Source:** the "Sticky split" about section, approved by Levi on 2026-12-03 (private mockup artifact, desktop and phone in both themes).
+- **Source:** the "Year rows" experience section, approved by Levi on 2026-12-03 (private mockup artifact, desktop and phone in both themes).
 - **Code:** tokens in [`src/styles/tokens.css`](../src/styles/tokens.css), globals in [`src/styles/global.css`](../src/styles/global.css). Components use scoped `<style>` blocks built on these tokens.
 - **Status:** tokens and fonts are in place. The components below are specified, not built yet.
 
@@ -72,19 +73,20 @@ These two are the only deliberate changes from the approved mockup; both are bar
 
 All three are self-hosted via Fontsource. No font CDN.
 
-| Token               | Value                                         | Use                        |
-| ------------------- | --------------------------------------------- | -------------------------- |
-| `--text-hero`       | `clamp(3.25rem, …, 6rem)` (52 → 96px)         | Hero name                  |
-| `--text-menu`       | `4rem` (64px)                                 | Phone menu links           |
-| `--text-lead`       | `clamp(1rem, …, 1.125rem)`                    | Hero intro                 |
-| `--text-body`       | `1rem`                                        | Body copy                  |
-| `--text-button`     | `0.9375rem` (15px)                            | Buttons, role label        |
-| `--text-label`      | `0.8125rem` (13px)                            | Navigation, tags, switches |
-| `--text-statement`  | `clamp(3.125rem, …, 4.75rem)` (50 → 76px)     | About statement            |
-| `--text-card-title` | `clamp(1.5625rem, …, 2rem)` (25 → 32px)       | Card titles                |
-| `--text-number`     | `clamp(7.875rem, …, 10.625rem)` (126 → 170px) | Cropped card numbers       |
-| `--leading-tight`   | `0.95`                                        | Display type               |
-| `--leading-body`    | `1.55`                                        | Running text               |
+| Token               | Value                                         | Use                               |
+| ------------------- | --------------------------------------------- | --------------------------------- |
+| `--text-hero`       | `clamp(3.25rem, …, 6rem)` (52 → 96px)         | Hero name                         |
+| `--text-menu`       | `4rem` (64px)                                 | Phone menu links                  |
+| `--text-lead`       | `clamp(1rem, …, 1.125rem)`                    | Hero intro                        |
+| `--text-body`       | `1rem`                                        | Body copy                         |
+| `--text-button`     | `0.9375rem` (15px)                            | Buttons, role label               |
+| `--text-label`      | `0.8125rem` (13px)                            | Navigation, tags, switches        |
+| `--text-statement`  | `clamp(3.125rem, …, 4.75rem)` (50 → 76px)     | About statement                   |
+| `--text-card-title` | `clamp(1.5625rem, …, 2rem)` (25 → 32px)       | Card titles                       |
+| `--text-number`     | `clamp(7.875rem, …, 10.625rem)` (126 → 170px) | Cropped card numbers              |
+| `--text-year`       | `clamp(6rem, …, 9.375rem)` (96 → 150px)       | Cropped years on experience cards |
+| `--leading-tight`   | `0.95`                                        | Display type                      |
+| `--leading-body`    | `1.55`                                        | Running text                      |
 
 Display type uses `--tracking-display` (`-0.02em`). Navigation links are lowercase mono; phone menu links use capitals in the italic serif.
 
@@ -105,6 +107,7 @@ Display type uses `--tracking-display` (`-0.02em`). Navigation links are lowerca
 - **Accent shadow:** `--shadow-accent` under solid accent buttons.
 - **Card:** `--radius-sheet`, gradient from `--color-card` (top left) to `--color-surface`, `--border-hairline` solid `--color-glass-border`. The highlighted card swaps to `--color-card-border-active` and `--shadow-card-active`.
 - **Cropped number:** Outfit 800 at `--text-number`, letter-spacing `-0.06em`, filled with `--color-number`, placed at `left: -0.24em` so about 55% of the leading 0 shows. Unlike the hero's outlined "5+", it has a fill and no stroke. Decorative (`aria-hidden`).
+- **Cropped year:** the same faint Outfit 800 number at `--text-year`, anchored to a card's bottom-right corner (`right: -0.08em`, `bottom: -0.16em`) so it is cropped off two edges. Card text keeps a max width so it wraps before the year. Decorative (`aria-hidden`).
 - **Shared ring:** one circle drawn through several stacked cards, visible inside the cards but not in the gaps: a 2px `--color-ring` line, no fill. Each card draws its own slice with the same centre (positioned per card, clipped by the card's `overflow: hidden`). It stays clear of the cropped numbers.
 
 ## Components
@@ -169,6 +172,16 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - **Phone:** one column, not sticky: kicker, statement (50px), intro, then the cards; the CV button is hidden here because the hero already has it. Card padding leaves room for the larger numbers.
 - Semantics: a `<section>` with the statement as its `<h2>`; cards are an ordered list with `<h3>` titles.
 
+### ExperienceSection ("Year rows")
+
+- Below the AboutSection, mirrored from it for rhythm: the cards on the left (about two thirds), the heading on the right, vertically centred, gap about 72px. Soft radial glow on the right behind the heading.
+- **Heading column:** kicker in mono accent ("// ervaring" / "// experience"), a heading in `--font-display` (60px desktop, 46px phone) with an italic accent phrase, and one line of intro in `--text-lead` muted pointing to the CV page.
+- **Cards:** one per role, newest first, equal height (`grid-auto-rows: 1fr`, gap 18px), using the card effect. Each card has the company in `--font-display` (32px, 27px on phones), the title in mono accent, the dates in mono muted (right-aligned on desktop, above the company on phones), and the one-line summary in `--text-body` muted, max about 30ch on desktop. The start year is a cropped year. The current role is highlighted and carries a "nu" / "now" pill (solid `--color-accent-fill`, mono 12px, `--radius-pill`).
+- **Ring:** the shared ring runs through the left part of the cards, clear of the years. Left out on phones, where it can't stay clear of them.
+- **Phone:** heading first, then the cards.
+- Content: company, title, dates and summary per role, per language, from the CV content collection. No stack tags yet.
+- Semantics: a `<section>` with an `<h2>`; the roles are an ordered list with `<h3>` company names and `<time>` elements for the dates.
+
 ## Accessibility
 
 - Contrast as above; checked by axe in e2e tests for every page in both languages.
@@ -180,4 +193,4 @@ Specified from the approved design. Built one by one in later PRs, each with its
 
 - Motion: no animations or transitions are designed yet.
 - Theme toggle: the theme follows the system setting; a manual toggle is not designed.
-- Everything below the about section: experience, stack, project tiles, CV page, project pages, footer and the contact form.
+- Everything below the experience section: stack, project tiles, CV page, project pages, footer and the contact form.
