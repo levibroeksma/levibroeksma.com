@@ -23,7 +23,8 @@ export const choices = /** @type {const} */ (["major", "minor", "patch", "other"
 
 const titlePattern = /^(?<type>[a-z]+)(?:\([^)]*\))?(?<breaking>!)?: /;
 const releaseAsPattern = /^Release-As:\s*(\d+\.\d+\.\d+)\s*$/im;
-const versionLinePattern = /^Version:\s*(major|minor|patch|other)\b/im;
+const versionLinePattern = /^Version:\s*(major|minor|patch|other)\b.*$/im;
+const chosenByPattern = /\bchosen by\s+\S/i;
 
 /**
  * The bump release-please derives from a squash-commit title.
@@ -93,10 +94,16 @@ export function nextVersions(version) {
 export function checkPullRequest({ title, body, branch }) {
   if (/^(dependabot\/|release-please--)/.test(branch)) return [];
 
-  const chosen = versionLinePattern.exec(body)?.[1]?.toLowerCase();
-  if (!chosen) {
+  const line = versionLinePattern.exec(body);
+  const chosen = line?.[1]?.toLowerCase();
+  if (!line || !chosen) {
     return [
-      'Add a "Version: major | minor | patch | other" line to the PR body (see .github/pull_request_template.md).',
+      'Add a "Version: <major | minor | patch | other> (suggested: <bump>, chosen by <name>)" line to the PR body (see .github/pull_request_template.md).',
+    ];
+  }
+  if (!chosenByPattern.test(line[0])) {
+    return [
+      'The Version line must say who chose the bump: "(suggested: <bump>, chosen by <name>)". Ask the person before opening the PR; an agent never chooses for them (.claude/skills/version-bump).',
     ];
   }
 
