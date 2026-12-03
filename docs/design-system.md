@@ -5,6 +5,7 @@ The design system grows component by component. Each part starts as an approved 
 - **Source:** the "Blended portrait" menu bar and hero, approved by Levi on 2026-12-03. The mockup (desktop light and dark, phone light and dark, phone menu open) is a private artifact because it contains Levi's photo; it is not in this public repository.
 - **Source:** the "Sticky split" about section, approved by Levi on 2026-12-03 (private mockup artifact, desktop and phone in both themes).
 - **Source:** the "Year rows" experience section, approved by Levi on 2026-12-03 (private mockup artifact, desktop and phone in both themes).
+- **Source:** the "Orbit with numbered rings" stack section, approved by Levi on 2026-12-03 (private mockup artifact, desktop and phone in both themes).
 - **Code:** tokens in [`src/styles/tokens.css`](../src/styles/tokens.css), globals in [`src/styles/global.css`](../src/styles/global.css). Components use scoped `<style>` blocks built on these tokens.
 - **Status:** tokens and fonts are in place. The components below are specified, not built yet.
 
@@ -109,6 +110,7 @@ Display type uses `--tracking-display` (`-0.02em`). Navigation links are lowerca
 - **Cropped number:** Outfit 800 at `--text-number`, letter-spacing `-0.06em`, filled with `--color-number`, placed at `left: -0.24em` so about 55% of the leading 0 shows. Unlike the hero's outlined "5+", it has a fill and no stroke. Decorative (`aria-hidden`).
 - **Cropped year:** the same faint Outfit 800 number at `--text-year`, anchored to a card's bottom-right corner (`right: -0.08em`, `bottom: -0.16em`) so it is cropped off two edges. Card text keeps a max width so it wraps before the year. Decorative (`aria-hidden`).
 - **Shared ring:** one circle drawn through several stacked cards, visible inside the cards but not in the gaps: a 2px `--color-ring` line, no fill. Each card draws its own slice with the same centre (positioned per card, clipped by the card's `overflow: hidden`). It stays clear of the cropped numbers.
+- **Orbit:** concentric shared rings (2px `--color-ring`, no fill) around a core disc, with glass tags centred on the rings and spread evenly. Each ring is rotated so its tags fall between the tags of the next ring, and no tag touches another tag, the core or a ring number. Ring numbers 01 to 03 sit at the top of each ring in mono `--color-accent` on a `--color-bg` patch that cuts a gap into the line. On phones the rings become 3:4 ovals so every tag has room. Rings, core and numbers are decorative (`aria-hidden`).
 
 ## Components
 
@@ -182,6 +184,15 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - Content: company, title, dates and summary per role, per language, from the CV content collection. No stack tags yet.
 - Semantics: a `<section>` with an `<h2>`; the roles are an ordered list with `<h3>` company names and `<time>` elements for the dates.
 
+### StackSection ("Orbit with numbered rings")
+
+- Below the ExperienceSection. Heading column on the left (about 40%), the orbit on the right (about 60%, square, max about 660px), vertically centred, gap about 40px. Soft radial glow behind the orbit.
+- **Heading column:** kicker in mono accent ("// stack"), a heading in `--font-display` (60px desktop, 46px phone) with an italic accent phrase, one line of intro in `--text-lead` muted, then the key: three mono 13px muted rows, each starting with its number in `--color-accent` ("01 data & cloud", "02 backend", "03 frontend").
+- **Orbit:** the orbit effect. A core disc (card gradient, glass border) reads "full _stack_" in `--font-display`. Rings at 20%, 32% and 45% of the orbit width from the centre; inside out 01 data and cloud, 02 backend, 03 frontend. Tags are StackTags without threads, slightly smaller towards the centre (13px, 12.5px, 12px).
+- **Phone:** heading, intro and the key in one row first, then the orbit at full width with oval rings; tags 11.5px.
+- No skill levels or bars. Content: the groups and their tools per language, from content, not the component.
+- Semantics: a `<section>` with an `<h2>`; the orbit is a list of groups (visually hidden `<h3>` per group, in key order) each with a list of tools.
+
 ## Accessibility
 
 - Contrast as above; checked by axe in e2e tests for every page in both languages.
@@ -193,4 +204,4 @@ Specified from the approved design. Built one by one in later PRs, each with its
 
 - Motion: no animations or transitions are designed yet.
 - Theme toggle: the theme follows the system setting; a manual toggle is not designed.
-- Everything below the experience section: stack, project tiles, CV page, project pages, footer and the contact form.
+- Everything below the stack section: project tiles, CV page, project pages, footer and the contact form.
