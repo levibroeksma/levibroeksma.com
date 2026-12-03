@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.3](https://github.com/levibroeksma/levibroeksma.com/compare/v0.11.2...v0.11.3) (2026-12-03)
+
+
+### CI
+
+* **release:** make the version question a skill and enforce it ([#17](https://github.com/levibroeksma/levibroeksma.com/issues/17)) ([91c45ab](https://github.com/levibroeksma/levibroeksma.com/commit/91c45ab676480a5decf118d0b30035d98cbe8259))
+
 ## [0.11.2](https://github.com/levibroeksma/levibroeksma.com/compare/v0.11.1...v0.11.2) (2026-12-03)
 
 
