@@ -12,10 +12,7 @@ export default defineConfig({
     baseURL: `http://localhost:${port}`,
     trace: "off",
   },
-  projects: [
-    { name: "light", use: { ...devices["Desktop Chrome"], colorScheme: "light" } },
-    { name: "dark", use: { ...devices["Desktop Chrome"], colorScheme: "dark" } },
-  ],
+  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   // Tests run against the production build, so run `pnpm build` first.
   webServer: {
     command: `pnpm preview --port ${port} --ignore-lock`,

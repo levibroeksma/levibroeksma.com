@@ -15,4 +15,3 @@ Each significant decision is recorded as a short ADR. To record a new one, copy 
 | [0009](0009-git-workflow.md)               | Git workflow: branch names, squash merges and repository rules | Accepted                    |
 | [0010](0010-ci-and-automation.md)          | CI checks, preview deploys and repository automation           | Accepted                    |
 | [0011](0011-claude-github-action.md)       | Claude Code GitHub Action                                      | Proposed                    |
-| [0012](0012-component-scoped-css.md)       | Component-scoped CSS with lint-enforced design tokens          | Accepted                    |

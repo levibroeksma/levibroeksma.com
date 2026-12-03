@@ -11,12 +11,6 @@ export const defaultLocale: Locale = "nl";
 
 const strings: Record<Locale, UiStrings> = { nl, en };
 
-/** Language names in their own language, for `hreflang` and the switcher. */
-export const localeNames: Record<Locale, string> = {
-  nl: "Nederlands",
-  en: "English",
-};
-
 export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && (locales as readonly string[]).includes(value);
 }
@@ -26,7 +20,7 @@ export function useTranslations(locale: Locale): (key: UiKey) => string {
   return (key) => strings[locale][key];
 }
 
-/** The other locale. With two languages this is what the switcher links to. */
+/** The other locale, for linking to the same page in the other language. */
 export function otherLocale(locale: Locale): Locale {
   return locale === "nl" ? "en" : "nl";
 }

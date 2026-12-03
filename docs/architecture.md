@@ -56,7 +56,7 @@ Each entry holds both languages. Short fields use `{ nl, en }` objects. Long-for
   2. Otherwise, if `request.cf.country` is `NL` or `BE`, or unknown, redirect to `/nl/`.
   3. Otherwise, redirect to `/en/`.
 - Redirects are `302` with `Vary: Cookie`, so caches don't store one visitor's language for everyone.
-- The language switcher links to the same page in the other language. Setting the `lang` cookie is added with the Worker.
+- A language switcher links to the same page in the other language and sets the `lang` cookie. It is built after the design system.
 - Without the Worker (local development, `astro preview`), `src/pages/index.astro` redirects `/` to `/nl/`.
 - Every page has `hreflang` alternates for `nl`, `en`, and `x-default` (pointing to `/`), so search engines index both languages.
 - UI strings, such as labels and buttons, live in `src/i18n/{nl,en}.ts`. The Dutch file defines the key set, and the typecheck fails if the English file misses a key. Helpers for paths and translations are in `src/i18n/index.ts`.
@@ -93,17 +93,11 @@ See [ADR 0004](decisions/0004-contact-form.md).
 
 See [ADR 0005](decisions/0005-cv-pdf.md).
 
-### Design system and styling
+### Design system
 
-- Design tokens (colour, type, spacing, radius, motion, stacking) as CSS custom properties in `src/styles/tokens.css`, with light and dark themes. It is the only file with raw design values.
-- `src/styles/global.css` holds only global styles: a reset, base element styles, focus styles, reduced motion and a few utilities. The base layout imports it once.
-- Components style themselves in their own scoped style block, using the tokens.
-- Global styles are in cascade layers (`reset`, `tokens`, `base`). Scoped component styles are unlayered, so they always win.
-- Stylelint rejects raw design values outside `tokens.css`.
-- Whether to move to Tailwind v4 is decided when the design is made.
-- Accessibility target: WCAG 2.2 AA. This includes visible focus states, `prefers-reduced-motion` support, and sufficient contrast in both themes. axe checks every page template in both languages and both colour schemes.
-
-See [ADR 0012](decisions/0012-component-scoped-css.md).
+- Not designed yet. The design system (tokens, typography, colour, components) is the next phase, and design leads the code: no component or styling is built before the design is agreed.
+- Planned: design tokens (colour, type, spacing, radius, motion) as CSS custom properties in `src/styles/tokens.css`, with light and dark themes. Components are built on top of the tokens. Whether to use a utility framework such as Tailwind is decided when the design is made.
+- Accessibility target: WCAG 2.2 AA. This includes visible focus states, `prefers-reduced-motion` support, and sufficient contrast in both themes. axe already checks every page template in both languages.
 
 ### Analytics
 
@@ -138,13 +132,13 @@ See [ADR 0008](decisions/0008-versioning-and-releases.md), [ADR 0009](decisions/
 │   ├── content/           # Content collections (CV, projects)
 │   ├── content.config.ts  # Collection schemas
 │   ├── i18n/              # UI strings per locale
-│   ├── components/
+│   ├── components/        # After the design system
 │   ├── layouts/
 │   ├── pages/
 │   │   ├── index.astro    # `/` fallback redirect (the Worker handles `/` in production)
 │   │   ├── 404.astro
 │   │   └── [locale]/      # Every page, generated for nl and en
-│   └── styles/            # Tokens and global styles
+│   └── styles/            # Tokens and global styles (with the design system)
 ├── worker/                # Cloudflare Worker (redirect, contact API)
 ├── scripts/               # Build scripts, such as the CV PDF
 ├── tests/
@@ -154,4 +148,4 @@ See [ADR 0008](decisions/0008-versioning-and-releases.md), [ADR 0009](decisions/
 └── wrangler.jsonc
 ```
 
-`src/content/`, `src/content.config.ts`, `worker/` and `wrangler.jsonc` are added with the CV content and the Worker.
+`src/components/` and `src/styles/` are added with the design system, `src/content/` and `src/content.config.ts` with the CV content, and `worker/` and `wrangler.jsonc` with the Worker.

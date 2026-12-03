@@ -5,11 +5,11 @@ const site = "https://levibroeksma.com";
 
 /** Every page template, in both languages. Add new pages here. */
 const pages = [
-  { locale: "nl", path: "/nl/", other: "/en/" },
-  { locale: "en", path: "/en/", other: "/nl/" },
+  { locale: "nl", path: "/nl/" },
+  { locale: "en", path: "/en/" },
 ] as const;
 
-for (const { locale, path, other } of pages) {
+for (const { locale, path } of pages) {
   test.describe(path, () => {
     test("has the right language and metadata", async ({ page }) => {
       await page.goto(path);
@@ -19,22 +19,6 @@ for (const { locale, path, other } of pages) {
       await expect(page.locator('link[hreflang="nl"]')).toHaveAttribute("href", `${site}/nl/`);
       await expect(page.locator('link[hreflang="en"]')).toHaveAttribute("href", `${site}/en/`);
       await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute("href", `${site}/`);
-    });
-
-    test("links to the same page in the other language", async ({ page }) => {
-      await page.goto(path);
-      await page.locator(".language-switcher").click();
-      await expect(page).toHaveURL(other);
-    });
-
-    test("has a working skip link", async ({ page }) => {
-      await page.goto(path);
-      await page.keyboard.press("Tab");
-      const skipLink = page.locator(".skip-link");
-      await expect(skipLink).toBeFocused();
-      await expect(skipLink).toBeInViewport();
-      await page.keyboard.press("Enter");
-      await expect(page.locator("main")).toBeFocused();
     });
 
     test("has no detectable accessibility violations", async ({ page }) => {

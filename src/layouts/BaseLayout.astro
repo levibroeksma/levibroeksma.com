@@ -1,7 +1,8 @@
 ---
-import "../styles/global.css";
-import LanguageSwitcher from "../components/LanguageSwitcher.astro";
 import { localizedPath, locales, useTranslations, type Locale } from "../i18n";
+
+// Document shell only: language, metadata and hreflang. No styling or visual
+// structure until the design system exists.
 
 interface Props {
   locale: Locale;
@@ -46,56 +47,8 @@ const canonical = new URL(localizedPath(locale, path), site);
     )}
   </head>
   <body>
-    <a class="skip-link visually-hidden" href="#main">
-      {t("nav.skipToContent")}
-    </a>
-    <header class="site-header">
-      <a class="site-name" href={localizedPath(locale)}>
-        {siteName}
-      </a>
-      <LanguageSwitcher locale={locale} path={path} />
-    </header>
-    <main id="main" tabindex="-1">
+    <main>
       <slot />
     </main>
   </body>
 </html>
-
-<style>
-  .skip-link {
-    position: absolute;
-    inset-block-start: var(--space-2);
-    inset-inline-start: var(--space-2);
-    z-index: var(--z-skip-link);
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius-sm);
-    background-color: var(--color-accent);
-    color: var(--color-accent-contrast);
-  }
-
-  .site-header {
-    display: flex;
-    gap: var(--space-4);
-    align-items: center;
-    justify-content: space-between;
-    max-inline-size: var(--content-width);
-    margin-inline: auto;
-    padding: var(--space-4);
-  }
-
-  .site-name {
-    color: var(--color-text);
-    font-weight: var(--font-weight-bold);
-    text-decoration: none;
-  }
-
-  main {
-    max-inline-size: var(--content-width);
-    margin-inline: auto;
-    padding: var(--space-8) var(--space-4);
-  }
-
-  main:focus {
-    outline: none;
-  }
-</style>

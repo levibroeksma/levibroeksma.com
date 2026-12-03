@@ -12,7 +12,7 @@ levibroeksma.com is Levi Broeksma's bilingual (Dutch and English) portfolio: an 
 
 ## Stack
 
-Astro (static output, TypeScript strict), content collections with Zod schemas, component-scoped CSS with design tokens, and a Cloudflare Worker with static assets for `/` (language redirect) and `/api/*` (contact form). Builds and deploys run in GitHub Actions. Package manager: pnpm.
+Astro (static output, TypeScript strict), content collections with Zod schemas, and a Cloudflare Worker with static assets for `/` (language redirect) and `/api/*` (contact form). Builds and deploys run in GitHub Actions. Package manager: pnpm.
 
 ## Rules
 
@@ -27,17 +27,10 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 - TypeScript strict. No `any` without a comment explaining why.
 - Prefer Astro components. Use a Vue or React island only when client-side state is needed.
 - Ship as little client-side JavaScript as possible. Forms must work without JavaScript.
+- Design leads the code. Don't build components or add styling, colours, fonts or other design values that aren't in the agreed design system.
+- Use design tokens (`src/styles/tokens.css`) for colour, spacing, type, and similar values. Don't hard-code those values.
 - Accessibility is required: semantic HTML, WCAG 2.2 AA contrast, visible focus, `prefers-reduced-motion`, and alt text in both languages.
 - Free tier only. Don't introduce paid services or dependencies that need an account without an ADR.
-
-### Styling
-
-See [ADR 0012](docs/decisions/0012-component-scoped-css.md).
-
-- Style a component in its own scoped style block. Don't add component styles to `src/styles/global.css`, which is only for the reset, base element styles and a few utilities.
-- Use design tokens from `src/styles/tokens.css` for colour, type, spacing, borders, radius, shadows, motion and `z-index`. If a value you need has no token, add the token to `tokens.css` (both themes for colours) instead of hard-coding it. Stylelint fails on raw values.
-- Use `:global()` only to style slotted or rendered Markdown content.
-- Use logical properties (`margin-inline`, `inline-size`) rather than physical ones.
 
 ### Pages and i18n
 

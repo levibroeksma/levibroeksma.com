@@ -12,18 +12,6 @@ const t = useTranslations(locale);
 
 <BaseLayout locale={locale} title={t("home.title")} path="/">
   <h1>{t("home.title")}</h1>
-  <p class="headline">{t("home.headline")}</p>
+  <p>{t("home.headline")}</p>
   <p>{t("home.underConstruction")}</p>
 </BaseLayout>
-
-<style>
-  h1 {
-    font-size: var(--font-size-2xl);
-  }
-
-  .headline {
-    margin-block: var(--space-2) var(--space-6);
-    color: var(--color-text-muted);
-    font-size: var(--font-size-xl);
-  }
-</style>

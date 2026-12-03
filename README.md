@@ -4,7 +4,7 @@ Personal website and portfolio of Levi Broeksma, a full stack engineer. It's an 
 
 ## Status
 
-Scaffolded. The Astro site, i18n routing and CI checks are in place, with placeholder pages. CV content, the Worker and the design come next.
+Base setup. The Astro project, i18n routing and CI checks are in place, with unstyled placeholder pages. The design system comes next, before any component is built.
 
 ## Stack
 
