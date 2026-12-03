@@ -1,6 +1,6 @@
 # 0013. Every merged PR raises the version, chosen when the PR is opened
 
-- **Status:** Accepted
+- **Status:** Superseded by [0014](0014-release-on-merge.md)
 - **Date:** 2026-12-03
 
 ## Context

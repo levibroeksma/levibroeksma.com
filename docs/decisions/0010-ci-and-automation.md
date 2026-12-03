@@ -13,7 +13,7 @@ Agents need fast, unambiguous feedback, and Levi needs to review their work with
 
 Workflow `.github/workflows/pr.yml`, on every PR to `main`:
 
-- `PR title`: Conventional Commits title (`amannn/action-semantic-pull-request`), and the `Version:` line in the body matches the title ([ADR 0013](0013-version-bump-per-pr.md)).
+- `PR title`: Conventional Commits title (`amannn/action-semantic-pull-request`), and the `package.json` version matches the bump the `Version:` line says the person chose ([ADR 0014](0014-release-on-merge.md)).
 - `Branch name`: matches [ADR 0009](0009-git-workflow.md).
 
 Added when the site is scaffolded, as one required `CI` job:
@@ -30,12 +30,12 @@ Every PR uploads a Worker version with `wrangler versions upload --preview-alias
 
 ### Production deploys
 
-Only from the release workflow, see [ADR 0008](0008-versioning-and-releases.md).
+Only from the release workflow, see [ADR 0014](0014-release-on-merge.md).
 
 ### Dependencies
 
 - Dependabot, weekly on Monday, for npm and GitHub Actions. Minor and patch updates are grouped into one PR per ecosystem. Majors get their own PR.
-- Commit prefixes: `fix(deps)` for production npm dependencies, `chore(deps)` for dev dependencies and Actions. `fix(deps)` is a patch release; `chore(deps)` doesn't raise the version ([ADR 0013](0013-version-bump-per-pr.md)).
+- Commit prefixes: `fix(deps)` for production npm dependencies, `chore(deps)` for dev dependencies and Actions. Dependabot PRs don't change the version, so they ship with the next release ([ADR 0014](0014-release-on-merge.md)).
 - Levi reviews and merges Dependabot PRs. No auto-merge.
 
 ### Supply chain and security

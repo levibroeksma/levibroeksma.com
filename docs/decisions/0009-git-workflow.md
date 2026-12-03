@@ -14,7 +14,7 @@ Agents open most branches and pull requests. Names and titles should say what th
 - Format: `<type>/<short-kebab-description>`, optionally with an issue number: `feat/contact-form`, `fix/12-nl-date-format`.
 - Types are the Conventional Commit types: `feat`, `fix`, `perf`, `refactor`, `docs`, `style`, `test`, `build`, `ci`, `chore`, `revert`.
 - Lowercase letters, digits and hyphens only. No `claude/…` or other tool-generated names.
-- Automation branches are exempt: `dependabot/…` and `release-please--…`.
+- Automation branches are exempt: `dependabot/…` (`release-please--…` until [ADR 0014](0014-release-on-merge.md) removed release-please).
 - A `Branch name` check on every PR enforces this.
 
 ### Commits and pull requests
@@ -24,7 +24,7 @@ Agents open most branches and pull requests. Names and titles should say what th
 - `!` after the type or scope marks a breaking change.
 - Commits on a branch should also follow the format (see `.gitmessage`), but only the PR title is enforced, because PRs are squash-merged.
 - PR bodies follow `.github/pull_request_template.md`.
-- **Only Levi merges.** Agents never merge, never enable auto-merge and never merge the Release PR.
+- **Only Levi merges.** Agents never merge and never enable auto-merge.
 
 ### Repository settings
 

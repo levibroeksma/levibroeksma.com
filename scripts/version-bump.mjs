@@ -1,43 +1,28 @@
 #!/usr/bin/env node
 // @ts-check
 /**
- * Version bumps per pull request (ADR 0013). Every merged PR raises the
- * version, and the PR author chooses how: major, minor, patch or other.
+ * Version bumps per pull request (ADR 0014). The PR itself raises the
+ * version in package.json, by the bump the person chose; merging it into main
+ * releases that version (.github/workflows/release.yml).
  *
- *   node scripts/version-bump.mjs suggest [base]   suggest a bump from the branch
- *   node scripts/version-bump.mjs check            check a PR (TITLE, BODY, BRANCH env)
+ *   node scripts/version-bump.mjs suggest [base]        suggest a bump from the branch
+ *   node scripts/version-bump.mjs apply <choice> [base]  set package.json for the choice
+ *   node scripts/version-bump.mjs check                  check a PR (BODY, BRANCH, BASE_VERSION, HEAD_VERSION env)
  *
- * The PR title carries the choice to release-please: `!` is major, `feat` is
- * minor, any other type is patch. "Other" is either an exact version
- * (`Release-As: x.y.z`) or no raise (`chore`, hidden from the changelog).
+ * <choice> is major, minor, patch, an exact x.y.z, or none (no raise).
+ * Versions are always computed from the base branch's package.json, so
+ * re-running apply after merging main in gives the right version again.
  */
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 /** @typedef {"major" | "minor" | "patch"} Bump */
-/** @typedef {Bump | "other"} Choice */
-/** @typedef {Bump | "none"} TitleBump */
 
-export const choices = /** @type {const} */ (["major", "minor", "patch", "other"]);
-
-const titlePattern = /^(?<type>[a-z]+)(?:\([^)]*\))?(?<breaking>!)?: /;
-const releaseAsPattern = /^Release-As:\s*(\d+\.\d+\.\d+)\s*$/im;
-const versionLinePattern = /^Version:\s*(major|minor|patch|other)\b.*$/im;
+const semver = /^\d+\.\d+\.\d+$/;
+const versionLinePattern =
+  /^Version:\s*(major|minor|patch|other)(?::\s*(no raise|\d+\.\d+\.\d+))?\b[^\n]*$/im;
 const chosenByPattern = /\bchosen by\s+\S/i;
-
-/**
- * The bump release-please derives from a squash-commit title.
- * @param {string} title
- * @returns {TitleBump | null} null when the title isn't a Conventional Commit
- */
-export function bumpFromTitle(title) {
-  const match = titlePattern.exec(title);
-  if (!match?.groups) return null;
-  if (match.groups["breaking"]) return "major";
-  if (match.groups["type"] === "feat") return "minor";
-  return match.groups["type"] === "chore" ? "none" : "patch";
-}
 
 /**
  * Suggests a bump from a branch's commits and changed files.
@@ -86,19 +71,53 @@ export function nextVersions(version) {
 }
 
 /**
- * Checks that a PR's `Version:` line matches what its title and body give
- * release-please. Returns the problems; an empty list means it passes.
- * @param {{ title: string, body: string, branch: string }} pr
+ * Compares two x.y.z versions.
+ * @param {string} a
+ * @param {string} b
+ */
+export function compareVersions(a, b) {
+  const pa = a.split(".").map(Number);
+  const pb = b.split(".").map(Number);
+  for (let i = 0; i < 3; i++) {
+    const diff = (pa[i] ?? 0) - (pb[i] ?? 0);
+    if (diff) return Math.sign(diff);
+  }
+  return 0;
+}
+
+/**
+ * The version a choice gives on top of the base version.
+ * @param {string} base
+ * @param {string} choice major | minor | patch | none | x.y.z
+ */
+export function targetVersion(base, choice) {
+  if (choice === "major" || choice === "minor" || choice === "patch") {
+    return nextVersions(base)[choice];
+  }
+  if (choice === "none") return base;
+  if (semver.test(choice) && compareVersions(choice, base) > 0) return choice;
+  throw new Error(`"${choice}" must be major, minor, patch, none, or a version above ${base}.`);
+}
+
+/**
+ * Checks a PR: its Version line names who chose the bump, and package.json
+ * on the branch is exactly the version that choice gives on top of the base.
+ * Returns the problems; an empty list means it passes.
+ * @param {{ body: string, branch: string, baseVersion: string, headVersion: string }} pr
  * @returns {string[]}
  */
-export function checkPullRequest({ title, body, branch }) {
-  if (/^(dependabot\/|release-please--)/.test(branch)) return [];
+export function checkPullRequest({ body, branch, baseVersion, headVersion }) {
+  if (/^dependabot\//.test(branch)) {
+    return headVersion === baseVersion
+      ? []
+      : ["Dependabot PRs don't change the version; they ship with the next release."];
+  }
 
   const line = versionLinePattern.exec(body);
   const chosen = line?.[1]?.toLowerCase();
   if (!line || !chosen) {
     return [
-      'Add a "Version: <major | minor | patch | other> (suggested: <bump>, chosen by <name>)" line to the PR body (see .github/pull_request_template.md).',
+      'Add a "Version: <major | minor | patch | other: x.y.z | other: no raise> (suggested: <bump>, chosen by <name>)" line to the PR body (see .github/pull_request_template.md).',
     ];
   }
   if (!chosenByPattern.test(line[0])) {
@@ -107,27 +126,24 @@ export function checkPullRequest({ title, body, branch }) {
     ];
   }
 
-  const releaseAs = releaseAsPattern.exec(body)?.[1];
-  const fromTitle = bumpFromTitle(title);
+  let choice = chosen;
   if (chosen === "other") {
-    if (releaseAs || fromTitle === "none") return [];
-    return [
-      '"Version: other" needs a "Release-As: x.y.z" line for an exact version, or a chore title for no raise.',
-    ];
+    const detail = line[2]?.toLowerCase();
+    if (!detail) {
+      return ['"Version: other" needs the follow-up answer: "other: x.y.z" or "other: no raise".'];
+    }
+    choice = detail === "no raise" ? "none" : detail;
   }
-  if (releaseAs)
-    return [
-      `"Release-As: ${releaseAs}" sets an exact version, so the Version line must be "other".`,
-    ];
 
-  if (fromTitle && fromTitle !== chosen) {
-    const fix = {
-      major: "add ! after the type",
-      minor: "use the feat type",
-      patch: "use a type other than feat or chore, without !",
-    }[/** @type {Bump} */ (chosen)];
+  let expected;
+  try {
+    expected = targetVersion(baseVersion, choice);
+  } catch (error) {
+    return [/** @type {Error} */ (error).message];
+  }
+  if (headVersion !== expected) {
     return [
-      `Version is "${chosen}", but the title gives ${fromTitle === "none" ? "no raise" : fromTitle}. To release a ${chosen}, ${fix}.`,
+      `package.json is ${headVersion}, but "${line[0].trim()}" on top of main's ${baseVersion} gives ${expected}. Merge main into the branch and run \`pnpm bump ${choice}\`.`,
     ];
   }
   return [];
@@ -138,11 +154,9 @@ function git(...args) {
   return execFileSync("git", args, { encoding: "utf8" }).trim();
 }
 
-function currentVersion() {
-  const manifest = JSON.parse(
-    readFileSync(new URL("../.release-please-manifest.json", import.meta.url), "utf8"),
-  );
-  return /** @type {string} */ (manifest["."]);
+/** @param {string} base */
+function baseVersion(base) {
+  return /** @type {string} */ (JSON.parse(git("show", `${base}:package.json`)).version);
 }
 
 /** @param {string} base */
@@ -162,28 +176,41 @@ function suggest(base) {
     });
 
   const { bump, reason } = suggestBump({ commits, files });
-  const version = currentVersion();
+  const version = baseVersion(base);
   const next = nextVersions(version);
   console.log(`Suggested: ${bump} (${reason})`);
   console.log(
-    `Last release ${version}: major ${next.major}, minor ${next.minor}, patch ${next.patch}, other: an exact version, or no raise (chore)`,
+    `main is ${version}: major ${next.major}, minor ${next.minor}, patch ${next.patch}, other: an exact version, or no raise`,
   );
-  console.log("If the Release PR is open, its version is the starting point instead.");
+}
+
+/**
+ * @param {string} choice
+ * @param {string} base
+ */
+function apply(choice, base) {
+  const version = targetVersion(baseVersion(base), choice);
+  const path = new URL("../package.json", import.meta.url);
+  const text = readFileSync(path, "utf8");
+  writeFileSync(path, text.replace(/"version":\s*"[^"]*"/, `"version": "${version}"`));
+  console.log(`package.json version set to ${version}. Commit it on this branch.`);
 }
 
 function check() {
   const problems = checkPullRequest({
-    title: process.env["TITLE"] ?? "",
     body: process.env["BODY"] ?? "",
     branch: process.env["BRANCH"] ?? "",
+    baseVersion: process.env["BASE_VERSION"] ?? "",
+    headVersion: process.env["HEAD_VERSION"] ?? "",
   });
   for (const problem of problems) console.log(`::error::${problem}`);
   if (problems.length) process.exit(1);
-  console.log("Version choice matches the title.");
+  console.log("The version matches the chosen bump.");
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [command = "suggest", base = "origin/main"] = process.argv.slice(2);
+  const [command = "suggest", arg = "", base = "origin/main"] = process.argv.slice(2);
   if (command === "check") check();
-  else suggest(base);
+  else if (command === "apply") apply(arg, base);
+  else suggest(arg || base);
 }

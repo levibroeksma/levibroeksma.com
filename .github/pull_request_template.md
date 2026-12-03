@@ -1,16 +1,12 @@
 <!--
-Title: Conventional Commit, e.g. `feat(cv): add education section`.
-It becomes the squash commit on main and decides the next version.
+Title: Conventional Commit, e.g. `feat(cv): add education section`. It becomes the squash commit on main.
 -->
 
-Version: <!-- major | minor | patch | other --> (suggested: <!-- from `pnpm bump:suggest` -->, chosen by <!-- the person who answered -->)
+Version: <!-- major | minor | patch | other: x.y.z | other: no raise --> (suggested: <!-- from `pnpm bump:suggest` -->, chosen by <!-- the person who answered -->)
 
 <!--
-Every merged PR raises the version (ADR 0013). Ask the person before opening the PR; agents never choose.
-The title must match the choice:
-major = `!` after the type, minor = `feat`, patch = any other type except `chore`.
-other = an exact version (add a `Release-As: x.y.z` line here and as a footer of a branch commit),
-or no raise (use the `chore` type).
+Ask the person before opening the PR; agents never choose (ADR 0014).
+Then run `pnpm bump <choice>` and commit package.json. Merging releases the new version.
 -->
 
 ## What and why

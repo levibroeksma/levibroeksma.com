@@ -1,5 +1,7 @@
 # Changelog
 
+From 0.11.3 on, release notes are on [GitHub Releases](https://github.com/levibroeksma/levibroeksma.com/releases) (ADR 0014). This file keeps the history up to 0.11.2.
+
 ## [0.11.2](https://github.com/levibroeksma/levibroeksma.com/compare/v0.11.1...v0.11.2) (2026-12-03)
 
 
