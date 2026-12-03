@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       pull-requests: read
+      contents: read
     steps:
       - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
         env:
@@ -38,6 +39,18 @@ jobs:
           subjectPattern: ^(?![A-Z]).+[^.]$
           subjectPatternError: |
             The summary "{subject}" in "{title}" must start with a lowercase letter and must not end with a period.
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+
+      - name: Check the version choice matches the title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+          BRANCH: ${{ github.head_ref }}
+        run: node scripts/version-bump.mjs check
 
   branch-name:
     name: Branch name

@@ -66,21 +66,41 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 ### Commits, PR titles and versions
 
 - PRs are squash-merged, so **the PR title becomes the commit on `main`** and decides the next version. It must be a Conventional Commit: `type(scope): summary`, with an imperative, lowercase summary and no trailing period. A `PR title` check enforces it.
-- Types and their effect on the version (see [ADR 0008](docs/decisions/0008-versioning-and-releases.md)):
+- Types (see [ADR 0009](docs/decisions/0009-git-workflow.md)):
 
-  | Type                                                        | Use for                                                  | Version |
-  | ----------------------------------------------------------- | -------------------------------------------------------- | ------- |
-  | `feat`                                                      | New section, feature, content type or project case study | minor   |
-  | `fix`                                                       | Bug fixes, content corrections and updates               | patch   |
-  | `perf`                                                      | Performance improvements                                 | patch   |
-  | `refactor`, `style`, `test`, `docs`, `build`, `ci`, `chore` | Everything that doesn't change what visitors get         | none    |
-  | `revert`                                                    | Reverting an earlier change                              | patch   |
+  | Type                                                        | Use for                                                  |
+  | ----------------------------------------------------------- | -------------------------------------------------------- |
+  | `feat`                                                      | New section, feature, content type or project case study |
+  | `fix`                                                       | Bug fixes, content corrections and updates               |
+  | `perf`                                                      | Performance improvements                                 |
+  | `refactor`, `style`, `test`, `docs`, `build`, `ci`, `chore` | Everything that doesn't change what visitors get         |
+  | `revert`                                                    | Reverting an earlier change                              |
 
 - Mark breaking changes (redesign, changed URLs) with `!`: `feat(i18n)!: rename /en/work to /en/projects`.
 - Common scopes: `content`, `i18n`, `cv`, `contact`, `worker`, `design`, `deps`.
 - Write branch commits in the same format (`.gitmessage`), small and focused, with a body that explains why.
 - Fill in the PR body from `.github/pull_request_template.md`, and link the issue with `Closes #N`.
-- Never edit `version` in `package.json`, `.release-please-manifest.json`, `CHANGELOG.md` or tags. release-please owns them. To force a version, add a `Release-As: x.y.z` line to the PR body.
+- Never edit `version` in `package.json`, `.release-please-manifest.json`, `CHANGELOG.md` or tags. release-please owns them.
+
+### Version bump: ask before every PR
+
+Every merged PR raises the version ([ADR 0013](docs/decisions/0013-version-bump-per-pr.md)). **Before opening a PR, always ask the person which bump it gets, and wait for the answer.**
+
+1. Run `pnpm bump:suggest`. It prints a suggested bump with a reason, and the versions each option gives.
+2. Ask one question with exactly four options: **major**, **minor**, **patch** and **other**. Mark the suggestion as recommended and include its reason. Use your environment's question tool (a decision card or `AskUserQuestion`); otherwise ask in plain text. The person's answer overrules the suggestion.
+3. Apply the answer:
+
+   | Answer | PR title                                 | Extra                                                                                    |
+   | ------ | ---------------------------------------- | ---------------------------------------------------------------------------------------- |
+   | major  | `!` after the type or scope (`feat!: …`) | Explain what breaks in the PR body                                                       |
+   | minor  | type `feat`                              |                                                                                          |
+   | patch  | any type except `feat`, without `!`      |                                                                                          |
+   | other  | any type                                 | Ask for the exact version. Add `Release-As: x.y.z` to the PR body and as a commit footer |
+
+4. Fill in the `Version:` line of the PR template, for example `Version: minor (suggested: patch)`. The `PR title` check fails if it doesn't match the title.
+
+If the answer doesn't fit the type that describes the change (minor for a docs-only PR, for example), say so and offer "other" with an exact version rather than mislabelling the change.
+
 - Production deploys only happen when Levi merges the Release PR.
 
 ### CI and automation
@@ -105,5 +125,6 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 | `pnpm linkcheck`                    | Check internal links in `dist/` (run after `pnpm build`)                  |
 | `pnpm test:e2e`                     | End-to-end and accessibility tests (Playwright with axe), against `dist/` |
 | `pnpm check`                        | All of the above, in CI order                                             |
+| `pnpm bump:suggest`                 | Suggest the version bump for the current branch (ask before every PR)     |
 
 The first time, install the Playwright browser with `pnpm exec playwright install chromium`.

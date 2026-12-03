@@ -47,6 +47,7 @@ git config commit.template .gitmessage
 
 - Branches are named `<type>/<short-description>`, for example `feat/contact-form`.
 - PR titles follow [Conventional Commits](https://www.conventionalcommits.org). PRs are squash-merged, so the title becomes the commit on `main`.
+- Every merged PR raises the version. Before opening a PR, run `pnpm bump:suggest` and choose major, minor, patch or other; the title must match the choice (`!` = major, `feat` = minor, any other type = patch, other = `Release-As: x.y.z`).
 - [release-please](https://github.com/googleapis/release-please) keeps a Release PR open. Merging it publishes a GitHub Release and deploys the site.
 
-See [ADR 0008](docs/decisions/0008-versioning-and-releases.md), [ADR 0009](docs/decisions/0009-git-workflow.md) and [ADR 0010](docs/decisions/0010-ci-and-automation.md).
+See [ADR 0008](docs/decisions/0008-versioning-and-releases.md), [ADR 0009](docs/decisions/0009-git-workflow.md), [ADR 0010](docs/decisions/0010-ci-and-automation.md) and [ADR 0013](docs/decisions/0013-version-bump-per-pr.md).

@@ -13,7 +13,7 @@ Agents need fast, unambiguous feedback, and Levi needs to review their work with
 
 Workflow `.github/workflows/pr.yml`, on every PR to `main`:
 
-- `PR title`: Conventional Commits title (`amannn/action-semantic-pull-request`).
+- `PR title`: Conventional Commits title (`amannn/action-semantic-pull-request`), and the `Version:` line in the body matches the title ([ADR 0013](0013-version-bump-per-pr.md)).
 - `Branch name`: matches [ADR 0009](0009-git-workflow.md).
 
 Added when the site is scaffolded, as one required `CI` job:
@@ -35,7 +35,7 @@ Only from the release workflow, see [ADR 0008](0008-versioning-and-releases.md).
 ### Dependencies
 
 - Dependabot, weekly on Monday, for npm and GitHub Actions. Minor and patch updates are grouped into one PR per ecosystem. Majors get their own PR.
-- Commit prefixes: `fix(deps)` for production npm dependencies (patch release), `chore(deps)` for dev dependencies and Actions (no release).
+- Commit prefixes: `fix(deps)` for production npm dependencies, `chore(deps)` for dev dependencies and Actions. Both are patch releases since [ADR 0013](0013-version-bump-per-pr.md).
 - Levi reviews and merges Dependabot PRs. No auto-merge.
 
 ### Supply chain and security
