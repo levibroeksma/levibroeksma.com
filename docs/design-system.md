@@ -6,6 +6,7 @@ The design system grows component by component. Each part starts as an approved 
 - **Source:** the "Sticky split" about section, approved by Levi on 2026-12-03 (private mockup artifact, desktop and phone in both themes).
 - **Source:** the "Year rows" experience section, approved by Levi on 2026-12-03 (private mockup artifact, desktop and phone in both themes).
 - **Source:** the "Orbit with numbered rings" stack section, approved by Levi on 2026-12-03 (private mockup artifact, desktop and phone in both themes).
+- **Source:** the "Carousel" project tiles, approved by Levi on 2026-12-03 (private mockup artifact, desktop and phone in both themes; sample projects and covers).
 - **Code:** tokens in [`src/styles/tokens.css`](../src/styles/tokens.css), globals in [`src/styles/global.css`](../src/styles/global.css). Components use scoped `<style>` blocks built on these tokens.
 - **Status:** tokens and fonts are in place. The components below are specified, not built yet.
 
@@ -193,6 +194,17 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - No skill levels or bars. Content: the groups and their tools per language, from content, not the component.
 - Semantics: a `<section>` with an `<h2>`; the orbit is a list of groups (visually hidden `<h3>` per group, in key order) each with a list of tools.
 
+### ProjectsSection ("Carousel")
+
+- Below the StackSection. A heading row, then a row of project cards that runs off the right edge so the next card peeks in.
+- **Heading row:** kicker in mono accent ("// projecten" / "// projects") and a heading in `--font-display` (60px desktop, 46px phone) with an italic accent phrase on the left; a glass Button "Alle projecten" / "All projects" with an arrow-up-right icon on the right, aligned to the bottom of the heading. On phones the button sits under the heading.
+- **Rail:** a native horizontal scroller (`overflow-x: auto`, `scroll-snap-type: x mandatory`, one snap point per card) that bleeds into the right page gutter. Cards 380px wide (300px on phones), gap 20px (14px on phones).
+- **Card:** the card effect, padding about 14px with 26px at the bottom. A cover image on top, 300px tall (220px on phones), `--radius-icon` (14px) with a glass border. Below it the project name in `--font-display` (30px), a mono 13px accent line with client or context and years, and a one-line summary in `--text-body` muted. The newest project uses the highlighted card style.
+- **Controls:** under the rail, round 48px previous (glass) and next (solid `--color-accent-fill`) buttons with arrow-left and arrow-right icons, then a 2px progress line (track `--color-ring`, fill `--color-accent`, max 240px) showing the scroll position. Left and right arrow keys move one card; a button is disabled at its end of the rail; touch devices swipe. Reduced motion: no smooth scrolling.
+- **Icons:** Iconoir, regular, 1.5px stroke in `currentColor` (the set Levi picked for the coffee-cup icon).
+- Content: a handful of featured projects per language from the projects content collection; each card links to its project page and the button to the projects page.
+- Semantics: a `<section>` with an `<h2>`; the rail is a labelled list; each card is an `<article>` with an `<h3>` link; covers have alt text in both languages.
+
 ## Accessibility
 
 - Contrast as above; checked by axe in e2e tests for every page in both languages.
@@ -204,4 +216,4 @@ Specified from the approved design. Built one by one in later PRs, each with its
 
 - Motion: no animations or transitions are designed yet.
 - Theme toggle: the theme follows the system setting; a manual toggle is not designed.
-- Everything below the stack section: project tiles, CV page, project pages, footer and the contact form.
+- Everything below the project tiles: CV page, project pages, footer and the contact form.
