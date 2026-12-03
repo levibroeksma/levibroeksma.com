@@ -7,7 +7,7 @@
  *   Version: patch (suggested: patch, chosen by Levi)
  *
  * The person must be asked first; see .claude/skills/version-bump/SKILL.md and
- * ADR 0013. Exit code 2 blocks the tool call and shows the message to Claude.
+ * ADR 0014. Exit code 2 blocks the tool call and shows the message to Claude.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -62,9 +62,10 @@ export function guard(event) {
   }
   if (chosenLine.test(body)) return null;
   return [
-    "Blocked: every PR needs the person's version-bump choice first (ADR 0013).",
+    "Blocked: every PR needs the person's version-bump choice first (ADR 0014).",
     "Follow .claude/skills/version-bump/SKILL.md: run `pnpm bump:suggest`, ask the person major, minor, patch or other",
-    "with the suggestion marked as recommended, wait for their answer, then put this line in the PR body:",
+    "with the suggestion marked as recommended, wait for their answer, run `pnpm bump <choice>`, commit it,",
+    "then put this line in the PR body:",
     "Version: <choice> (suggested: <suggestion>, chosen by <their name>)",
   ].join("\n");
 }

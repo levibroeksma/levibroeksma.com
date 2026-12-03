@@ -54,7 +54,7 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 
 - Before considering work done, run `pnpm check` (typecheck, lint, format check, unit tests, build, link check, end-to-end tests). CI runs the same command.
 - Never push to `main`. All changes go through a pull request.
-- **Only Levi merges.** Never merge a PR, never enable auto-merge, and never merge or edit the Release PR.
+- **Only Levi merges.** Never merge a PR and never enable auto-merge.
 
 ### Branches
 
@@ -65,44 +65,37 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 
 ### Commits, PR titles and versions
 
-- PRs are squash-merged, so **the PR title becomes the commit on `main`** and decides the next version. It must be a Conventional Commit: `type(scope): summary`, with an imperative, lowercase summary and no trailing period. A `PR title` check enforces it.
+- PRs are squash-merged, so **the PR title becomes the commit on `main`**. It must be a Conventional Commit: `type(scope): summary`, with an imperative, lowercase summary and no trailing period. A `PR title` check enforces it. The type describes the change; it doesn't decide the version.
 - Types (see [ADR 0009](docs/decisions/0009-git-workflow.md)):
 
-  | Type                                               | Use for                                                  |
-  | -------------------------------------------------- | -------------------------------------------------------- |
-  | `feat`                                             | New section, feature, content type or project case study |
-  | `fix`                                              | Bug fixes, content corrections and updates               |
-  | `perf`                                             | Performance improvements                                 |
-  | `refactor`, `style`, `test`, `docs`, `build`, `ci` | Everything that doesn't change what visitors get         |
-  | `chore`                                            | Only when the answer is "other: no raise" (see below)    |
-  | `revert`                                           | Reverting an earlier change                              |
+  | Type                                                        | Use for                                                  |
+  | ----------------------------------------------------------- | -------------------------------------------------------- |
+  | `feat`                                                      | New section, feature, content type or project case study |
+  | `fix`                                                       | Bug fixes, content corrections and updates               |
+  | `perf`                                                      | Performance improvements                                 |
+  | `refactor`, `style`, `test`, `docs`, `build`, `ci`, `chore` | Everything that doesn't change what visitors get         |
+  | `revert`                                                    | Reverting an earlier change                              |
 
 - Mark breaking changes (redesign, changed URLs) with `!`: `feat(i18n)!: rename /en/work to /en/projects`.
 - Common scopes: `content`, `i18n`, `cv`, `contact`, `worker`, `design`, `deps`.
 - Write branch commits in the same format (`.gitmessage`), small and focused, with a body that explains why.
 - Fill in the PR body from `.github/pull_request_template.md`, and link the issue with `Closes #N`.
-- Never edit `version` in `package.json`, `.release-please-manifest.json`, `CHANGELOG.md` or tags. release-please owns them.
+- Never create tags or GitHub Releases by hand, and never edit `CHANGELOG.md` (frozen at 0.11.2). Change `version` in `package.json` only with `pnpm bump`.
 
-### Version bump: ask before every PR
+### Version bump: ask before every PR, bump in the PR
 
-Every merged PR raises the version ([ADR 0013](docs/decisions/0013-version-bump-per-pr.md)). **Before opening a PR, always ask the person which bump it gets, and wait for the answer. Never choose it yourself.** Claude Code: use the `version-bump` skill ([.claude/skills/version-bump/SKILL.md](.claude/skills/version-bump/SKILL.md)); a hook blocks PR creation until the PR body records the person's choice.
+Every PR raises the version in its own `package.json`, and merging it into `main` releases that version ([ADR 0014](docs/decisions/0014-release-on-merge.md)). **Before opening a PR, always ask the person which bump it gets, and wait for the answer. Never choose it yourself.** Claude Code: use the `version-bump` skill ([.claude/skills/version-bump/SKILL.md](.claude/skills/version-bump/SKILL.md)); a hook blocks PR creation until the PR body records the person's choice.
 
-1. Run `pnpm bump:suggest`. It prints a suggested bump with a reason, and the versions each option gives.
-2. Ask one question with exactly four options: **major**, **minor**, **patch** and **other**. Mark the suggestion as recommended and include its reason. Use your environment's question tool (a decision card or `AskUserQuestion`); otherwise ask in plain text. The person's answer overrules the suggestion.
-3. Apply the answer:
+1. Run `pnpm bump:suggest`. It prints a suggested bump with a reason, and the versions each option gives on top of `main`.
+2. Ask one question with exactly four options: **major**, **minor**, **patch** and **other**. Mark the suggestion as recommended and include its reason. Use your environment's question tool (a decision card or `AskUserQuestion`); otherwise ask in plain text. The person's answer overrules the suggestion. If they choose other, ask the follow-up: an exact version, or no raise.
+3. Run `pnpm bump <major|minor|patch|x.y.z|none>` and commit the `package.json` change on the branch.
+4. Put the `Version:` line at the top of the PR body: `Version: minor (suggested: patch, chosen by Levi)`, or `Version: other: 1.0.0 (…)` / `Version: other: no raise (…)`.
 
-   | Answer | PR title                                        | Extra                                                                                                                                                                   |
-   | ------ | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-   | major  | `!` after the type or scope (`feat!: …`)        | Explain what breaks in the PR body                                                                                                                                      |
-   | minor  | type `feat`                                     |                                                                                                                                                                         |
-   | patch  | any type except `feat` and `chore`, without `!` |                                                                                                                                                                         |
-   | other  | any type, or `chore` for no raise               | Ask a follow-up: an exact version, or no raise. For an exact version, add `Release-As: x.y.z` to the PR body and as a commit footer. For no raise, use the `chore` type |
+The `PR title` check fails if the line is missing, doesn't name who chose, or `package.json` isn't exactly that bump above `main`.
 
-4. Fill in the `Version:` line of the PR template with who chose it, for example `Version: minor (suggested: patch, chosen by Levi)`. The `PR title` check fails if the line is missing, doesn't name who chose it, or doesn't match the title.
+When `main` moves (another PR merged), the branch must be updated before merging: merge `main` in, resolve the `package.json` conflict by running `pnpm bump` again with the same answer, and push. Ask again only if the PR's contents changed meaningfully.
 
-If the answer doesn't fit the type that describes the change (minor for a docs-only PR, for example), say so and offer "other" with an exact version rather than mislabelling the change. Never use `chore` unless the answer was "other: no raise".
-
-- Production deploys only happen when Levi merges the Release PR.
+- A merge to `main` with a new version tags `vX.Y.Z`, publishes a GitHub Release and (once the Worker exists) deploys. A merge without a version change (other: no raise, Dependabot) doesn't release.
 
 ### CI and automation
 
@@ -127,5 +120,6 @@ If the answer doesn't fit the type that describes the change (minor for a docs-o
 | `pnpm test:e2e`                     | End-to-end and accessibility tests (Playwright with axe), against `dist/` |
 | `pnpm check`                        | All of the above, in CI order                                             |
 | `pnpm bump:suggest`                 | Suggest the version bump for the current branch (ask before every PR)     |
+| `pnpm bump <choice>`                | Set `package.json` to the chosen bump above `main`                        |
 
 The first time, install the Playwright browser with `pnpm exec playwright install chromium`.
