@@ -85,7 +85,7 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 
 ### Version bump: ask before every PR
 
-Every merged PR raises the version ([ADR 0013](docs/decisions/0013-version-bump-per-pr.md)). **Before opening a PR, always ask the person which bump it gets, and wait for the answer.**
+Every merged PR raises the version ([ADR 0013](docs/decisions/0013-version-bump-per-pr.md)). **Before opening a PR, always ask the person which bump it gets, and wait for the answer. Never choose it yourself.** Claude Code: use the `version-bump` skill ([.claude/skills/version-bump/SKILL.md](.claude/skills/version-bump/SKILL.md)); a hook blocks PR creation until the PR body records the person's choice.
 
 1. Run `pnpm bump:suggest`. It prints a suggested bump with a reason, and the versions each option gives.
 2. Ask one question with exactly four options: **major**, **minor**, **patch** and **other**. Mark the suggestion as recommended and include its reason. Use your environment's question tool (a decision card or `AskUserQuestion`); otherwise ask in plain text. The person's answer overrules the suggestion.
@@ -98,7 +98,7 @@ Every merged PR raises the version ([ADR 0013](docs/decisions/0013-version-bump-
    | patch  | any type except `feat` and `chore`, without `!` |                                                                                                                                                                         |
    | other  | any type, or `chore` for no raise               | Ask a follow-up: an exact version, or no raise. For an exact version, add `Release-As: x.y.z` to the PR body and as a commit footer. For no raise, use the `chore` type |
 
-4. Fill in the `Version:` line of the PR template, for example `Version: minor (suggested: patch)`. The `PR title` check fails if it doesn't match the title.
+4. Fill in the `Version:` line of the PR template with who chose it, for example `Version: minor (suggested: patch, chosen by Levi)`. The `PR title` check fails if the line is missing, doesn't name who chose it, or doesn't match the title.
 
 If the answer doesn't fit the type that describes the change (minor for a docs-only PR, for example), say so and offer "other" with an exact version rather than mislabelling the change. Never use `chore` unless the answer was "other: no raise".
 
