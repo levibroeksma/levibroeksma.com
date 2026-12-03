@@ -159,7 +159,7 @@ function suggest(base) {
   const next = nextVersions(version);
   console.log(`Suggested: ${bump} (${reason})`);
   console.log(
-    `Last release ${version}: major ${next.major}, minor ${next.minor}, patch ${next.patch}, other: an exact version`,
+    `Last release ${version}: major ${next.major}, minor ${next.minor}, patch ${next.patch}, other: an exact version, or no raise (chore)`,
   );
   console.log("If the Release PR is open, its version is the starting point instead.");
 }
