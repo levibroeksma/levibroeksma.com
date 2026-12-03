@@ -1,0 +1,80 @@
+/*
+ * Design tokens for levibroeksma.com.
+ *
+ * Source: the approved "Blended portrait" menu bar and hero (2026-12-03).
+ * Documentation: docs/design-system.md. Every colour, font, size, radius and
+ * effect used in components comes from here; don't hard-code design values.
+ *
+ * Themes: light and dark are equal. The viewer's system setting decides,
+ * and `data-theme="light" | "dark"` on <html> overrides it.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Colour: one blue, layered from the edges inwards */
+  --color-bg: light-dark(#eef2f9, #050a18);
+  --color-surface: light-dark(#e2e9f6, #081129);
+  --color-ink: light-dark(#0b1530, #eaf0ff);
+  --color-ink-muted: light-dark(#4f5c7a, #93a1c4);
+  --color-accent: light-dark(#2a5bf0, #4d7cff);
+  --color-accent-fill: light-dark(#2a5bf0, #3d6af0);
+  --color-on-accent: #fff;
+  --color-glass: light-dark(rgb(255 255 255 / 55%), rgb(30 52 120 / 38%));
+  --color-glass-border: light-dark(rgb(42 91 240 / 22%), rgb(130 165 255 / 28%));
+  --color-thread: light-dark(rgb(42 91 240 / 35%), rgb(120 155 255 / 50%));
+  --color-glow: color-mix(in srgb, var(--color-accent) 30%, var(--color-surface));
+
+  /* Typography */
+  --font-display: "Instrument Serif", georgia, serif;
+  --font-body: "Outfit Variable", "Outfit", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
+  --text-hero: clamp(3.25rem, 2.2rem + 4.4vw, 6rem);
+  --text-menu: 4rem;
+  --text-lead: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-body: 1rem;
+  --text-button: 0.9375rem;
+  --text-label: 0.8125rem;
+  --leading-tight: 0.95;
+  --leading-body: 1.55;
+  --tracking-display: -0.02em;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Spacing: 4px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --content-max: 80rem;
+
+  /* Radius */
+  --radius-tag: 0.625rem;
+  --radius-icon: 0.875rem;
+  --radius-sheet: 1.25rem;
+  --radius-pill: 999px;
+
+  /* Effects */
+  --blur-glass: 10px;
+  --border-hairline: 1px;
+  --shadow-accent: 0 8px 30px color-mix(in srgb, var(--color-accent) 45%, transparent);
+  --glow-dot: 0 0 10px var(--color-accent);
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-offset: 3px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

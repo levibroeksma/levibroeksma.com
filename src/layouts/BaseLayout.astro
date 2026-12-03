@@ -1,8 +1,9 @@
 ---
 import { localizedPath, locales, useTranslations, type Locale } from "../i18n";
+import "../styles/global.css";
 
-// Document shell only: language, metadata and hreflang. No styling or visual
-// structure until the design system exists.
+// Document shell: language, metadata, hreflang and the global design tokens.
+// Visual structure (header, menu, footer) comes from components.
 
 interface Props {
   locale: Locale;
