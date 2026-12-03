@@ -1,7 +1,8 @@
 /*
  * Design tokens for levibroeksma.com.
  *
- * Source: the approved "Blended portrait" menu bar and hero (2026-12-03).
+ * Source: the approved "Blended portrait" menu bar and hero, and the
+ * "Sticky split" about section (both approved 2026-12-03).
  * Documentation: docs/design-system.md. Every colour, font, size, radius and
  * effect used in components comes from here; don't hard-code design values.
  *
@@ -24,6 +25,11 @@
   --color-glass-border: light-dark(rgb(38 88 240 / 22%), rgb(130 165 255 / 28%));
   --color-thread: light-dark(rgb(38 88 240 / 35%), rgb(120 155 255 / 50%));
   --color-glow: color-mix(in srgb, var(--color-accent) 30%, var(--color-surface));
+  --color-card: light-dark(#d6e0f2, #0c1838);
+  --color-card-border-active: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  --color-number: color-mix(in srgb, var(--color-accent) 13%, transparent);
+  --color-number-active: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  --color-ring: color-mix(in srgb, var(--color-accent) 20%, transparent);
 
   /* Typography */
   --font-display: "Instrument Serif", georgia, serif;
@@ -35,6 +41,9 @@
   --text-body: 1rem;
   --text-button: 0.9375rem;
   --text-label: 0.8125rem;
+  --text-statement: clamp(3.125rem, 2.4rem + 3.1vw, 4.75rem);
+  --text-card-title: clamp(1.5625rem, 1.4rem + 0.6vw, 2rem);
+  --text-number: clamp(7.875rem, 6.5rem + 5vw, 10.625rem);
   --leading-tight: 0.95;
   --leading-body: 1.55;
   --tracking-display: -0.02em;
@@ -67,6 +76,9 @@
   --border-hairline: 1px;
   --shadow-accent: 0 8px 30px color-mix(in srgb, var(--color-accent) 45%, transparent);
   --glow-dot: 0 0 10px var(--color-accent);
+  --shadow-card-active:
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 30%, transparent),
+    0 20px 60px -20px color-mix(in srgb, var(--color-accent) 45%, transparent);
   --focus-ring: 2px solid var(--color-accent);
   --focus-offset: 3px;
 }
