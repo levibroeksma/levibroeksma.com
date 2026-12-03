@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.2](https://github.com/levibroeksma/levibroeksma.com/compare/v0.11.1...v0.11.2) (2026-12-03)
+
+
+### Documentation
+
+* **design:** specify the approved stack section ([#15](https://github.com/levibroeksma/levibroeksma.com/issues/15)) ([4af0e65](https://github.com/levibroeksma/levibroeksma.com/commit/4af0e65f3647973b06c865a4f754a05c425154ec))
+
 ## [0.11.1](https://github.com/levibroeksma/levibroeksma.com/compare/v0.11.0...v0.11.1) (2026-12-03)
 
 
