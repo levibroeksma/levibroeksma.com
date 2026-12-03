@@ -12,7 +12,7 @@ levibroeksma.com is Levi Broeksma's bilingual (Dutch and English) portfolio: an 
 
 ## Stack
 
-Astro (static output, TypeScript strict), content collections with Zod schemas, and a Cloudflare Worker with static assets for `/` (language redirect) and `/api/*` (contact form). Builds and deploys run in GitHub Actions. Package manager: pnpm.
+Astro (static output, TypeScript strict), content collections with Zod schemas, component-scoped CSS with design tokens, and a Cloudflare Worker with static assets for `/` (language redirect) and `/api/*` (contact form). Builds and deploys run in GitHub Actions. Package manager: pnpm.
 
 ## Rules
 
@@ -27,9 +27,23 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 - TypeScript strict. No `any` without a comment explaining why.
 - Prefer Astro components. Use a Vue or React island only when client-side state is needed.
 - Ship as little client-side JavaScript as possible. Forms must work without JavaScript.
-- Use design tokens (`src/styles/tokens.css`) for colour, spacing, type, and similar values. Don't hard-code those values.
 - Accessibility is required: semantic HTML, WCAG 2.2 AA contrast, visible focus, `prefers-reduced-motion`, and alt text in both languages.
 - Free tier only. Don't introduce paid services or dependencies that need an account without an ADR.
+
+### Styling
+
+See [ADR 0012](docs/decisions/0012-component-scoped-css.md).
+
+- Style a component in its own scoped style block. Don't add component styles to `src/styles/global.css`, which is only for the reset, base element styles and a few utilities.
+- Use design tokens from `src/styles/tokens.css` for colour, type, spacing, borders, radius, shadows, motion and `z-index`. If a value you need has no token, add the token to `tokens.css` (both themes for colours) instead of hard-coding it. Stylelint fails on raw values.
+- Use `:global()` only to style slotted or rendered Markdown content.
+- Use logical properties (`margin-inline`, `inline-size`) rather than physical ones.
+
+### Pages and i18n
+
+- Write each page once in `src/pages/[locale]/` with `getStaticPaths` over `locales`. Don't create separate `nl/` and `en/` page files.
+- Build links with `localizedPath()` from `src/i18n`, never by concatenating strings.
+- Add every new page template to `tests/e2e/pages.spec.ts`, so it is checked with axe in both languages.
 
 ### Worker
 
@@ -44,7 +58,7 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 
 ### Workflow
 
-- Before considering work done, run `pnpm check` (typecheck, lint, tests, build). The command is added when the project is scaffolded.
+- Before considering work done, run `pnpm check` (typecheck, lint, format check, unit tests, build, link check, end-to-end tests). CI runs the same command.
 - Never push to `main`. All changes go through a pull request.
 - **Only Levi merges.** Never merge a PR, never enable auto-merge, and never merge or edit the Release PR.
 
@@ -60,13 +74,13 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 - PRs are squash-merged, so **the PR title becomes the commit on `main`** and decides the next version. It must be a Conventional Commit: `type(scope): summary`, with an imperative, lowercase summary and no trailing period. A `PR title` check enforces it.
 - Types and their effect on the version (see [ADR 0008](docs/decisions/0008-versioning-and-releases.md)):
 
-  | Type | Use for | Version |
-  | ---- | ------- | ------- |
-  | `feat` | New section, feature, content type or project case study | minor |
-  | `fix` | Bug fixes, content corrections and updates | patch |
-  | `perf` | Performance improvements | patch |
-  | `refactor`, `style`, `test`, `docs`, `build`, `ci`, `chore` | Everything that doesn't change what visitors get | none |
-  | `revert` | Reverting an earlier change | patch |
+  | Type                                                        | Use for                                                  | Version |
+  | ----------------------------------------------------------- | -------------------------------------------------------- | ------- |
+  | `feat`                                                      | New section, feature, content type or project case study | minor   |
+  | `fix`                                                       | Bug fixes, content corrections and updates               | patch   |
+  | `perf`                                                      | Performance improvements                                 | patch   |
+  | `refactor`, `style`, `test`, `docs`, `build`, `ci`, `chore` | Everything that doesn't change what visitors get         | none    |
+  | `revert`                                                    | Reverting an earlier change                              | patch   |
 
 - Mark breaking changes (redesign, changed URLs) with `!`: `feat(i18n)!: rename /en/work to /en/projects`.
 - Common scopes: `content`, `i18n`, `cv`, `contact`, `worker`, `design`, `deps`.
@@ -77,11 +91,25 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 
 ### CI and automation
 
-- Required checks: `PR title`, `Branch name`, and the `CI` job once it exists. Fix failures; never skip or disable a check or test to get green.
+- Required checks: `PR title`, `Branch name` and `CI`. Fix failures; never skip or disable a check or test to get green.
 - Pin third-party GitHub Actions to a full commit SHA with the version in a comment, and give workflows least-privilege `permissions`.
 - Dependabot opens grouped update PRs on Mondays. Don't merge them; Levi does.
 - When a ruleset or workflow job name changes, update `.github/rulesets/main.json` and the docs in the same PR.
 
 ## Commands
 
-To be added when the project is scaffolded.
+| Command                             | What it does                                                              |
+| ----------------------------------- | ------------------------------------------------------------------------- |
+| `pnpm install`                      | Install dependencies                                                      |
+| `pnpm dev`                          | Start the dev server at http://localhost:4321                             |
+| `pnpm build`                        | Build the static site to `dist/`                                          |
+| `pnpm preview`                      | Serve `dist/` locally                                                     |
+| `pnpm typecheck`                    | `astro check` (TypeScript and Astro files)                                |
+| `pnpm lint`                         | ESLint and Stylelint                                                      |
+| `pnpm format` / `pnpm format:check` | Format with Prettier / check formatting                                   |
+| `pnpm test`                         | Unit tests (Vitest)                                                       |
+| `pnpm linkcheck`                    | Check internal links in `dist/` (run after `pnpm build`)                  |
+| `pnpm test:e2e`                     | End-to-end and accessibility tests (Playwright with axe), against `dist/` |
+| `pnpm check`                        | All of the above, in CI order                                             |
+
+The first time, install the Playwright browser with `pnpm exec playwright install chromium`.

@@ -1,0 +1,33 @@
+---
+import { localeNames, localizedPath, otherLocale, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+  /** Current page path without the locale prefix. */
+  path: string;
+}
+
+const { locale, path } = Astro.props;
+const target = otherLocale(locale);
+---
+
+<a class="language-switcher" href={localizedPath(target, path)} hreflang={target} lang={target}>
+  {localeNames[target]}
+</a>
+
+<style>
+  .language-switcher {
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+    transition: border-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .language-switcher:hover {
+    border-color: var(--color-accent);
+  }
+</style>

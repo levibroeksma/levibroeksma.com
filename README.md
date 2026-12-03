@@ -4,7 +4,7 @@ Personal website and portfolio of Levi Broeksma, a full stack engineer. It's an 
 
 ## Status
 
-Planning. The architecture is documented, and the implementation hasn't started yet.
+Scaffolded. The Astro site, i18n routing and CI checks are in place, with placeholder pages. CV content, the Worker and the design come next.
 
 ## Stack
 
@@ -21,7 +21,21 @@ Planning. The architecture is documented, and the implementation hasn't started 
 
 ## Development
 
-Setup and commands will be added once the project is scaffolded. The planned tools are Node LTS and pnpm.
+Requirements: Node 24 (see `.nvmrc`) and pnpm (the version is pinned in `package.json`; `corepack enable` picks it up).
+
+```sh
+pnpm install
+pnpm exec playwright install chromium   # once, for the end-to-end tests
+pnpm dev                                # http://localhost:4321
+```
+
+Before pushing, run all checks:
+
+```sh
+pnpm check
+```
+
+See [AGENTS.md](AGENTS.md#commands) for the individual commands.
 
 Use the commit message template:
 

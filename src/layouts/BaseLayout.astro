@@ -1,0 +1,101 @@
+---
+import "../styles/global.css";
+import LanguageSwitcher from "../components/LanguageSwitcher.astro";
+import { localizedPath, locales, useTranslations, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+  /** Page title. The site name is appended unless it is the same. */
+  title: string;
+  description?: string;
+  /** Page path without the locale prefix, such as `/` or `/cv/`. */
+  path: string;
+  /** Leave out canonical and hreflang links, for pages such as the 404. */
+  noindex?: boolean;
+}
+
+const { locale, title, description, path, noindex = false } = Astro.props;
+const t = useTranslations(locale);
+const site = Astro.site ?? new URL("https://levibroeksma.com");
+const siteName = t("site.name");
+const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
+const canonical = new URL(localizedPath(locale, path), site);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description ?? t("site.description")} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {locales.map((alternate) => (
+          <link
+            rel="alternate"
+            hreflang={alternate}
+            href={new URL(localizedPath(alternate, path), site)}
+          />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={new URL("/", site)} />
+      </>
+    )}
+  </head>
+  <body>
+    <a class="skip-link visually-hidden" href="#main">
+      {t("nav.skipToContent")}
+    </a>
+    <header class="site-header">
+      <a class="site-name" href={localizedPath(locale)}>
+        {siteName}
+      </a>
+      <LanguageSwitcher locale={locale} path={path} />
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    inset-block-start: var(--space-2);
+    inset-inline-start: var(--space-2);
+    z-index: var(--z-skip-link);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
+  .site-header {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+    justify-content: space-between;
+    max-inline-size: var(--content-width);
+    margin-inline: auto;
+    padding: var(--space-4);
+  }
+
+  .site-name {
+    color: var(--color-text);
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+  }
+
+  main {
+    max-inline-size: var(--content-width);
+    margin-inline: auto;
+    padding: var(--space-8) var(--space-4);
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>
