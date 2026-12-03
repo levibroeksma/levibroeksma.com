@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { defaultLocale, localizedPath, useTranslations } from "../i18n";
+
+// Root 404 for URLs outside /nl/ and /en/. Shown in Dutch, the default
+// language, with a link to the English home page.
+const t = useTranslations(defaultLocale);
+const en = useTranslations("en");
+---
+
+<BaseLayout locale={defaultLocale} title={t("notFound.title")} path="/" noindex>
+  <h1>{t("notFound.title")}</h1>
+  <p>{t("notFound.body")}</p>
+  <p>
+    <a href={localizedPath("nl")}>{t("notFound.backHome")}</a>
+  </p>
+  <p lang="en">
+    <a href={localizedPath("en")}>{en("notFound.backHome")}</a>
+  </p>
+</BaseLayout>

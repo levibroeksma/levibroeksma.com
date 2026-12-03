@@ -15,11 +15,11 @@ levibroeksma.com is Levi Broeksma's personal portfolio. It is:
 
 ## Roadmap
 
-| Phase | Scope | Status |
-| ----- | ----- | ------ |
-| 1 | Online CV (Dutch and English), contact form, downloadable PDF | Planned |
-| 2 | Project showcases (case studies) | Planned |
-| 3 | Blog or notes | Maybe, not a goal yet |
+| Phase | Scope                                                         | Status                |
+| ----- | ------------------------------------------------------------- | --------------------- |
+| 1     | Online CV (Dutch and English), contact form, downloadable PDF | Planned               |
+| 2     | Project showcases (case studies)                              | Planned               |
+| 3     | Blog or notes                                                 | Maybe, not a goal yet |
 
 The architecture keeps phase 2 and 3 cheap to add: each is a new content collection plus a few pages.
 

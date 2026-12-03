@@ -1,0 +1,54 @@
+---
+import { localizedPath, locales, useTranslations, type Locale } from "../i18n";
+
+// Document shell only: language, metadata and hreflang. No styling or visual
+// structure until the design system exists.
+
+interface Props {
+  locale: Locale;
+  /** Page title. The site name is appended unless it is the same. */
+  title: string;
+  description?: string;
+  /** Page path without the locale prefix, such as `/` or `/cv/`. */
+  path: string;
+  /** Leave out canonical and hreflang links, for pages such as the 404. */
+  noindex?: boolean;
+}
+
+const { locale, title, description, path, noindex = false } = Astro.props;
+const t = useTranslations(locale);
+const site = Astro.site ?? new URL("https://levibroeksma.com");
+const siteName = t("site.name");
+const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
+const canonical = new URL(localizedPath(locale, path), site);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description ?? t("site.description")} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {locales.map((alternate) => (
+          <link
+            rel="alternate"
+            hreflang={alternate}
+            href={new URL(localizedPath(alternate, path), site)}
+          />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={new URL("/", site)} />
+      </>
+    )}
+  </head>
+  <body>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
