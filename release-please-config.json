@@ -8,6 +8,7 @@
       "release-type": "node",
       "package-name": "levibroeksma.com",
       "initial-version": "0.1.0",
+      "release-as": "0.11.0",
       "bump-minor-pre-major": true,
       "bump-patch-for-minor-pre-major": false,
       "changelog-sections": [
