@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.1](https://github.com/levibroeksma/levibroeksma.com/compare/v0.11.0...v0.11.1) (2026-12-03)
+
+
+### CI
+
+* **release:** ask for the version bump before every pr ([#13](https://github.com/levibroeksma/levibroeksma.com/issues/13)) ([be112ed](https://github.com/levibroeksma/levibroeksma.com/commit/be112edc233af3d73a79c5b6aed6ae21877b29a2))
+
 ## 0.11.0 (2026-12-03)
 
 
