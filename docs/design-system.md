@@ -1,0 +1,153 @@
+# Design system
+
+The design system grows component by component. Each part starts as an approved design and only then becomes code (see [ADR 0012](decisions/0012-design-system-foundations.md)).
+
+- **Source:** the "Blended portrait" menu bar and hero, approved by Levi on 2026-12-03. The mockup (desktop light and dark, phone light and dark, phone menu open) is a private artifact because it contains Levi's photo; it is not in this public repository.
+- **Code:** tokens in [`src/styles/tokens.css`](../src/styles/tokens.css), globals in [`src/styles/global.css`](../src/styles/global.css). Components use scoped `<style>` blocks built on these tokens.
+- **Status:** tokens and fonts are in place. The components below are specified, not built yet.
+
+## Principles
+
+- **One blue, layered.** The page is built from shades of one navy blue, darkest at the edges and lighter towards a soft glow behind the photo. Depth comes from tone-on-tone layers and translucency, not from extra colours.
+- **Light and dark are equal.** Same layout and the same blue in both themes. The viewer's system setting decides; `data-theme` on `<html>` overrides it.
+- **Three typefaces, three jobs.** Italic serif for display, mono for labels and navigation, a geometric sans for reading.
+- **Generous space.** Wide margins and few elements per screen.
+- **Always readable.** Decoration (glass, glow, threads, layering) never reduces text below WCAG 2.2 AA contrast.
+
+## Colour
+
+All colours are tokens. Values are `light / dark`.
+
+| Token                  | Light                 | Dark                   | Use                                    |
+| ---------------------- | --------------------- | ---------------------- | -------------------------------------- |
+| `--color-bg`           | `#eef2f9`             | `#050a18`              | Page background, outer edges           |
+| `--color-surface`      | `#e2e9f6`             | `#081129`              | Hero and section background            |
+| `--color-ink`          | `#0b1530`             | `#eaf0ff`              | Headings and primary text              |
+| `--color-ink-muted`    | `#4f5c7a`             | `#93a1c4`              | Body copy, inactive links, labels      |
+| `--color-accent`       | `#2a5bf0`             | `#4d7cff`              | Accent text, italic name, active state |
+| `--color-accent-fill`  | `#2a5bf0`             | `#3d6af0`              | Solid button and icon-button fill      |
+| `--color-on-accent`    | `#fff`                | `#fff`                 | Text on `--color-accent-fill`          |
+| `--color-glass`        | white 55%             | `rgb(30 52 120)` 38%   | Glass surfaces (pills, tags)           |
+| `--color-glass-border` | `#2a5bf0` 22%         | `rgb(130 165 255)` 28% | Glass outlines, outlined numbers       |
+| `--color-thread`       | `#2a5bf0` 35%         | `rgb(120 155 255)` 50% | Threads that tags and buttons hang on  |
+| `--color-glow`         | accent 30% in surface | accent 30% in surface  | Centre of the radial glow              |
+
+### Contrast (WCAG 2.2 AA)
+
+| Pair                     | Light | Dark  |
+| ------------------------ | ----- | ----- |
+| Ink on bg                | 16.07 | 17.31 |
+| Muted on bg              | 5.95  | 7.65  |
+| Muted on surface         | 5.48  | 7.25  |
+| Accent on bg             | 4.85  | 5.31  |
+| Accent on surface        | 4.47  | 5.03  |
+| On-accent on accent-fill | 5.45  | 4.65  |
+
+Rules that follow from this:
+
+- In light mode, accent text on `--color-surface` is only for large text (24px+, or 18.66px+ bold), such as the italic name in the hero. Small accent text sits on `--color-bg` or uses `--color-ink`.
+- Text never sits on the centre of the glow. The glow is behind the photo; text stays on the plain surface.
+- White text on the dark `--color-accent` (`#4d7cff`) is 3.72, which fails, so solid fills use `--color-accent-fill`. This is the one deliberate change from the approved mockup; it is barely visible.
+
+## Typography
+
+| Role    | Typeface                         | Token            | Used for                                |
+| ------- | -------------------------------- | ---------------- | --------------------------------------- |
+| Display | Instrument Serif, regular/italic | `--font-display` | Hero name, logo, phone menu links       |
+| Body    | Outfit (variable)                | `--font-body`    | Intro, body copy, buttons, tags         |
+| Mono    | Geist Mono (variable)            | `--font-mono`    | Role label, navigation, language switch |
+
+All three are self-hosted via Fontsource. No font CDN.
+
+| Token             | Value                                 | Use                        |
+| ----------------- | ------------------------------------- | -------------------------- |
+| `--text-hero`     | `clamp(3.25rem, …, 6rem)` (52 → 96px) | Hero name                  |
+| `--text-menu`     | `4rem` (64px)                         | Phone menu links           |
+| `--text-lead`     | `clamp(1rem, …, 1.125rem)`            | Hero intro                 |
+| `--text-body`     | `1rem`                                | Body copy                  |
+| `--text-button`   | `0.9375rem` (15px)                    | Buttons, role label        |
+| `--text-label`    | `0.8125rem` (13px)                    | Navigation, tags, switches |
+| `--leading-tight` | `0.95`                                | Display type               |
+| `--leading-body`  | `1.55`                                | Running text               |
+
+Display type uses `--tracking-display` (`-0.02em`). Navigation links are lowercase mono; phone menu links use capitals in the italic serif.
+
+## Space, layout and radius
+
+- Spacing scale on a 4px base: `--space-1` (4px) to `--space-16` (64px).
+- `--gutter`: page side padding, 20px on phones to 64px on wide screens. `--content-max`: 80rem.
+- Radius: `--radius-tag` (10px) for tags, `--radius-icon` (14px) for square icon buttons, `--radius-sheet` (20px) for sheets and cards, `--radius-pill` for pills and buttons.
+
+## Effects
+
+- **Glass:** `--color-glass` background, `--border-hairline` solid `--color-glass-border`, `backdrop-filter: blur(var(--blur-glass))`.
+- **Glow:** a separate radial-gradient element (accent at about 26% fading to transparent) behind the photo. It must never be clipped by a parent: use a large element with `closest-side`, not a `drop-shadow` on a masked image, which cuts the glow off at hard edges.
+- **Section background:** radial gradient from `--color-glow` near the photo to `--color-surface` and `--color-bg` at the edges.
+- **Thread:** a 1px line from transparent to `--color-thread`, ending in a 9px accent dot with `--glow-dot`. Threads are short (130–190px) so their fade stays visible.
+- **Photo fade:** a frameless cut-out with a vertical mask, solid until 70% and transparent at the bottom, so it blends into the section. Slightly desaturated (`saturate(0.85)`, plus `brightness(0.95)` in dark mode).
+- **Outlined number:** very large Outfit 800 with a transparent fill and a 1px `--color-glass-border` stroke, cropped off the section edge. Decorative only (`aria-hidden`).
+- **Accent shadow:** `--shadow-accent` under solid accent buttons.
+
+## Components
+
+Specified from the approved design. Built one by one in later PRs, each with its own approval if it adds anything not shown here.
+
+### SiteHeader (desktop)
+
+- Open bar with no background, on top of the hero; padding `--space-8` vertical, `--gutter` horizontal.
+- Left: logo "Levi." in `--font-display` italic, 30px.
+- Centre: page links in `--font-mono` `--text-label`, lowercase, `--color-ink-muted`; the current page in `--color-ink` with `aria-current="page"`. No dot or underline.
+- Right: LanguageSwitch, then a glass pill "Neem contact op" / "Get in touch".
+- Below the tablet breakpoint the links and right group are replaced by a glass "menu" pill that opens MobileMenu.
+
+### MobileMenu
+
+- Full-screen sheet with the radial glow in the upper right, logo and close pill at the top.
+- Links at the bottom in `--font-display` italic, `--text-menu`, with initial capitals. Current page in `--color-accent`; other pages in a muted mix (`--color-ink-muted` 75% into `--color-bg`, 4.69:1 in dark, above the 3:1 needed for large text).
+- Footer row in mono: LanguageSwitch on the left, "linkedin ↗ github ↗" on the right.
+- Accessible: a `<dialog>` or a disclosure with focus management; works as a plain link list without JavaScript.
+
+### LanguageSwitch
+
+- Mono `--text-label`: "nl / en", the active language in `--color-ink` (weight 500), the other in `--color-ink-muted` and a link to the same page in that language via `localizedPath()`.
+
+### Button
+
+- Pill shape, `--text-button`, weight 600, padding about 14px × 24px (12px × 18px on phones).
+- **Solid:** `--color-accent-fill` background, `--color-on-accent` text, `--shadow-accent`.
+- **Glass:** glass surface, `--color-ink` text, no shadow.
+- Renders as `<a>` for navigation and `<button>` for actions.
+
+### StackTag
+
+- Glass tag with `--text-label` Outfit 500, padding about 9px × 14px, `--radius-tag`, hanging on a thread with a glowing dot.
+- Two layers for depth: **front** (scale 1.08, in front of the photo) and **back** (scale 0.94, behind the photo, softer glass at 70% and border at 60%, no glow on the dot).
+- Never rotated. Every tag stays fully readable, and no thread crosses the face.
+- Hero set: front TypeScript, Python, PostgreSQL; back Django, Vue & React, Astro. Labels come from content, not the component.
+- On phones only a couple of tags show, positioned around the photo.
+
+### FollowRail
+
+- Vertical column between the hero text and the photo: "volg mij" / "follow me" in mono 12px set vertically, a thread, then two square icon buttons (46px, `--radius-icon`, `--color-accent-fill`, `--shadow-accent`) for LinkedIn and GitHub. The first button carries the thread's dot.
+- Only LinkedIn and GitHub. Each button has an accessible name ("LinkedIn", "GitHub") and opens the profile.
+- Hidden on phones; the links move to the MobileMenu footer.
+
+### Hero
+
+- Full-viewport section on the layered radial background.
+- Text block on the left (max about 560px): role label in mono accent ("// full stack developer"), name in `--font-display` `--text-hero` with the surname in italic accent, intro in `--text-lead` muted (max 40ch), then a solid and a glass Button.
+- Photo on the right with the photo fade and the glow behind it; StackTags in two layers around it; FollowRail in between; outlined "5+" cropped off the bottom-left.
+- Phone: photo centred at the top, text block below it, no FollowRail or outlined number.
+
+## Accessibility
+
+- Contrast as above; checked by axe in e2e tests for every page in both languages.
+- Focus: `--focus-ring` (2px accent) with `--focus-offset`, on `:focus-visible` everywhere.
+- `prefers-reduced-motion` turns animations and transitions off globally.
+- Decorative elements (glow, threads, outlined number) are `aria-hidden`. The photo has alt text in both languages.
+
+## Not designed yet
+
+- Motion: no animations or transitions are designed yet.
+- Theme toggle: the theme follows the system setting; a manual toggle is not designed.
+- Everything below the hero: sections, cards, CV, project pages, footer and the contact form.

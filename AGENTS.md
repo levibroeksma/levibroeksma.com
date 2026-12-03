@@ -8,6 +8,7 @@ levibroeksma.com is Levi Broeksma's bilingual (Dutch and English) portfolio: an 
 
 - [docs/goals.md](docs/goals.md): purpose, audience, scope, and non-goals
 - [docs/architecture.md](docs/architecture.md): how the site is built
+- [docs/design-system.md](docs/design-system.md): tokens, typography, effects and component specs. Build components from it.
 - [docs/decisions/](docs/decisions/README.md): architecture decisions. Follow them. Propose a new ADR rather than silently deviating.
 
 ## Stack
@@ -28,7 +29,7 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 - Prefer Astro components. Use a Vue or React island only when client-side state is needed.
 - Ship as little client-side JavaScript as possible. Forms must work without JavaScript.
 - Design leads the code. Don't build components or add styling, colours, fonts or other design values that aren't in the agreed design system.
-- Use design tokens (`src/styles/tokens.css`) for colour, spacing, type, and similar values. Don't hard-code those values.
+- Use design tokens (`src/styles/tokens.css`) for colour, spacing, type, and similar values. Don't hard-code those values. Style components with scoped `<style>` blocks; no utility framework (see [ADR 0012](docs/decisions/0012-design-system-foundations.md)).
 - Accessibility is required: semantic HTML, WCAG 2.2 AA contrast, visible focus, `prefers-reduced-motion`, and alt text in both languages.
 - Free tier only. Don't introduce paid services or dependencies that need an account without an ADR.
 

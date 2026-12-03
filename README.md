@@ -4,7 +4,7 @@ Personal website and portfolio of Levi Broeksma, a full stack engineer. It's an 
 
 ## Status
 
-Base setup. The Astro project, i18n routing and CI checks are in place, with unstyled placeholder pages. The design system comes next, before any component is built.
+Base setup. The Astro project, i18n routing and CI checks are in place. The design system foundations (tokens and fonts, see [docs/design-system.md](docs/design-system.md)) are in place; components are built from it next.
 
 ## Stack
 
