@@ -3,6 +3,15 @@ Title: Conventional Commit, e.g. `feat(cv): add education section`.
 It becomes the squash commit on main and decides the next version.
 -->
 
+Version: <!-- major | minor | patch | other --> (suggested: <!-- from `pnpm bump:suggest` -->)
+
+<!--
+Every merged PR raises the version (ADR 0013). The title must match the choice:
+major = `!` after the type, minor = `feat`, patch = any other type except `chore`.
+other = an exact version (add a `Release-As: x.y.z` line here and as a footer of a branch commit),
+or no raise (use the `chore` type).
+-->
+
 ## What and why
 
 <!-- What changes, and why. Link the issue: "Closes #12". -->

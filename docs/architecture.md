@@ -112,11 +112,11 @@ Cloudflare Web Analytics. It is cookieless, so no consent banner is needed.
 
 - **Package manager:** pnpm. **Runtime:** Node LTS.
 - **Pull requests:** GitHub Actions checks the PR title and branch name, then the `CI` job runs `pnpm check`: typecheck (`astro check`), lint (ESLint and Stylelint), format check (Prettier), unit tests (Vitest), build, an internal link check (`scripts/check-links.mjs`), and end-to-end and accessibility tests (Playwright with axe). Each PR will get a preview deploy (`wrangler versions upload`) with its URL posted on the PR; this is added together with the Worker.
-- **Releases:** release-please keeps a Release PR open with the next version and changelog, derived from Conventional Commit PR titles. Merging it tags the release, publishes a GitHub Release, generates the CV PDFs and deploys with `wrangler deploy`. Merges that are not a release don't deploy.
+- **Releases:** release-please keeps a Release PR open with the next version and changelog, derived from Conventional Commit PR titles. Every merged PR raises the version by the bump chosen when the PR was opened (`scripts/version-bump.mjs` suggests it, the `PR title` check verifies the title matches). Merging it tags the release, publishes a GitHub Release, generates the CV PDFs and deploys with `wrangler deploy`. Merges that are not a release don't deploy.
 - The Cloudflare API token is stored as a GitHub secret.
 - The build runs in GitHub Actions rather than Cloudflare's own build because the CV PDF needs a headless browser.
 
-See [ADR 0008](decisions/0008-versioning-and-releases.md), [ADR 0009](decisions/0009-git-workflow.md) and [ADR 0010](decisions/0010-ci-and-automation.md).
+See [ADR 0008](decisions/0008-versioning-and-releases.md), [ADR 0009](decisions/0009-git-workflow.md), [ADR 0010](decisions/0010-ci-and-automation.md) and [ADR 0013](decisions/0013-version-bump-per-pr.md).
 
 ## Domain and DNS
 
