@@ -1,0 +1,27 @@
+name: Content change
+description: Add or update CV, project or profile content.
+title: "fix(content): "
+labels: [content]
+body:
+  - type: dropdown
+    id: collection
+    attributes:
+      label: Collection
+      options: [profile, experience, education, skills, projects]
+    validations:
+      required: true
+  - type: textarea
+    id: nl
+    attributes:
+      label: Dutch (nl)
+      description: The text in Dutch. Leave empty to have it translated from English.
+  - type: textarea
+    id: en
+    attributes:
+      label: English (en)
+      description: The text in English. Leave empty to have it translated from Dutch.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Which entry, dates, links, images.

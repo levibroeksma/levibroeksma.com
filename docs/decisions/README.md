@@ -9,5 +9,9 @@ Each significant decision is recorded as a short ADR. To record a new one, copy 
 | [0003](0003-i18n-routing.md) | Prefixed locales with a country-based root redirect | Accepted |
 | [0004](0004-contact-form.md) | Contact form via Worker, Turnstile and Email Routing | Accepted |
 | [0005](0005-cv-pdf.md) | Generate the CV PDF from the site with Playwright | Accepted |
-| [0006](0006-ci-cd.md) | Build and deploy from GitHub Actions | Accepted |
+| [0006](0006-ci-cd.md) | Build and deploy from GitHub Actions | Superseded by 0008 and 0010 |
 | [0007](0007-agents-md.md) | AGENTS.md as the single agent-instructions file | Accepted |
+| [0008](0008-versioning-and-releases.md) | Semantic versioning with release-please, and release = deploy | Accepted |
+| [0009](0009-git-workflow.md) | Git workflow: branch names, squash merges and repository rules | Accepted |
+| [0010](0010-ci-and-automation.md) | CI checks, preview deploys and repository automation | Accepted |
+| [0011](0011-claude-github-action.md) | Claude Code GitHub Action | Proposed |
