@@ -1,7 +1,11 @@
 ---
+import { getEntry } from "astro:content";
 import { localizedPath, useTranslations } from "@i18n";
+import { navigationLinks } from "@lib/navigation";
 import Button from "./Button.astro";
 import LanguageSwitch from "./LanguageSwitch.astro";
+import MobileMenu from "./MobileMenu.astro";
+import PillButton from "./PillButton.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import type { SiteHeaderProps as Props } from "./types";
 
@@ -9,10 +13,9 @@ const { locale, path } = Astro.props;
 const translate = useTranslations(locale);
 const home = localizedPath(locale);
 const contact = `${home}#contact`;
-const links = [
-  { label: translate("nav.home"), href: home, current: path === "/" },
-  { label: translate("nav.contact"), href: contact, current: false },
-];
+const links = navigationLinks(locale, path);
+const profile = await getEntry("profile", locale);
+if (!profile) throw new Error(`Missing profile content for ${locale}`);
 ---
 
 <header class="site-header">
@@ -38,7 +41,17 @@ const links = [
         {translate("nav.getInTouch")}
       </Button>
     </div>
+    <PillButton class="menu-pill" commandfor="site-menu" command="show-modal">
+      {translate("menu.open")}
+    </PillButton>
   </div>
+  <MobileMenu
+    id="site-menu"
+    locale={locale}
+    path={path}
+    links={links}
+    social={profile.data.links}
+  />
 </header>
 
 <style>
@@ -95,6 +108,11 @@ const links = [
     gap: var(--space-4);
   }
 
+  .menu-pill {
+    display: none;
+    margin-inline-start: auto;
+  }
+
   @media (width < 56em) {
     .site-header {
       padding: var(--space-5);
@@ -103,6 +121,10 @@ const links = [
     .links,
     .actions {
       display: none;
+    }
+
+    .menu-pill {
+      display: block;
     }
   }
 </style>

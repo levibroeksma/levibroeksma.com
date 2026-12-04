@@ -161,8 +161,10 @@ Specified from the approved design. Built one by one in later PRs, each with its
 
 - Full-screen sheet with the radial glow in the upper right, logo and close pill at the top.
 - Links at the bottom in `--font-display` italic, `--text-menu` (3rem), with initial capitals. Current page in `--color-accent`; other pages in `--color-ink-subtle` (`--color-ink-muted` 75% into `--color-bg`, 4.69:1 in dark, above the 3:1 needed for large text).
-- Footer row in mono 0.8125rem on one line (`white-space: nowrap`, gap 0.75rem): LanguageSwitch and ThemeToggle on the left, "linkedin ↗ github ↗" on the right.
-- Accessible: a `<dialog>` or a disclosure with focus management; works as a plain link list without JavaScript.
+- Footer row in mono 0.8125rem on one line (`white-space: nowrap`, gap 0.75rem; it wraps only when the screen is too narrow): LanguageSwitch and ThemeToggle on the left, "linkedin ↗ github ↗" on the right.
+- Built as a modal `<dialog>` opened by the header's "menu" pill (`commandfor` / `command="show-modal"`), so it opens, closes, traps focus and closes on Escape without JavaScript in current browsers. A small script adds the same for older browsers, closes the menu when a link is chosen, and closes it when the window grows past 56em. Focus starts on the close pill and returns to the menu pill. The page behind does not scroll while it is open.
+- The menu pill and the close pill ("sluiten" / "close") are the same glass PillButton: mono `--text-label` weight 500, padding 0.5625rem × 1rem.
+- The ThemeToggle in the menu uses smaller 1.875 × 1.625rem segments.
 
 ### LanguageSwitch
 
