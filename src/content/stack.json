@@ -1,0 +1,84 @@
+[
+  {
+    "id": "nl",
+    "heading": {
+      "lead": "Van database",
+      "accent": "tot pixel",
+      "trail": "."
+    },
+    "intro": "Waar ik dagelijks mee bouw, van de query tot de interface en alles eromheen.",
+    "groups": [
+      {
+        "name": "data & cloud",
+        "tools": ["AWS", "MySQL", "MongoDB"]
+      },
+      {
+        "name": "backend",
+        "tools": ["Python", "Django", "DRF", "Chalice"]
+      },
+      {
+        "name": "frontend",
+        "tools": ["HTML", "CSS", "JavaScript", "TypeScript", "Vue", "React", "Astro", "Alpine"]
+      },
+      {
+        "name": "tools",
+        "tools": [
+          "macOS",
+          "Windows",
+          "Linux",
+          "Cursor",
+          "Claude Code",
+          "Codex",
+          "LM Studio",
+          "Figma",
+          "Adobe Creative Cloud",
+          "Sketch",
+          "Confluence",
+          "Jira",
+          "Monday.com"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "en",
+    "heading": {
+      "lead": "From database",
+      "accent": "to pixel",
+      "trail": "."
+    },
+    "intro": "What I build with every day, from the query to the interface and everything around it.",
+    "groups": [
+      {
+        "name": "data & cloud",
+        "tools": ["AWS", "MySQL", "MongoDB"]
+      },
+      {
+        "name": "backend",
+        "tools": ["Python", "Django", "DRF", "Chalice"]
+      },
+      {
+        "name": "frontend",
+        "tools": ["HTML", "CSS", "JavaScript", "TypeScript", "Vue", "React", "Astro", "Alpine"]
+      },
+      {
+        "name": "tools",
+        "tools": [
+          "macOS",
+          "Windows",
+          "Linux",
+          "Cursor",
+          "Claude Code",
+          "Codex",
+          "LM Studio",
+          "Figma",
+          "Adobe Creative Cloud",
+          "Sketch",
+          "Confluence",
+          "Jira",
+          "Monday.com"
+        ]
+      }
+    ]
+  }
+]

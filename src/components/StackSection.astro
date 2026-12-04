@@ -1,0 +1,329 @@
+---
+import { getEntry } from "astro:content";
+import { useTranslations } from "@i18n";
+import { orbitPoints } from "@lib/orbit";
+import AccentText from "./AccentText.astro";
+import type { StackSectionProps as Props } from "./types";
+
+const { locale } = Astro.props;
+const translate = useTranslations(locale);
+const stack = await getEntry("stack", locale);
+if (!stack) throw new Error(`Missing stack content for ${locale}`);
+const { heading, intro, groups } = stack.data;
+
+const toolsSlots = 14;
+const rings = [
+  { radius: 19, phoneRadius: 18, start: 74.8, phoneStart: 68 },
+  { radius: 28, phoneRadius: 28, start: 36.1, phoneStart: 42 },
+  { radius: 37.5, phoneRadius: 37, start: 19.3, phoneStart: 22.5 },
+  {
+    radius: 48,
+    phoneRadius: 46,
+    start: -90 + 360 / toolsSlots,
+    phoneStart: -90 + 360 / toolsSlots,
+  },
+];
+const orbit = groups.flatMap((group, index) => {
+  const ring = rings[index];
+  if (!ring) return [];
+  const slots = index === rings.length - 1 ? toolsSlots : group.tools.length;
+  const desktop = orbitPoints(group.tools.length, ring.radius, ring.start, slots);
+  const phone = orbitPoints(group.tools.length, ring.phoneRadius, ring.phoneStart, slots);
+  const entry = {
+    ...group,
+    number: String(index + 1).padStart(2, "0"),
+    ring,
+    tools: group.tools.map((name, toolIndex) => ({
+      name,
+      style: [
+        `--x: ${desktop[toolIndex]?.x}%`,
+        `--y: ${desktop[toolIndex]?.y}%`,
+        `--phone-x: ${phone[toolIndex]?.x}%`,
+        `--phone-y: ${phone[toolIndex]?.y}%`,
+      ].join("; "),
+    })),
+  };
+  return [entry];
+});
+---
+
+<section id="stack" class="stack" aria-labelledby="stack-heading">
+  <span class="glow" aria-hidden="true"></span>
+  <div class="inner">
+    <div class="heading">
+      <p class="kicker">{translate("stack.kicker")}</p>
+      <h2 id="stack-heading">
+        <AccentText text={heading} />
+      </h2>
+      <p class="intro">{intro}</p>
+      <ol class="key" aria-hidden="true">
+        {orbit.map((group) => (
+          <li>
+            <span class="key-number">{group.number}</span>
+            {group.name}
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="orbit">
+      {orbit.map((group) => (
+        <span
+          class="ring"
+          aria-hidden="true"
+          style={`--radius: ${group.ring.radius}%; --phone-radius: ${group.ring.phoneRadius}%`}
+        />
+      ))}
+      {orbit.map((group) => (
+        <span
+          class="ring-number"
+          aria-hidden="true"
+          style={`--radius: ${group.ring.radius}%; --phone-radius: ${group.ring.phoneRadius}%`}
+        >
+          {group.number}
+        </span>
+      ))}
+      <div class="core" aria-hidden="true">
+        <p>
+          {translate("stack.core")} <i>stack</i>
+        </p>
+      </div>
+      <ul class="groups">
+        {orbit.map((group, index) => (
+          <li class={`group group-${index + 1}`}>
+            <h3 class="visually-hidden">{group.name}</h3>
+            <ul>
+              {group.tools.map((tool) => (
+                <li class="tool" style={tool.style}>
+                  {tool.name}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stack {
+    position: relative;
+    padding: 6rem var(--gutter) var(--section-gap-stack);
+  }
+
+  .glow {
+    position: absolute;
+    inset-block-start: 2.5rem;
+    inset-inline-end: 0;
+    inline-size: 50rem;
+    block-size: 50rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--color-accent) 22%, transparent),
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--space-10);
+    align-items: center;
+    max-inline-size: var(--content-max);
+    margin-inline: auto;
+  }
+
+  .kicker {
+    margin: 0 0 1.375rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-button);
+    font-weight: var(--weight-medium);
+  }
+
+  h2 {
+    max-inline-size: 14ch;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-heading);
+    font-weight: var(--weight-regular);
+    line-height: 1.02;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .intro {
+    max-inline-size: 34ch;
+    margin: var(--space-6) 0 0;
+    color: var(--color-ink-muted);
+    font-size: var(--text-lead);
+    line-height: 1.6;
+  }
+
+  .key {
+    display: grid;
+    gap: 0.625rem;
+    margin: var(--space-8) 0 0;
+    padding: 0;
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+    list-style: none;
+  }
+
+  .key li {
+    display: flex;
+    gap: 0.875rem;
+  }
+
+  .key-number {
+    min-inline-size: 2ch;
+    color: var(--color-accent);
+  }
+
+  .orbit {
+    position: relative;
+    justify-self: end;
+    inline-size: 100%;
+    max-inline-size: 41.25rem;
+    aspect-ratio: 1;
+  }
+
+  .ring,
+  .ring-number,
+  .core,
+  .tool {
+    position: absolute;
+    translate: -50% -50%;
+  }
+
+  .ring {
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: calc(2 * var(--radius));
+    block-size: calc(2 * var(--radius));
+    border: 2px solid var(--color-ring);
+    border-radius: 50%;
+  }
+
+  .ring-number {
+    inset-block-start: calc(50% - var(--radius));
+    inset-inline-start: 50%;
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.375rem;
+    background: var(--color-bg);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+  }
+
+  .core {
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    display: grid;
+    place-items: center;
+    inline-size: 23%;
+    aspect-ratio: 1;
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--color-card), var(--color-surface));
+  }
+
+  .core p {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .core i {
+    color: var(--color-accent);
+  }
+
+  .groups,
+  .groups ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tool {
+    inset-block-start: var(--y);
+    inset-inline-start: var(--x);
+    padding: 0.4375rem 0.6875rem;
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: var(--radius-tag);
+    background: var(--color-glass);
+    font-size: 0.75rem;
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+    backdrop-filter: blur(var(--blur-glass));
+  }
+
+  .group-1 .tool {
+    font-size: var(--text-label);
+  }
+
+  .group-2 .tool {
+    font-size: 0.7813rem;
+  }
+
+  @media (width < 56em) {
+    .stack {
+      padding: var(--space-16) var(--space-5) var(--section-gap-phone-stack);
+    }
+
+    .inner {
+      display: block;
+    }
+
+    .intro {
+      margin-block-start: var(--space-4);
+      font-size: var(--text-body);
+    }
+
+    .key {
+      grid-template-columns: repeat(2, max-content);
+      gap: var(--space-2) 1.75rem;
+      margin-block-start: var(--space-5);
+    }
+
+    .orbit {
+      max-inline-size: none;
+      margin-block-start: var(--space-8);
+      aspect-ratio: 1 / 2;
+    }
+
+    .ring {
+      inline-size: calc(2 * var(--phone-radius));
+      block-size: calc(2 * var(--phone-radius));
+    }
+
+    .ring-number {
+      inset-block-start: calc(50% - var(--phone-radius));
+      padding: 0.0625rem 0.3125rem;
+      font-size: 0.6563rem;
+    }
+
+    .core {
+      inline-size: 18%;
+    }
+
+    .core p {
+      font-size: var(--text-mono-md);
+    }
+
+    .tool,
+    .group-1 .tool,
+    .group-2 .tool {
+      inset-block-start: var(--phone-y);
+      inset-inline-start: var(--phone-x);
+      padding: var(--space-1) 0.4375rem;
+      font-size: 0.625rem;
+    }
+  }
+</style>

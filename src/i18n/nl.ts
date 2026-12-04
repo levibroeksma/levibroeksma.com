@@ -28,6 +28,8 @@ const nl = {
   "experience.headingAccent": "netwerkbeheer",
   "experience.intro": "Van ontwerp naar full stack. Het volledige overzicht staat in mijn cv.",
   "experience.now": "nu",
+  "stack.kicker": "// stack",
+  "stack.core": "full",
   "follow.label": "volg mij",
   "home.title": "Levi Broeksma",
   "notFound.title": "Pagina niet gevonden",

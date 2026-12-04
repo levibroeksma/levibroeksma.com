@@ -51,4 +51,13 @@ const cv = defineCollection({
   }),
 });
 
-export const collections = { profile, about, cv };
+const stack = defineCollection({
+  loader: file("src/content/stack.json"),
+  schema: z.object({
+    heading: accentPhrase,
+    intro: z.string(),
+    groups: z.array(z.object({ name: z.string(), tools: z.array(z.string()).min(1) })).length(4),
+  }),
+});
+
+export const collections = { profile, about, cv, stack };
