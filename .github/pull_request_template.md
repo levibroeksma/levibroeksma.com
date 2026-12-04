@@ -9,6 +9,14 @@ Ask the person before opening the PR; agents never choose (ADR 0014).
 Then run `pnpm bump <choice>` and commit package.json. Merging releases the new version.
 -->
 
+## Release notes
+
+<!--
+One to three lines for the GitHub Release, for someone reading the changelog:
+what changed on the site or in the repo. No version bumps, tooling or process.
+It appears under a heading for the title's type (Features, Fixes, Documentation, ...).
+-->
+
 ## What and why
 
 <!-- What changes, and why. Link the issue: "Closes #12". -->

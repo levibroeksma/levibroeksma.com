@@ -80,6 +80,7 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 - Common scopes: `content`, `i18n`, `cv`, `contact`, `worker`, `design`, `deps`.
 - Write branch commits in the same format (`.gitmessage`), small and focused, with a body that explains why.
 - Fill in the PR body from `.github/pull_request_template.md`, and link the issue with `Closes #N`.
+- Write the PR body's **Release notes** section: one to three lines on what the PR changes, for someone reading the changelog. No version bumps, tooling, process or co-author lines. Merging publishes it as the GitHub Release notes under a heading for the title's type, and the `PR title` check fails if it's empty (not needed for Dependabot or `other: no raise`). See [ADR 0015](docs/decisions/0015-release-notes-from-pr.md).
 - Never create tags or GitHub Releases by hand, and never edit `CHANGELOG.md` (frozen at 0.11.2). Change `version` in `package.json` only with `pnpm bump`.
 
 ### Version bump: ask before every PR, bump in the PR

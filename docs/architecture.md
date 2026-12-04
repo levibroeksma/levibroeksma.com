@@ -112,7 +112,7 @@ Cloudflare Web Analytics. It is cookieless, so no consent banner is needed.
 
 - **Package manager:** pnpm. **Runtime:** Node LTS.
 - **Pull requests:** GitHub Actions checks the PR title and branch name, then the `CI` job runs `pnpm check`: typecheck (`astro check`), lint (ESLint and Stylelint), format check (Prettier), unit tests (Vitest), build, an internal link check (`scripts/check-links.mjs`), and end-to-end and accessibility tests (Playwright with axe). Each PR will get a preview deploy (`wrangler versions upload`) with its URL posted on the PR; this is added together with the Worker.
-- **Releases:** every PR sets its own version in `package.json` (the bump the person chose when it was opened; `scripts/version-bump.mjs` suggests and applies it, the `PR title` check verifies it). When a merge to `main` carries a version without a tag, the release workflow tags it, publishes a GitHub Release with the PR as notes, generates the CV PDFs and deploys with `wrangler deploy`. Merges without a new version don't release or deploy.
+- **Releases:** every PR sets its own version in `package.json` (the bump the person chose when it was opened; `scripts/version-bump.mjs` suggests and applies it, the `PR title` check verifies it). When a merge to `main` carries a version without a tag, the release workflow tags it, publishes a GitHub Release with the PR's "Release notes" section as notes ([ADR 0015](decisions/0015-release-notes-from-pr.md)), generates the CV PDFs and deploys with `wrangler deploy`. Merges without a new version don't release or deploy.
 - The Cloudflare API token is stored as a GitHub secret.
 - The build runs in GitHub Actions rather than Cloudflare's own build because the CV PDF needs a headless browser.
 
