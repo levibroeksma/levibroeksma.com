@@ -1,6 +1,6 @@
 # 0013. Every merged PR raises the version, chosen when the PR is opened
 
-- **Status:** Accepted
+- **Status:** Superseded by [0014](0014-release-on-merge.md)
 - **Date:** 2026-12-03
 
 ## Context
@@ -41,3 +41,13 @@ This replaces the version rules in ADR 0008. Release-please, the Release PR and 
 - **Labels per PR read by a custom workflow:** release-please can't read labels, so the workflow would have to compute versions itself and replace release-please's main job.
 - **A computed `Release-As:` on every PR:** exact, but stale as soon as another PR merges first.
 - **Keep the type alone deciding:** no question to answer, but `docs`, `ci` and similar PRs would not raise the version.
+
+## Amendment (2026-12-03): enforce that the person chose
+
+The AGENTS.md rule alone wasn't enough: an agent filled in `Version: patch` on PR #15 without asking. Now:
+
+- A `version-bump` skill (`.claude/skills/version-bump/SKILL.md`) holds the procedure, so Claude Code loads it whenever a PR is about to be opened.
+- A Claude Code `PreToolUse` hook (`scripts/pr-guard.mjs`, configured in `.claude/settings.json`) blocks creating a PR until the body has `Version: <choice> (suggested: <bump>, chosen by <name>)`.
+- The `PR title` check requires the `chosen by` part.
+
+These catch an agent that forgets. They can't prove that a person answered, because agents act with the person's GitHub token; an agent that writes `chosen by` without asking breaks an explicit rule.

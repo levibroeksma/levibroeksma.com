@@ -1,22 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
-  bumpFromTitle,
   checkPullRequest,
+  compareVersions,
   nextVersions,
   suggestBump,
+  targetVersion,
 } from "../../scripts/version-bump.mjs";
-
-describe("bumpFromTitle", () => {
-  it("maps the title to the bump release-please makes", () => {
-    expect(bumpFromTitle("feat(cv): add education")).toBe("minor");
-    expect(bumpFromTitle("feat!: redesign the site")).toBe("major");
-    expect(bumpFromTitle("fix(i18n)!: rename /en/work")).toBe("major");
-    expect(bumpFromTitle("docs: explain releases")).toBe("patch");
-    expect(bumpFromTitle("ci: pin actions")).toBe("patch");
-    expect(bumpFromTitle("chore(deps): bump astro")).toBe("none");
-    expect(bumpFromTitle("Not conventional")).toBeNull();
-  });
-});
 
 describe("suggestBump", () => {
   it("suggests major for breaking commits or removed pages", () => {
@@ -51,42 +40,72 @@ describe("suggestBump", () => {
   });
 });
 
-describe("nextVersions", () => {
+describe("versions", () => {
   it("raises each part", () => {
-    expect(nextVersions("0.11.0")).toEqual({ major: "1.0.0", minor: "0.12.0", patch: "0.11.1" });
+    expect(nextVersions("0.11.2")).toEqual({ major: "1.0.0", minor: "0.12.0", patch: "0.11.3" });
+  });
+
+  it("compares", () => {
+    expect(compareVersions("0.12.0", "0.11.9")).toBe(1);
+    expect(compareVersions("0.11.2", "0.11.2")).toBe(0);
+    expect(compareVersions("0.9.0", "0.10.0")).toBe(-1);
+  });
+
+  it("gives the target version for a choice", () => {
+    expect(targetVersion("0.11.2", "minor")).toBe("0.12.0");
+    expect(targetVersion("0.11.2", "none")).toBe("0.11.2");
+    expect(targetVersion("0.11.2", "1.0.0")).toBe("1.0.0");
+    expect(() => targetVersion("0.11.2", "0.11.1")).toThrow();
+    expect(() => targetVersion("0.11.2", "huge")).toThrow();
   });
 });
 
 describe("checkPullRequest", () => {
-  const pr = { title: "docs: x", body: "Version: patch (suggested: patch)", branch: "docs/x" };
+  const pr = {
+    body: "Version: patch (suggested: patch, chosen by Levi)",
+    branch: "docs/x",
+    baseVersion: "0.11.2",
+    headVersion: "0.11.3",
+  };
 
-  it("passes when the choice matches the title", () => {
+  it("passes when package.json matches the choice on top of main", () => {
     expect(checkPullRequest(pr)).toEqual([]);
-    expect(checkPullRequest({ ...pr, title: "feat: x", body: "Version: minor" })).toEqual([]);
+    expect(
+      checkPullRequest({ ...pr, body: "Version: minor (chosen by Levi)", headVersion: "0.12.0" }),
+    ).toEqual([]);
   });
 
-  it("fails without a Version line or when it doesn't match", () => {
+  it("fails when the version wasn't raised, or raised from an old main", () => {
+    expect(checkPullRequest({ ...pr, headVersion: "0.11.2" })).toHaveLength(1);
+    expect(checkPullRequest({ ...pr, baseVersion: "0.11.3" })).toHaveLength(1);
+  });
+
+  it("requires a Version line that says who chose", () => {
     expect(checkPullRequest({ ...pr, body: "" })).toHaveLength(1);
-    expect(checkPullRequest({ ...pr, body: "Version: minor" })).toHaveLength(1);
+    expect(checkPullRequest({ ...pr, body: "Version: patch (suggested: patch)" })).toHaveLength(1);
   });
 
-  it("requires Release-As for other, and other for Release-As", () => {
-    expect(checkPullRequest({ ...pr, body: "Version: other" })).toHaveLength(1);
-    expect(checkPullRequest({ ...pr, body: "Version: other\nRelease-As: 1.0.0" })).toEqual([]);
-    expect(checkPullRequest({ ...pr, body: "Version: patch\nRelease-As: 1.0.0" })).toHaveLength(1);
+  it("handles other: an exact version or no raise", () => {
+    expect(
+      checkPullRequest({
+        ...pr,
+        body: "Version: other: 1.0.0 (chosen by Levi)",
+        headVersion: "1.0.0",
+      }),
+    ).toEqual([]);
+    expect(
+      checkPullRequest({
+        ...pr,
+        body: "Version: other: no raise (chosen by Levi)",
+        headVersion: "0.11.2",
+      }),
+    ).toEqual([]);
+    expect(checkPullRequest({ ...pr, body: "Version: other (chosen by Levi)" })).toHaveLength(1);
   });
 
-  it("allows other without Release-As only for a chore title (no raise)", () => {
-    expect(checkPullRequest({ ...pr, title: "chore: tidy", body: "Version: other" })).toEqual([]);
-    expect(checkPullRequest({ ...pr, title: "chore: tidy", body: "Version: patch" })).toHaveLength(
-      1,
-    );
-  });
-
-  it("skips Dependabot and Release PRs", () => {
-    expect(checkPullRequest({ ...pr, body: "", branch: "dependabot/npm_and_yarn/x" })).toEqual([]);
-    expect(checkPullRequest({ ...pr, body: "", branch: "release-please--branches--main" })).toEqual(
-      [],
-    );
+  it("lets Dependabot through only without a version change", () => {
+    const bot = { ...pr, body: "", branch: "dependabot/npm_and_yarn/x" };
+    expect(checkPullRequest({ ...bot, headVersion: "0.11.2" })).toEqual([]);
+    expect(checkPullRequest(bot)).toHaveLength(1);
   });
 });

@@ -1,6 +1,6 @@
 # 0008. Semantic versioning with release-please, and release = deploy
 
-- **Status:** Accepted; the version rules are superseded by [0013](0013-version-bump-per-pr.md)
+- **Status:** Superseded by [0014](0014-release-on-merge.md)
 - **Date:** 2026-12-02
 
 ## Context
