@@ -20,7 +20,6 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <span class="glow" aria-hidden="true"></span>
   <div class="inner">
     <span class="hairline" aria-hidden="true"></span>
     <div class="top">
@@ -90,20 +89,16 @@ const year = new Date().getFullYear();
     padding: 0 var(--gutter) 3.5rem;
   }
 
-  .glow {
+  .site-footer::before {
     position: absolute;
-    inset-block-end: -16.25rem;
-    inset-inline-start: 50%;
-    inline-size: 68.75rem;
-    block-size: 37.5rem;
-    border-radius: 50%;
+    inset: 0;
     background: radial-gradient(
-      closest-side,
+      34.375rem 18.75rem at 50% calc(100% + 2.5rem),
       color-mix(in srgb, var(--color-accent) 22%, transparent),
       transparent
     );
+    content: "";
     pointer-events: none;
-    translate: -50% 0;
   }
 
   .inner {
@@ -261,12 +256,6 @@ const year = new Date().getFullYear();
   @media (width < 56em) {
     .site-footer {
       padding: 0 var(--space-4) 3.5rem;
-    }
-
-    .glow {
-      inline-size: 37.5rem;
-      block-size: 26.25rem;
-      inset-block-end: -12.5rem;
     }
 
     .hairline,

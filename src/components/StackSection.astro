@@ -272,6 +272,16 @@ const orbit = groups.flatMap((group, index) => {
     font-size: 0.7813rem;
   }
 
+  @media (56em <= width < 75em) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .orbit {
+      justify-self: center;
+    }
+  }
+
   @media (width < 56em) {
     .stack {
       padding: var(--space-16) var(--space-5) var(--section-gap-phone-stack);

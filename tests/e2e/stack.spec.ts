@@ -11,6 +11,8 @@ test.describe("stack section", () => {
 
   for (const viewport of [
     { width: 1280, height: 900 },
+    { width: 1100, height: 900 },
+    { width: 900, height: 900 },
     { width: 390, height: 844 },
   ]) {
     test(`no two tags overlap at ${viewport.width}px`, async ({ page }) => {
