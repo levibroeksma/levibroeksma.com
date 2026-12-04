@@ -7,7 +7,9 @@
     "links": {
       "linkedin": "https://www.linkedin.com/in/levibroeksma/",
       "github": "https://github.com/levibroeksma"
-    }
+    },
+    "intro": "Ruim {years} jaar ervaring, begonnen in webdesign. Ik bouw websites en webapps van ontwerp tot database.",
+    "heroTags": ["TypeScript", "Python", "PostgreSQL", "Django", "Vue & React", "Astro"]
   },
   {
     "id": "en",
@@ -17,6 +19,8 @@
     "links": {
       "linkedin": "https://www.linkedin.com/in/levibroeksma/",
       "github": "https://github.com/levibroeksma"
-    }
+    },
+    "intro": "Over {years} years of experience, starting in web design. I build websites and web apps from design to database.",
+    "heroTags": ["TypeScript", "Python", "PostgreSQL", "Django", "Vue & React", "Astro"]
   }
 ]

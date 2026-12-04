@@ -1,0 +1,88 @@
+---
+import { classNames } from "@lib/classNames";
+import type { StackTagProps as Props } from "./types";
+
+const { label, layer, position } = Astro.props;
+const style = [
+  `--tag-x: ${position.x}`,
+  `--tag-y: ${position.y}`,
+  `--tag-thread: ${position.thread}`,
+  position.phone && `--tag-phone-x: ${position.phone.x}`,
+  position.phone && `--tag-phone-y: ${position.phone.y}`,
+]
+  .filter(Boolean)
+  .join("; ");
+---
+
+<span
+  class={classNames("stack-tag", `stack-tag-${layer}`, position.phone && "stack-tag-phone")}
+  style={style}
+>
+  {label}
+</span>
+
+<style>
+  .stack-tag {
+    position: absolute;
+    inset-inline-start: var(--tag-x);
+    inset-block-start: var(--tag-y);
+    padding: 0.5625rem 0.875rem;
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: var(--radius-tag);
+    background: var(--color-glass);
+    color: var(--color-ink);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+    transform-origin: 50% 0;
+    backdrop-filter: blur(var(--blur-glass));
+  }
+
+  .stack-tag::before {
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline-start: 50%;
+    inline-size: var(--border-hairline);
+    block-size: var(--tag-thread);
+    background: linear-gradient(transparent, var(--color-thread));
+    content: "";
+  }
+
+  .stack-tag::after {
+    position: absolute;
+    inset-block-start: -0.3125rem;
+    inset-inline-start: calc(50% - 0.25rem);
+    inline-size: 0.5625rem;
+    block-size: 0.5625rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: var(--glow-dot);
+    content: "";
+  }
+
+  .stack-tag-front {
+    scale: 1.08;
+  }
+
+  .stack-tag-back {
+    border-color: color-mix(in srgb, var(--color-glass-border) 60%, transparent);
+    background: color-mix(in srgb, var(--color-glass) 70%, transparent);
+    scale: 0.94;
+  }
+
+  .stack-tag-back::after {
+    box-shadow: none;
+  }
+
+  @media (width < 56em) {
+    .stack-tag {
+      display: none;
+    }
+
+    .stack-tag-phone {
+      display: block;
+      inset-inline-start: var(--tag-phone-x);
+      inset-block-start: var(--tag-phone-y);
+    }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { getEntry } from "astro:content";
 import { localizedPath, useTranslations } from "@i18n";
+import { classNames } from "@lib/classNames";
 import { navigationLinks } from "@lib/navigation";
 import Button from "./Button.astro";
 import LanguageSwitch from "./LanguageSwitch.astro";
@@ -9,7 +10,7 @@ import PillButton from "./PillButton.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import type { SiteHeaderProps as Props } from "./types";
 
-const { locale, path } = Astro.props;
+const { locale, path, overlay = false } = Astro.props;
 const translate = useTranslations(locale);
 const home = localizedPath(locale);
 const contact = `${home}#contact`;
@@ -18,7 +19,7 @@ const profile = await getEntry("profile", locale);
 if (!profile) throw new Error(`Missing profile content for ${locale}`);
 ---
 
-<header class="site-header">
+<header class={classNames("site-header", overlay && "site-header-overlay")}>
   <div class="site-header-inner">
     <a class="logo" href={home}>
       Levi.
@@ -57,6 +58,12 @@ if (!profile) throw new Error(`Missing profile content for ${locale}`);
 <style>
   .site-header {
     padding: var(--space-8) var(--gutter);
+  }
+
+  .site-header-overlay {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 5;
   }
 
   .site-header-inner {

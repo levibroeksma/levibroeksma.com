@@ -1,23 +1,29 @@
 ---
 import { classNames } from "@lib/classNames";
-import { icons } from "./icons";
+import { icons, type IconDefinition } from "./icons";
 import type { IconProps as Props } from "./types";
 
 const { name, class: className, ...attrs } = Astro.props;
+const icon: IconDefinition = icons[name];
+const paint = icon.solid
+  ? ({ fill: "currentColor" } as const)
+  : ({
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-width": "1.5",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+    } as const);
 ---
 
 <svg
   class={classNames("icon", className)}
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.5"
-  stroke-linecap="round"
-  stroke-linejoin="round"
+  viewBox={icon.viewBox ?? "0 0 24 24"}
+  {...paint}
   aria-hidden="true"
   focusable="false"
   {...attrs}
-  set:html={icons[name]}
+  set:html={icon.body}
 />
 
 <style>
