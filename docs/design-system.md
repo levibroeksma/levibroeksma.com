@@ -242,6 +242,7 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - **Phone:** heading first, then the cards.
 - Content: company, title, dates and summary per role, per language, from the CV content collection. No stack tags yet.
 - Semantics: a `<section>` with an `<h2>`; the roles are an ordered list with `<h3>` company names and `<time>` elements for the dates.
+- Build: roles come from the `cv` collection (`start` and optional `end` as `YYYY` or `YYYY-MM`); a role without `end` is the current one, gets the highlight and the pill. Dates use the short month of the page language (`formatRoleDate()`). The heading and intro are UI strings. The intro does not name a number of years, so it cannot disagree with the hero.
 
 ### StackSection ("Orbit with numbered rings")
 

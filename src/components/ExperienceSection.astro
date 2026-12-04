@@ -1,0 +1,263 @@
+---
+import { getEntry } from "astro:content";
+import { useTranslations } from "@i18n";
+import { formatRoleDate } from "@lib/dates";
+import AccentText from "./AccentText.astro";
+import Card from "./Card.astro";
+import type { ExperienceSectionProps as Props } from "./types";
+
+const { locale } = Astro.props;
+const translate = useTranslations(locale);
+const cv = await getEntry("cv", locale);
+if (!cv) throw new Error(`Missing CV content for ${locale}`);
+const roles = cv.data.roles.map((role) => ({
+  ...role,
+  start: formatRoleDate(locale, role.start),
+  end: role.end ? formatRoleDate(locale, role.end) : undefined,
+}));
+---
+
+<section id="experience" class="experience" aria-labelledby="experience-heading">
+  <span class="glow" aria-hidden="true"></span>
+  <div class="inner">
+    <div class="heading">
+      <p class="kicker">{translate("experience.kicker")}</p>
+      <h2 id="experience-heading">
+        <AccentText
+          text={{
+            lead: translate("experience.headingLead"),
+            accent: translate("experience.headingAccent"),
+            trail: ".",
+          }}
+        />
+      </h2>
+      <p class="intro">{translate("experience.intro")}</p>
+    </div>
+    <ol class="roles">
+      {roles.map((role, index) => (
+        <Card as="li" class="role" active={!role.end} style={`--ring-index: ${index}`}>
+          <span class="ring" aria-hidden="true" />
+          <span class="year" aria-hidden="true">
+            {role.start.year}
+          </span>
+          <div class="body">
+            <div class="company-row">
+              <h3>{role.company}</h3>
+              {!role.end && <span class="now">{translate("experience.now")}</span>}
+            </div>
+            <p class="title">{role.title}</p>
+            <p class="summary">{role.summary}</p>
+          </div>
+          <p class="dates">
+            <time datetime={role.start.datetime}>{role.start.label}</time> –{" "}
+            {role.end ? (
+              <time datetime={role.end.datetime}>{role.end.label}</time>
+            ) : (
+              translate("experience.now")
+            )}
+          </p>
+        </Card>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .experience {
+    position: relative;
+    padding: 6rem var(--gutter) var(--section-gap-experience);
+  }
+
+  .glow {
+    position: absolute;
+    inset-block-start: -10rem;
+    inset-inline-end: -18.75rem;
+    inline-size: 56.25rem;
+    block-size: 50rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--color-accent) 22%, transparent),
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.8fr);
+    gap: 4.5rem;
+    align-items: center;
+    max-inline-size: var(--content-max);
+    margin-inline: auto;
+  }
+
+  .heading {
+    order: 2;
+  }
+
+  .kicker {
+    margin: 0 0 1.375rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-button);
+    font-weight: var(--weight-medium);
+  }
+
+  h2 {
+    max-inline-size: 14ch;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-heading);
+    font-weight: var(--weight-regular);
+    line-height: 1.02;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .intro {
+    max-inline-size: 34ch;
+    margin: var(--space-6) 0 0;
+    color: var(--color-ink-muted);
+    font-size: var(--text-lead);
+    line-height: 1.6;
+  }
+
+  .roles {
+    display: grid;
+    grid-auto-rows: 1fr;
+    gap: 1.125rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .roles :global(.role) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    column-gap: var(--space-6);
+    min-block-size: 11rem;
+    padding: 1.875rem 2.125rem;
+  }
+
+  .ring {
+    position: absolute;
+    inset-block-start: calc(5.5313rem - var(--ring-index) * (100% + 1.125rem));
+    inset-inline-start: var(--space-5);
+    inline-size: 25rem;
+    block-size: 25rem;
+    border: 2px solid var(--color-ring);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .year {
+    position: absolute;
+    inset-block-end: -0.16em;
+    inset-inline-end: -0.08em;
+    color: var(--color-number);
+    font-size: var(--text-year);
+    font-weight: 800;
+    line-height: 0.75;
+    letter-spacing: -0.06em;
+  }
+
+  :global([data-active]) > .year {
+    color: var(--color-number-active);
+  }
+
+  .body,
+  .dates {
+    position: relative;
+  }
+
+  .company-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    align-items: center;
+  }
+
+  h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-company);
+    font-weight: var(--weight-regular);
+    line-height: 1.05;
+  }
+
+  .now {
+    padding: var(--space-1) 0.625rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent-fill);
+    color: var(--color-on-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  .title {
+    margin: 0.375rem 0 0;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+  }
+
+  .summary {
+    max-inline-size: 30ch;
+    margin: var(--space-3) 0 0;
+    color: var(--color-ink-muted);
+  }
+
+  .dates {
+    margin: 0;
+    padding-block-start: 0.625rem;
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+  }
+
+  @media (width < 56em) {
+    .experience {
+      padding: var(--space-16) var(--space-5) var(--section-gap-phone-experience);
+    }
+
+    .inner {
+      display: block;
+    }
+
+    .intro {
+      margin-block-start: var(--space-4);
+      font-size: var(--text-body);
+    }
+
+    .roles {
+      gap: 0.875rem;
+      margin-block-start: var(--space-8);
+    }
+
+    .roles :global(.role) {
+      grid-template-columns: 1fr;
+      min-block-size: 0;
+      padding: 1.375rem var(--space-5) var(--space-16);
+    }
+
+    .ring {
+      display: none;
+    }
+
+    .summary {
+      max-inline-size: none;
+      font-size: var(--text-button);
+    }
+
+    .dates {
+      order: -1;
+      padding: 0 0 0.375rem;
+    }
+  }
+</style>

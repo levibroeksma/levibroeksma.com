@@ -1,0 +1,52 @@
+[
+  {
+    "id": "nl",
+    "roles": [
+      {
+        "company": "Co-one",
+        "title": "Full Stack Engineer",
+        "start": "2026-08",
+        "summary": "Ik bouw mee aan Pollux, een SaaS-platform voor zakelijk netwerkbeheer."
+      },
+      {
+        "company": "MAPtm",
+        "title": "Full Stack Engineer",
+        "start": "2021-08",
+        "end": "2026-08",
+        "summary": "Tools en dashboards ontwerpen en bouwen voor de infrasector."
+      },
+      {
+        "company": "CM specialist",
+        "title": "Webdesigner & Frontend Developer",
+        "start": "2018",
+        "end": "2020",
+        "summary": "Websites en webshops ontwerpen en bouwen."
+      }
+    ]
+  },
+  {
+    "id": "en",
+    "roles": [
+      {
+        "company": "Co-one",
+        "title": "Full Stack Engineer",
+        "start": "2026-08",
+        "summary": "I help build Pollux, a SaaS platform for business network management."
+      },
+      {
+        "company": "MAPtm",
+        "title": "Full Stack Engineer",
+        "start": "2021-08",
+        "end": "2026-08",
+        "summary": "Designing and building tools and dashboards for the infrastructure sector."
+      },
+      {
+        "company": "CM specialist",
+        "title": "Web Designer & Frontend Developer",
+        "start": "2018",
+        "end": "2020",
+        "summary": "Designing and building websites and web shops."
+      }
+    ]
+  }
+]
