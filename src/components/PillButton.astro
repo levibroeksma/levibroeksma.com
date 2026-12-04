@@ -1,0 +1,26 @@
+---
+import { classNames } from "@lib/classNames";
+import type { PillButtonProps as Props } from "./types";
+
+const { class: className, type = "button", ...attrs } = Astro.props;
+---
+
+<button class={classNames("pill-button", className)} type={type} {...attrs}>
+  <slot />
+</button>
+
+<style>
+  .pill-button {
+    padding: 0.5625rem var(--space-4);
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-glass);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+    line-height: 1.2;
+    cursor: pointer;
+    backdrop-filter: blur(var(--blur-glass));
+  }
+</style>

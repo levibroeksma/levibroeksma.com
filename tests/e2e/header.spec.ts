@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test.describe("site header", () => {
@@ -58,14 +59,73 @@ test.describe("site header", () => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
     await page.goto("/nl/");
-    await expect(page.locator("[data-theme-toggle]")).toBeHidden();
+    for (const toggle of await page.locator("[data-theme-toggle]").all()) {
+      await expect(toggle).toBeHidden();
+    }
     await context.close();
   });
 });
 
-test("the phone header shows only the logo until the menu is built", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/nl/");
-  await expect(page.locator(".site-header nav")).toBeHidden();
-  await expect(page.locator("[data-theme-toggle]")).toBeHidden();
+test.describe("mobile menu", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("the phone header shows the logo and the menu button", async ({ page }) => {
+    await page.goto("/nl/");
+    await expect(page.locator(".site-header-inner .links")).toBeHidden();
+    await expect(page.getByRole("button", { name: "menu" })).toBeVisible();
+  });
+
+  test("opens as a dialog and closes with the close button and Escape", async ({ page }) => {
+    await page.goto("/nl/");
+    const menu = page.getByRole("dialog", { name: "Menu" });
+    await expect(menu).toBeHidden();
+
+    await page.getByRole("button", { name: "menu" }).click();
+    await expect(menu).toBeVisible();
+    await expect(menu.getByRole("button", { name: "sluiten" })).toBeFocused();
+    await expect(menu.getByRole("link", { name: "home" })).toHaveAttribute("aria-current", "page");
+    await expect(menu.getByRole("link", { name: "linkedin" })).toHaveAttribute(
+      "href",
+      /linkedin\.com/,
+    );
+
+    await menu.getByRole("button", { name: "sluiten" }).click();
+    await expect(menu).toBeHidden();
+    await expect(page.getByRole("button", { name: "menu" })).toBeFocused();
+
+    await page.getByRole("button", { name: "menu" }).click();
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+  });
+
+  test("closes when a link on the same page is chosen", async ({ page }) => {
+    await page.goto("/nl/");
+    await page.getByRole("button", { name: "menu" }).click();
+    const menu = page.getByRole("dialog", { name: "Menu" });
+    await menu.getByRole("link", { name: "contact" }).click();
+    await expect(menu).toBeHidden();
+    await expect(page).toHaveURL("/nl/#contact");
+  });
+
+  test("keeps the theme toggles in the header and the menu in step", async ({ page }) => {
+    await page.goto("/en/");
+    await page.getByRole("button", { name: "menu" }).click();
+    const menu = page.getByRole("dialog", { name: "Menu" });
+    await menu.getByRole("radio", { name: "Dark" }).check();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await expect(menu).toBeHidden();
+    await expect(
+      page.locator(".site-header .actions").getByRole("radio", { name: "Dark" }),
+    ).toBeChecked();
+  });
+
+  test("has no detectable accessibility violations when open", async ({ page }) => {
+    await page.goto("/nl/");
+    await page.getByRole("button", { name: "menu" }).click();
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
 });

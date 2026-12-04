@@ -1,9 +1,10 @@
 ---
 import { useTranslations } from "@i18n";
+import { classNames } from "@lib/classNames";
 import Icon from "./Icon.astro";
 import type { ThemeToggleProps as Props } from "./types";
 
-const { locale, name = "theme" } = Astro.props;
+const { locale, name = "theme", size = "md" } = Astro.props;
 const translate = useTranslations(locale);
 const options = [
   { value: "system", icon: "monitor", label: translate("theme.system") },
@@ -12,7 +13,7 @@ const options = [
 ] as const;
 ---
 
-<fieldset class="theme-toggle" data-theme-toggle>
+<fieldset class={classNames("theme-toggle", size === "sm" && "theme-toggle-sm")} data-theme-toggle>
   <legend class="visually-hidden">{translate("theme.label")}</legend>
   {options.map((option) => (
     <label class="segment" data-value={option.value}>
@@ -62,6 +63,11 @@ const options = [
     color: var(--color-ink-muted);
     font-size: 1rem;
     cursor: pointer;
+  }
+
+  .theme-toggle-sm .segment {
+    inline-size: 1.875rem;
+    block-size: 1.625rem;
   }
 
   .radio {
