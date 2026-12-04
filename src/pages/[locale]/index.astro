@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro";
 import AboutSection from "@components/AboutSection.astro";
+import ContactSection from "@components/ContactSection.astro";
 import Hero from "@components/Hero.astro";
 import ProjectsSection from "@components/ProjectsSection.astro";
 import ExperienceSection from "@components/ExperienceSection.astro";
@@ -21,4 +22,5 @@ const translate = useTranslations(locale);
   <ExperienceSection locale={locale} />
   <StackSection locale={locale} />
   <ProjectsSection locale={locale} />
+  <ContactSection locale={locale} />
 </BaseLayout>
