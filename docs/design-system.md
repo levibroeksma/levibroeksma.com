@@ -7,6 +7,7 @@ The design system grows component by component. Each part starts as an approved 
 - **Source:** the "Year rows" experience section, approved by Levi on 2026-12-03 (private mockup artifact, desktop and phone in both themes).
 - **Source:** the "Orbit with numbered rings" stack section, approved by Levi on 2026-12-03 (private mockup artifact, desktop and phone in both themes).
 - **Source:** the "Carousel" project tiles, approved by Levi on 2026-12-03 (private mockup artifact, desktop and phone in both themes; sample projects and covers).
+- **Source:** the "Full bleed, text right" contact section, approved by Levi on 2026-12-04 (private mockup artifact, desktop and phone in both themes), using Levi's coffee photo.
 - **Code:** tokens in [`src/styles/tokens.css`](../src/styles/tokens.css), globals in [`src/styles/global.css`](../src/styles/global.css). Components use scoped `<style>` blocks built on these tokens.
 - **Status:** tokens and fonts are in place. The components below are specified, not built yet.
 - **Copy:** all text in the mockups and in the examples below (headings, intros, project names and summaries) is placeholder. Levi writes and reviews the final copy later.
@@ -206,6 +207,17 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - Content: a handful of featured projects per language from the projects content collection; each card links to its project page and the button to the projects page.
 - Semantics: a `<section>` with an `<h2>`; the rail is a labelled list; each card is an `<article>` with an `<h3>` link; covers have alt text in both languages.
 
+### ContactSection ("Full bleed, text right")
+
+- The last section of the homepage. Levi's coffee photo (two blue cups on a wooden table, drawn in pencil on the left and photographed on the right) fills the section edge to edge, with the heading and form on the right.
+- **Photo:** full section height, shifted left (about -200px at 1280px wide) so the whole sketch shows uncovered on the left and the cups end before the text column. It has alt text in both languages.
+- **Overlay:** a `--color-bg` gradient from the right edge (solid to about 33%, 70% at 41%, transparent at 50%), plus a short `--color-bg` fade at the top and bottom so the section blends into the page. The sketch is never covered.
+- **Text column:** right, max about 500px, vertically centred. Kicker in mono accent ("// contact"), a heading in `--font-display` (60px desktop, 44px phone) with an italic accent word, one line of intro in `--text-lead` muted, then the form.
+- **Form:** name and e-mail side by side, message below, all glass fields (48px, 12px radius, mono 12px muted labels); a solid Button with the coffee-cup icon (Iconoir); a short muted note on reply time. A real form; the handler is decided when it is built.
+- **Phone:** the whole photo as a 300px band on top, fading into `--color-bg`; then heading, intro and form in one column.
+- **Image delivery:** never the original 2.3 MB PNG. Keep one high-quality source in `src/assets/` and let Astro's image pipeline serve AVIF with a WebP fallback at 960px and 1536px (about 44 / 61 KB and 97 / 128 KB at the quality used in the mockup), lazy-loaded, with width and height set.
+- Semantics: a `<section>` with an `<h2>`; a `<form>` with real `<label>`s, `type="email"` for e-mail, required fields marked, and an inline success and error message (no browser alert).
+
 ## Accessibility
 
 - Contrast as above; checked by axe in e2e tests for every page in both languages.
@@ -217,4 +229,4 @@ Specified from the approved design. Built one by one in later PRs, each with its
 
 - Motion: no animations or transitions are designed yet.
 - Theme toggle: the theme follows the system setting; a manual toggle is not designed.
-- Everything below the project tiles: CV page, project pages, footer and the contact form.
+- The footer, the CV page and the project pages.
