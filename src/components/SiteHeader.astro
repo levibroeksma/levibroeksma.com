@@ -1,0 +1,108 @@
+---
+import { localizedPath, useTranslations } from "@i18n";
+import Button from "./Button.astro";
+import LanguageSwitch from "./LanguageSwitch.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import type { SiteHeaderProps as Props } from "./types";
+
+const { locale, path } = Astro.props;
+const translate = useTranslations(locale);
+const home = localizedPath(locale);
+const contact = `${home}#contact`;
+const links = [
+  { label: translate("nav.home"), href: home, current: path === "/" },
+  { label: translate("nav.contact"), href: contact, current: false },
+];
+---
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="logo" href={home}>
+      Levi.
+    </a>
+    <nav class="links" aria-label={translate("nav.label")}>
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a href={link.href} aria-current={link.current ? "page" : undefined}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="actions">
+      <LanguageSwitch locale={locale} path={path} />
+      <ThemeToggle locale={locale} />
+      <Button variant="glass" href={contact}>
+        {translate("nav.getInTouch")}
+      </Button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    padding: var(--space-8) var(--gutter);
+  }
+
+  .site-header-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    max-inline-size: var(--content-max);
+    margin-inline: auto;
+  }
+
+  .logo {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 1.875rem;
+    font-style: italic;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .links {
+    margin-inline: auto;
+  }
+
+  .links ul {
+    display: flex;
+    gap: 2.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .links a {
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    text-transform: lowercase;
+  }
+
+  .links a:hover,
+  .links a[aria-current="page"] {
+    color: var(--color-ink);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  @media (width < 56em) {
+    .site-header {
+      padding: var(--space-5);
+    }
+
+    .links,
+    .actions {
+      display: none;
+    }
+  }
+</style>

@@ -13,6 +13,7 @@ export default {
   rules: {
     // Vite resolves package specifiers in string imports, not in url().
     "import-notation": "string",
+    "selector-pseudo-class-no-unknown": [true, { ignorePseudoClasses: ["global"] }],
     "color-no-hex": true,
     "color-named": "never",
     "unit-disallowed-list": [

@@ -151,10 +151,11 @@ Specified from the approved design. Built one by one in later PRs, each with its
 ### SiteHeader (desktop)
 
 - Open bar with no background, on top of the hero; padding `--space-8` vertical, `--gutter` horizontal.
-- Left: logo "Levi." in `--font-display` italic, 1.875rem.
-- Centre: page links in `--font-mono` `--text-label`, lowercase, `--color-ink-muted`; the current page in `--color-ink` with `aria-current="page"`. No dot or underline.
+- Left: logo "Levi." in `--font-display` italic, 1.875rem, a link to the homepage.
+- Centre: page links in `--font-mono` `--text-label`, lowercase, `--color-ink-muted`, 2.25rem apart; the current page in `--color-ink` with `aria-current="page"`. No dot or underline. Only pages that exist are linked: "cv" and "projecten" are added when those pages are built.
 - Right: LanguageSwitch, ThemeToggle, then a glass pill "Neem contact op" / "Get in touch".
-- Below the tablet breakpoint the links and right group are replaced by a glass "menu" pill that opens MobileMenu.
+- Right group items are `--space-4` apart.
+- Below 56em (the header breakpoint) the links and right group are replaced by a glass "menu" pill that opens MobileMenu.
 
 ### MobileMenu
 
@@ -165,7 +166,7 @@ Specified from the approved design. Built one by one in later PRs, each with its
 
 ### LanguageSwitch
 
-- Mono `--text-label`: "nl / en", the active language in `--color-ink` (weight 500), the other in `--color-ink-muted` and a link to the same page in that language via `localizedPath()`.
+- Mono `--text-label` weight 500: "nl / en" in a fixed order, the active language in `--color-ink` (weight 500), the other in `--color-ink-muted` and a link to the same page in that language via `localizedPath()`. Each language code has `lang`; the link's accessible name is the language name ("English", "Nederlands").
 
 ### ThemeToggle ("Three-way pill")
 
@@ -174,6 +175,7 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - Systeem is active until a visitor chooses and follows `prefers-color-scheme`. Licht and donker set `data-theme="light"` or `"dark"` on `<html>`.
 - The choice is stored on the device (localStorage) and applied by a small inline script in `<head>` before first paint, so the wrong theme never flashes. Without JavaScript the site simply follows the system setting.
 - Placement: SiteHeader right group, between the LanguageSwitch and the contact pill; MobileMenu footer row, next to the LanguageSwitch.
+- Built as native radios in a fieldset; the inline script also sets `data-theme-preference` on `<html>`, which marks the active segment before first paint. Without JavaScript the toggle is hidden.
 - Accessible: a radio group labelled "Thema" / "Theme"; each segment is a radio named "Systeem", "Licht", "Donker" / "System", "Light", "Dark"; arrow keys move between them; `:focus-visible` shows the focus ring.
 
 ### Button
@@ -182,6 +184,12 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - **Solid:** `--color-accent-fill` background, `--color-on-accent` text, `--shadow-accent`.
 - **Glass:** glass surface, `--color-ink` text, no shadow.
 - Renders as `<a>` for navigation and `<button>` for actions.
+- Phone padding applies below 40em.
+
+### Icon
+
+- Inline SVG on a 24 × 24 view box, 1em square so it follows the font size, `currentColor`, 1.5px line. Always `aria-hidden`; the control around it carries the name.
+- Icons live in one registry (`src/components/icons.ts`) and are added when a component needs them. There is no site-wide icon set (see ProjectsSection).
 
 ### StackTag
 

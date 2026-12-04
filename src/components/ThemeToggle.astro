@@ -1,0 +1,87 @@
+---
+import { useTranslations } from "@i18n";
+import Icon from "./Icon.astro";
+import type { ThemeToggleProps as Props } from "./types";
+
+const { locale, name = "theme" } = Astro.props;
+const translate = useTranslations(locale);
+const options = [
+  { value: "system", icon: "monitor", label: translate("theme.system") },
+  { value: "light", icon: "sun-light", label: translate("theme.light") },
+  { value: "dark", icon: "half-moon", label: translate("theme.dark") },
+] as const;
+---
+
+<fieldset class="theme-toggle" data-theme-toggle>
+  <legend class="visually-hidden">{translate("theme.label")}</legend>
+  {options.map((option) => (
+    <label class="segment" data-value={option.value}>
+      <input
+        class="radio"
+        type="radio"
+        name={name}
+        value={option.value}
+        checked={option.value === "system"}
+      />
+      <Icon name={option.icon} />
+      <span class="visually-hidden">{option.label}</span>
+    </label>
+  ))}
+</fieldset>
+
+<script>
+  import { initThemeToggles } from "@lib/theme";
+
+  initThemeToggles();
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    gap: 0.125rem;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.1875rem;
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-glass);
+    backdrop-filter: blur(var(--blur-glass));
+  }
+
+  :global(:root:not([data-theme-preference])) .theme-toggle {
+    display: none;
+  }
+
+  .segment {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 1.75rem;
+    border-radius: var(--radius-pill);
+    color: var(--color-ink-muted);
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .radio {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .segment:has(.radio:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  :global(:root[data-theme-preference="system"]) .segment[data-value="system"],
+  :global(:root[data-theme-preference="light"]) .segment[data-value="light"],
+  :global(:root[data-theme-preference="dark"]) .segment[data-value="dark"] {
+    background: var(--color-accent-fill);
+    color: var(--color-on-accent);
+    box-shadow: 0 0.25rem 0.875rem color-mix(in srgb, var(--color-accent) 35%, transparent);
+  }
+</style>
