@@ -1,17 +1,17 @@
-# 0016. One-off renumbering of the release history
+# 0017. One-off renumbering of the release history
 
 - **Status:** Accepted
 - **Date:** 2026-12-04
 
 ## Context
 
-The versioning rules changed three times in two days ([ADR 0008](0008-versioning-and-releases.md), [0013](0013-version-bump-per-pr.md), [0014](0014-release-on-merge.md)). Under the earlier rules nine merged PRs never got a release, the first release was pinned to 0.11.0 by counting merges, and the release notes ended up in three different formats. Under today's rule (every merged PR raises the version by the bump the person chooses) the same history reaches 0.2.14, not 0.11.10.
+The versioning rules changed three times in two days ([ADR 0008](0008-versioning-and-releases.md), [0013](0013-version-bump-per-pr.md), [0014](0014-release-on-merge.md)). Under the earlier rules nine merged PRs never got a release, the first release was pinned to 0.11.0 by counting merges, and the release notes ended up in three different formats. Under today's rule (every merged PR raises the version by the bump the person chooses) the same history reaches 0.2.15, not 0.11.11.
 
 ## Decision
 
 - Every merged PR gets its own version and GitHub Release, applying today's rules after the fact: patch for each PR, except #5 (the first pages) and #6 (the first feature), which are minor. Levi approved this on 2026-12-04.
 - The release-please Release PRs (#10, #14, #16) get no version of their own. Closed PRs get nothing.
-- The tags and releases v0.11.0 to v0.11.10 are deleted. Tags v0.0.1 to v0.2.14 are created at the merge commits on `main`, each with release notes in the [ADR 0015](0015-release-notes-from-pr.md) format.
+- The tags and releases v0.11.0 to v0.11.11 are deleted. Tags v0.0.1 to v0.2.15 are created at the merge commits on `main`, each with release notes in the [ADR 0015](0015-release-notes-from-pr.md) format.
 - `package.json` follows the corrected history. `CHANGELOG.md` only points to GitHub Releases.
 
 | Version | PR  | Replaces           |
@@ -48,4 +48,4 @@ The versioning rules changed three times in two days ([ADR 0008](0008-versioning
 ## Alternatives considered
 
 - **Keep the 0.11.x tags and add notes:** the numbering would stay wrong, and 0.11.10 would stay above any corrected version.
-- **Start counting at #4, the first PR with a version:** gives the same 0.2.14, with three fewer releases. Rejected because every merged PR should have one.
+- **Start counting at #4, the first PR with a version:** gives the same 0.2.15, with three fewer releases. Rejected because every merged PR should have one.

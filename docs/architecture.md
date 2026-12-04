@@ -130,7 +130,7 @@ See [ADR 0009](decisions/0009-git-workflow.md), [ADR 0010](decisions/0010-ci-and
 .
 ├── .github/               # Workflows, templates, Dependabot, rulesets
 ├── AGENTS.md              # Instructions for coding agents
-├── CHANGELOG.md           # Points to GitHub Releases (ADR 0016)
+├── CHANGELOG.md           # Points to GitHub Releases (ADR 0017)
 ├── README.md
 ├── docs/                  # Goals, architecture, design system, decisions
 ├── src/

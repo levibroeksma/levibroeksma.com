@@ -19,4 +19,5 @@ Each significant decision is recorded as a short ADR. To record a new one, copy 
 | [0013](0013-version-bump-per-pr.md)        | Every merged PR raises the version, chosen when it is opened   | Superseded by 0014          |
 | [0014](0014-release-on-merge.md)           | Bump the version in the PR, release on merge                   | Accepted                    |
 | [0015](0015-release-notes-from-pr.md)      | Release notes from a section in the PR                         | Accepted                    |
-| [0016](0016-release-history-backfill.md)   | One-off renumbering of the release history                     | Accepted                    |
+| [0016](0016-relative-units.md)             | Sizes relative to the visitor's font size                      | Accepted                    |
+| [0017](0017-release-history-backfill.md)   | One-off renumbering of the release history                     | Accepted                    |
