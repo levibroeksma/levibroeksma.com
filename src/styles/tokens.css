@@ -37,7 +37,7 @@
   --font-body: "Outfit Variable", "Outfit", system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
   --text-hero: clamp(3.25rem, 2.2rem + 4.4vw, 6rem);
-  --text-menu: 4rem;
+  --text-menu: 3rem;
   --text-lead: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   --text-body: 1rem;
   --text-button: 0.9375rem;
