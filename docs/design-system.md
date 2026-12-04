@@ -8,6 +8,7 @@ The design system grows component by component. Each part starts as an approved 
 - **Source:** the "Orbit with numbered rings" stack section, approved by Levi on 2026-12-03 (private mockup artifact, desktop and phone in both themes).
 - **Source:** the "Carousel" project tiles, approved by Levi on 2026-12-03 (private mockup artifact, desktop and phone in both themes; sample projects and covers).
 - **Source:** the "Full bleed, text right" contact section, approved by Levi on 2026-12-04 (private mockup artifact, desktop and phone in both themes), using Levi's coffee photo.
+- **Source:** the "Three-way pill" theme toggle, approved by Levi on 2026-12-04 (private mockup artifact, desktop header and phone menu in both themes).
 - **Source:** the "Cropped signature" footer and the solid "in" LinkedIn icon, approved by Levi on 2026-12-04 (private mockup artifact, desktop and phone in both themes).
 - **Code:** tokens in [`src/styles/tokens.css`](../src/styles/tokens.css), globals in [`src/styles/global.css`](../src/styles/global.css). Components use scoped `<style>` blocks built on these tokens.
 - **Status:** tokens and fonts are in place. The components below are specified, not built yet.
@@ -16,7 +17,7 @@ The design system grows component by component. Each part starts as an approved 
 ## Principles
 
 - **One blue, layered.** The page is built from shades of one navy blue, darkest at the edges and lighter towards a soft glow behind the photo. Depth comes from tone-on-tone layers and translucency, not from extra colours.
-- **Light and dark are equal.** Same layout and the same blue in both themes. The viewer's system setting decides; `data-theme` on `<html>` overrides it.
+- **Light and dark are equal.** Same layout and the same blue in both themes. The viewer's system setting decides until they choose licht or donker in the ThemeToggle, which sets `data-theme` on `<html>`.
 - **Three typefaces, three jobs.** Italic serif for display, mono for labels and navigation, a geometric sans for reading.
 - **Generous space.** Wide margins and few elements per screen.
 - **Always readable.** Decoration (glass, glow, threads, layering) never reduces text below WCAG 2.2 AA contrast.
@@ -125,19 +126,28 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - Open bar with no background, on top of the hero; padding `--space-8` vertical, `--gutter` horizontal.
 - Left: logo "Levi." in `--font-display` italic, 30px.
 - Centre: page links in `--font-mono` `--text-label`, lowercase, `--color-ink-muted`; the current page in `--color-ink` with `aria-current="page"`. No dot or underline.
-- Right: LanguageSwitch, then a glass pill "Neem contact op" / "Get in touch".
+- Right: LanguageSwitch, ThemeToggle, then a glass pill "Neem contact op" / "Get in touch".
 - Below the tablet breakpoint the links and right group are replaced by a glass "menu" pill that opens MobileMenu.
 
 ### MobileMenu
 
 - Full-screen sheet with the radial glow in the upper right, logo and close pill at the top.
 - Links at the bottom in `--font-display` italic, `--text-menu`, with initial capitals. Current page in `--color-accent`; other pages in a muted mix (`--color-ink-muted` 75% into `--color-bg`, 4.69:1 in dark, above the 3:1 needed for large text).
-- Footer row in mono: LanguageSwitch on the left, "linkedin ↗ github ↗" on the right.
+- Footer row in mono: LanguageSwitch and ThemeToggle on the left, "linkedin ↗ github ↗" on the right.
 - Accessible: a `<dialog>` or a disclosure with focus management; works as a plain link list without JavaScript.
 
 ### LanguageSwitch
 
 - Mono `--text-label`: "nl / en", the active language in `--color-ink` (weight 500), the other in `--color-ink-muted` and a link to the same page in that language via `localizedPath()`.
+
+### ThemeToggle ("Three-way pill")
+
+- A glass pill (`--color-glass`, hairline `--color-glass-border`, `--radius-pill`, 3px padding) with three 32 × 28px icon segments, 2px apart: systeem (monitor), licht (Iconoir sun-light) and donker (Iconoir half-moon), 16px icons with a 1.5px line.
+- The active segment: `--color-accent-fill` with `--color-on-accent` and a soft accent shadow. The others: `--color-ink-muted`.
+- Systeem is active until a visitor chooses and follows `prefers-color-scheme`. Licht and donker set `data-theme="light"` or `"dark"` on `<html>`.
+- The choice is stored on the device (localStorage) and applied by a small inline script in `<head>` before first paint, so the wrong theme never flashes. Without JavaScript the site simply follows the system setting.
+- Placement: SiteHeader right group, between the LanguageSwitch and the contact pill; MobileMenu footer row, next to the LanguageSwitch.
+- Accessible: a radio group labelled "Thema" / "Theme"; each segment is a radio named "Systeem", "Licht", "Donker" / "System", "Light", "Dark"; arrow keys move between them; `:focus-visible` shows the focus ring.
 
 ### Button
 
@@ -241,5 +251,4 @@ Specified from the approved design. Built one by one in later PRs, each with its
 ## Not designed yet
 
 - Motion: no animations or transitions are designed yet.
-- Theme toggle: the theme follows the system setting; a manual toggle is not designed.
 - The CV page and the project pages.
