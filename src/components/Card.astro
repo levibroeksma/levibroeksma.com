@@ -1,0 +1,28 @@
+---
+import { classNames } from "@lib/classNames";
+import type { CardProps as Props } from "./types";
+
+const { as: Element = "div", active = false, class: className, ...attrs } = Astro.props;
+---
+
+<Element class={classNames("card", className)} data-active={active ? "" : undefined} {...attrs}>
+  <slot />
+</Element>
+
+<style>
+  .card {
+    position: relative;
+    overflow: hidden;
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: var(--radius-sheet);
+    background: linear-gradient(160deg, var(--color-card), var(--color-surface));
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .card[data-active] {
+    border-color: var(--color-card-border-active);
+    box-shadow: var(--shadow-card-active);
+  }
+</style>

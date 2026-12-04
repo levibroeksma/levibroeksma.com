@@ -119,3 +119,41 @@ export interface FollowRailProps {
 export interface HeroProps {
   locale: Locale;
 }
+
+/**
+ * A text with one phrase in italic accent, such as a statement or a card title.
+ * @property lead - Text before the accent phrase.
+ * @property accent - The phrase in italic accent.
+ * @property trail - Text after the accent phrase, such as a full stop.
+ */
+export interface AccentPhrase {
+  lead: string;
+  accent: string;
+  trail?: string | undefined;
+}
+
+/**
+ * Props of the AccentText component.
+ * @property text - The text to show.
+ */
+export interface AccentTextProps {
+  text: AccentPhrase;
+}
+
+/**
+ * Props of the Card component.
+ * @property as - Element to render, such as `li` in a list of cards.
+ * @property active - Shows the highlighted card style.
+ */
+export interface CardProps extends HTMLAttributes<"div"> {
+  as?: "div" | "li" | "article";
+  active?: boolean;
+}
+
+/**
+ * Props of the AboutSection component.
+ * @property locale - Language of the page.
+ */
+export interface AboutSectionProps {
+  locale: Locale;
+}

@@ -1,0 +1,227 @@
+---
+import { getEntry } from "astro:content";
+import { useTranslations } from "@i18n";
+import AccentText from "./AccentText.astro";
+import Button from "./Button.astro";
+import Card from "./Card.astro";
+import type { AboutSectionProps as Props } from "./types";
+
+const { locale } = Astro.props;
+const translate = useTranslations(locale);
+const about = await getEntry("about", locale);
+if (!about) throw new Error(`Missing about content for ${locale}`);
+const { statements, intro, cards } = about.data;
+---
+
+<section id="about" class="about" aria-labelledby="about-statement">
+  <span class="glow" aria-hidden="true"></span>
+  <div class="inner">
+    <div class="lead">
+      <p class="kicker">{translate("about.kicker")}</p>
+      <h2 id="about-statement" class="statement" data-statements>
+        {statements.map((statement, index) => (
+          <span hidden={index > 0 ? true : undefined}>
+            <AccentText text={statement} />
+          </span>
+        ))}
+      </h2>
+      <p class="intro">{intro}</p>
+      <Button class="cv-button" variant="glass" href="#experience">
+        {translate("about.readCv")}
+      </Button>
+    </div>
+    <ol class="cards" data-about-cards>
+      {cards.map((card, index) => (
+        <Card as="li" class="about-card" active={index === 0} style={`--ring-index: ${index}`}>
+          <span class="ring" aria-hidden="true" />
+          <span class="number" aria-hidden="true">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <h3>
+            <AccentText text={card.title} />
+          </h3>
+          <p>{card.body}</p>
+        </Card>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  import { highlightInView } from "@lib/activeInView";
+
+  for (const heading of document.querySelectorAll<HTMLElement>("[data-statements]")) {
+    const lines = [...heading.children].filter((line) => line instanceof HTMLElement);
+    const chosen = Math.floor(Math.random() * lines.length);
+    lines.forEach((line, index) => {
+      line.hidden = index !== chosen;
+    });
+  }
+
+  for (const list of document.querySelectorAll<HTMLElement>("[data-about-cards]")) {
+    highlightInView([...list.children].filter((card) => card instanceof HTMLElement));
+  }
+</script>
+
+<style>
+  .about {
+    position: relative;
+    padding: 6rem var(--gutter) var(--section-gap-about);
+  }
+
+  .glow {
+    position: absolute;
+    inset-block-start: -7.5rem;
+    inset-inline-start: -18.75rem;
+    inline-size: 62.5rem;
+    block-size: 56.25rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--color-accent) 22%, transparent),
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5rem;
+    align-items: start;
+    max-inline-size: var(--content-max);
+    margin-inline: auto;
+  }
+
+  .lead {
+    position: sticky;
+    inset-block-start: 6rem;
+  }
+
+  .kicker {
+    margin: 0 0 1.375rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-button);
+    font-weight: var(--weight-medium);
+  }
+
+  .statement {
+    max-inline-size: 12ch;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-statement);
+    font-weight: var(--weight-regular);
+    line-height: 1.02;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .intro {
+    max-inline-size: 46ch;
+    margin: 1.75rem 0 0;
+    color: var(--color-ink-muted);
+    font-size: var(--text-lead);
+    line-height: 1.6;
+  }
+
+  .lead :global(.cv-button) {
+    margin-block-start: var(--space-8);
+  }
+
+  .cards {
+    display: grid;
+    grid-auto-rows: 1fr;
+    gap: 1.125rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cards :global(.about-card) {
+    min-block-size: 10.625rem;
+    padding: 1.875rem 2.125rem 1.875rem 9.375rem;
+  }
+
+  .ring {
+    position: absolute;
+    inset-block-start: calc(2.0625rem - var(--ring-index) * (100% + 1.125rem));
+    inset-inline-start: 12.8125rem;
+    inline-size: 30rem;
+    block-size: 30rem;
+    border: 2px solid var(--color-ring);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .number {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: -0.24em;
+    color: var(--color-number);
+    font-size: var(--text-number);
+    font-weight: 800;
+    line-height: 0.75;
+    letter-spacing: -0.06em;
+    transition: color 0.3s ease;
+    translate: 0 -50%;
+  }
+
+  :global([data-active]) > .number {
+    color: var(--color-number-active);
+  }
+
+  h3 {
+    position: relative;
+    margin: 0 0 0.625rem;
+    font-family: var(--font-display);
+    font-size: var(--text-card-title);
+    font-weight: var(--weight-regular);
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .cards p {
+    position: relative;
+    margin: 0;
+    color: var(--color-ink-muted);
+  }
+
+  @media (width < 56em) {
+    .about {
+      padding: var(--space-16) var(--space-5) var(--space-10);
+    }
+
+    .inner {
+      display: block;
+    }
+
+    .lead {
+      position: relative;
+      inset-block-start: 0;
+    }
+
+    .intro {
+      margin-block-start: 1.125rem;
+      font-size: var(--text-body);
+    }
+
+    .lead :global(.cv-button) {
+      display: none;
+    }
+
+    .cards {
+      gap: 0.875rem;
+      margin-block-start: var(--space-8);
+    }
+
+    .cards :global(.about-card) {
+      min-block-size: 0;
+      padding: var(--space-6) var(--space-5) var(--space-6) 6.5rem;
+    }
+
+    .cards p {
+      font-size: var(--text-button);
+    }
+  }
+</style>

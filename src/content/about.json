@@ -1,0 +1,48 @@
+[
+  {
+    "id": "nl",
+    "statements": [
+      { "lead": "Begonnen met pixels, gebleven voor", "accent": "de database", "trail": "." },
+      { "lead": "Van schets tot server,", "accent": "in één hand", "trail": "." },
+      { "lead": "Ontwerpen, bouwen en", "accent": "blijven verbeteren", "trail": "." }
+    ],
+    "intro": "Ik ontwerp sinds 2016, bouw frontends sinds 2018 en werk sinds 2021 full stack. Nu maak ik websites en webapps van eerste schets tot database, met oog voor wat de gebruiker ziet en wat eronder draait.",
+    "cards": [
+      {
+        "title": { "lead": "Ontwerp en", "accent": "code" },
+        "body": "Ik ontwerp wat ik bouw, dus er gaat niets verloren tussen schets en scherm."
+      },
+      {
+        "title": { "lead": "Van database", "accent": "tot pixel" },
+        "body": "Django, DRF en Chalice op AWS achter, Vue, React of Astro aan de voorkant."
+      },
+      {
+        "title": { "lead": "Altijd tijd voor", "accent": "koffie" },
+        "body": "Niet op zoek, wel nieuwsgierig. Een kennismaking past er altijd tussen."
+      }
+    ]
+  },
+  {
+    "id": "en",
+    "statements": [
+      { "lead": "Started with pixels, stayed for", "accent": "the database", "trail": "." },
+      { "lead": "From sketch to server,", "accent": "in one pair of hands", "trail": "." },
+      { "lead": "Designing, building and", "accent": "always improving", "trail": "." }
+    ],
+    "intro": "I have designed since 2016, built frontends since 2018 and worked full stack since 2021. Now I make websites and web apps from first sketch to database, with an eye for what users see and what runs underneath.",
+    "cards": [
+      {
+        "title": { "lead": "Design and", "accent": "code" },
+        "body": "I design what I build, so nothing gets lost between sketch and screen."
+      },
+      {
+        "title": { "lead": "Database", "accent": "to pixel" },
+        "body": "Django, DRF and Chalice on AWS at the back, Vue, React or Astro at the front."
+      },
+      {
+        "title": { "lead": "Always time for", "accent": "coffee" },
+        "body": "Not looking, but curious. There is always time to get acquainted."
+      }
+    ]
+  }
+]
