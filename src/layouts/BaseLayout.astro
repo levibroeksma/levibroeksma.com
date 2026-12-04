@@ -3,9 +3,6 @@ import { localizedPath, locales, useTranslations } from "@i18n";
 import "@styles/global.css";
 import type { BaseLayoutProps as Props } from "./types";
 
-// Document shell: language, metadata, hreflang and the global design tokens.
-// Visual structure (header, menu, footer) comes from components.
-
 const { locale, title, description, path, noindex = false } = Astro.props;
 const translate = useTranslations(locale);
 const site = Astro.site ?? new URL("https://levibroeksma.com");

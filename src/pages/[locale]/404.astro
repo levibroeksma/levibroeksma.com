@@ -3,8 +3,7 @@ import type { GetStaticPaths } from "astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { localizedPath, locales, useTranslations, type Locale } from "@i18n";
 
-// Cloudflare serves the nearest 404.html, so /nl/... and /en/... each get a
-// 404 page in their own language. See src/pages/404.astro for the root one.
+// Cloudflare serves the nearest 404.html. Each locale has its own 404 page.
 export const getStaticPaths = (() =>
   locales.map((locale) => ({ params: { locale } }))) satisfies GetStaticPaths;
 

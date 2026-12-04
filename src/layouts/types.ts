@@ -1,12 +1,16 @@
 import type { Locale } from "@i18n";
 
+/**
+ * Props of BaseLayout.
+ *
+ * @property title - Page title. The layout adds the site name if the title is different.
+ * @property path - Page path without the locale prefix, such as `/` or `/cv/`.
+ * @property noindex - Removes the canonical and hreflang links, for pages such as the 404.
+ */
 export interface BaseLayoutProps {
   locale: Locale;
-  /** Page title. The site name is appended unless it is the same. */
   title: string;
   description?: string;
-  /** Page path without the locale prefix, such as `/` or `/cv/`. */
   path: string;
-  /** Leave out canonical and hreflang links, for pages such as the 404. */
   noindex?: boolean;
 }

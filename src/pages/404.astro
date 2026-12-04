@@ -2,8 +2,7 @@
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { defaultLocale, localizedPath, useTranslations } from "@i18n";
 
-// Root 404 for URLs outside /nl/ and /en/. Shown in Dutch, the default
-// language, with a link to the English home page.
+// 404 for URLs outside /nl/ and /en/. Shows in Dutch.
 const translate = useTranslations(defaultLocale);
 const en = useTranslations("en");
 ---

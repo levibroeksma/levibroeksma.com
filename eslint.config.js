@@ -23,7 +23,7 @@ const sharedRestrictedSyntax = [
     message: singleLetterMessage,
   },
   {
-    selector: `:matches(ImportDefaultSpecifier, ImportSpecifier, ImportNamespaceSpecifier) > Identifier.local[name=${singleLetter}]`,
+    selector: `ImportDeclaration:not([source.value="astro/zod"]) > :matches(ImportDefaultSpecifier, ImportSpecifier, ImportNamespaceSpecifier) > Identifier.local[name=${singleLetter}]`,
     message: singleLetterMessage,
   },
   {
@@ -31,6 +31,30 @@ const sharedRestrictedSyntax = [
     message: singleLetterMessage,
   },
 ];
+
+/** @type {import("eslint").Rule.RuleModule} */
+const interfaceDocOnTop = {
+  meta: {
+    type: "suggestion",
+    schema: [],
+    messages: {
+      between:
+        "Document the interface in one JSDoc block above it (use @property for members), not between its members.",
+    },
+  },
+  create(context) {
+    return {
+      /** @param {import("eslint").Rule.Node} node */
+      TSInterfaceBody(node) {
+        for (const comment of context.sourceCode.getCommentsInside(node)) {
+          if (comment.loc) context.report({ loc: comment.loc, messageId: "between" });
+        }
+      },
+    };
+  },
+};
+
+const localPlugin = { rules: { "interface-doc-on-top": interfaceDocOnTop } };
 
 export default defineConfig(
   {
@@ -43,7 +67,9 @@ export default defineConfig(
     languageOptions: {
       globals: { ...globals.node },
     },
+    plugins: { local: localPlugin },
     rules: {
+      "local/interface-doc-on-top": "error",
       "no-restricted-imports": [
         "error",
         {
