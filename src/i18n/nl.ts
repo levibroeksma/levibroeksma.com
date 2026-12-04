@@ -21,6 +21,8 @@ const nl = {
   "hero.portraitAlt": "Portret van Levi Broeksma",
   "hero.viewCv": "Bekijk mijn cv",
   "hero.projects": "Projecten",
+  "about.kicker": "// over mij",
+  "about.readCv": "Lees mijn cv",
   "follow.label": "volg mij",
   "home.title": "Levi Broeksma",
   "notFound.title": "Pagina niet gevonden",

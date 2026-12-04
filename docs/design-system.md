@@ -138,7 +138,7 @@ Display type uses `--tracking-display` (`-0.02em`). Navigation links are lowerca
 - **Photo fade:** a frameless cut-out with a vertical mask, solid until 62% and transparent at the bottom, so it blends into the section. Slightly desaturated (`saturate(0.85)`, plus `brightness(0.95)` in dark mode).
 - **Outlined number:** very large Outfit 800 with a transparent fill and a 1px `--color-glass-border` stroke, cropped off the section edge. Decorative only (`aria-hidden`).
 - **Accent shadow:** `--shadow-accent` under solid accent buttons.
-- **Card:** `--radius-sheet`, gradient from `--color-card` (top left) to `--color-surface`, `--border-hairline` solid `--color-glass-border`. The highlighted card swaps to `--color-card-border-active` and `--shadow-card-active`.
+- **Card:** the Card component. `--radius-sheet`, gradient from `--color-card` (top left) to `--color-surface`, `--border-hairline` solid `--color-glass-border`. The highlighted card swaps to `--color-card-border-active` and `--shadow-card-active`.
 - **Cropped number:** Outfit 800 at `--text-number`, letter-spacing `-0.06em`, filled with `--color-number`, placed at `left: -0.24em` so about 55% of the leading 0 shows. Unlike the hero's outlined years number, it has a fill and no stroke. Decorative (`aria-hidden`).
 - **Cropped year:** the same faint Outfit 800 number at `--text-year`, anchored to a card's bottom-right corner (`right: -0.08em`, `bottom: -0.16em`) so it is cropped off two edges. Card text keeps a max width so it wraps before the year. Decorative (`aria-hidden`).
 - **Shared ring:** one circle drawn through several stacked cards, visible inside the cards but not in the gaps: a 2px `--color-ring` line, no fill. Each card draws its own slice with the same centre (positioned per card, clipped by the card's `overflow: hidden`). It stays clear of the cropped numbers.
@@ -230,6 +230,8 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - A shared ring runs through the three cards, centred right of the numbers.
 - **Phone:** one column, not sticky: kicker, statement (3.125rem), intro, then the cards; the CV button is hidden here because the hero already has it. Card padding leaves room for the larger numbers.
 - Semantics: a `<section>` with the statement as its `<h2>`; cards are an ordered list with `<h3>` titles.
+- Build: all statements are rendered in the `<h2>`, all but the first `hidden`; a script shows one at random. The highlight follows the card that crosses the middle of the viewport (`IntersectionObserver`). The ring is one 30rem circle per card, shifted up by the card height plus the gap for each next card, so the slices line up. Statements, intro and cards come from the about collection; the accent phrase is a separate field.
+- Until the CV page exists, "Lees mijn cv" links to `#experience`.
 
 ### ExperienceSection ("Year rows")
 

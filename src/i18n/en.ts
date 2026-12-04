@@ -19,6 +19,8 @@ const en: UiStrings = {
   "hero.portraitAlt": "Portrait of Levi Broeksma",
   "hero.viewCv": "View my CV",
   "hero.projects": "Projects",
+  "about.kicker": "// about me",
+  "about.readCv": "Read my CV",
   "follow.label": "follow me",
   "home.title": "Levi Broeksma",
   "notFound.title": "Page not found",

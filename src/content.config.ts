@@ -17,4 +17,19 @@ const profile = defineCollection({
   }),
 });
 
-export const collections = { profile };
+const accentPhrase = z.object({
+  lead: z.string(),
+  accent: z.string(),
+  trail: z.string().optional(),
+});
+
+const about = defineCollection({
+  loader: file("src/content/about.json"),
+  schema: z.object({
+    statements: z.array(accentPhrase).min(1),
+    intro: z.string(),
+    cards: z.array(z.object({ title: accentPhrase, body: z.string() })).length(3),
+  }),
+});
+
+export const collections = { profile, about };

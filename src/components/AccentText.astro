@@ -1,0 +1,13 @@
+---
+import type { AccentTextProps as Props } from "./types";
+
+const { text } = Astro.props;
+---
+
+{text.lead} <i class="accent">{text.accent}</i>
+{text.trail}
+<style>
+  .accent {
+    color: var(--color-accent);
+  }
+</style>
