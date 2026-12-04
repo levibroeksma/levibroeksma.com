@@ -58,7 +58,14 @@ const localPlugin = { rules: { "interface-doc-on-top": interfaceDocOnTop } };
 
 export default defineConfig(
   {
-    ignores: ["dist/", ".astro/", "node_modules/", "playwright-report/", "test-results/"],
+    ignores: [
+      "dist/",
+      ".astro/",
+      ".wrangler/",
+      "node_modules/",
+      "playwright-report/",
+      "test-results/",
+    ],
   },
   js.configs.recommended,
   tseslint.configs.strict,

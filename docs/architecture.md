@@ -66,15 +66,15 @@ See [ADR 0003](decisions/0003-i18n-routing.md).
 
 ### Worker
 
-A single Cloudflare Worker with static assets. `run_worker_first` is limited to `/` and `/api/*`, so every other request is served straight from the asset store without running code.
+A single Cloudflare Worker with static assets. `run_worker_first` is limited to `/` (and `/api/*` once the contact API exists), so every other request is served straight from the asset store without running code.
 
 Routes:
 
-| Route               | Behaviour                                                               |
-| ------------------- | ----------------------------------------------------------------------- |
-| `GET /`             | Language redirect (see above)                                           |
-| `POST /api/contact` | Validate input, verify the Turnstile token, send the email, return JSON |
-| everything else     | Static assets, with a custom 404 page                                   |
+| Route               | Behaviour                                                                               |
+| ------------------- | --------------------------------------------------------------------------------------- |
+| `GET /`             | Language redirect (see above)                                                           |
+| `POST /api/contact` | Validate input, verify the Turnstile token, send the email, return JSON (not built yet) |
+| everything else     | Static assets, with a custom 404 page                                                   |
 
 ### Contact form
 
@@ -111,14 +111,17 @@ Cloudflare Web Analytics. It is cookieless, so no consent banner is needed.
 ## Build and deploy
 
 - **Package manager:** pnpm. **Runtime:** Node LTS.
-- **Pull requests:** GitHub Actions checks the PR title and branch name, then the `CI` job runs `pnpm check`: typecheck (`astro check`), lint (ESLint and Stylelint), format check (Prettier), unit tests (Vitest), build, an internal link check (`scripts/check-links.mjs`), and end-to-end and accessibility tests (Playwright with axe). Each PR will get a preview deploy (`wrangler versions upload`) with its URL posted on the PR; this is added together with the Worker.
-- **Releases:** every PR sets its own version in `package.json` (the bump the person chose when it was opened; `scripts/version-bump.mjs` suggests and applies it, the `PR title` check verifies it). When a merge to `main` carries a version without a tag, the release workflow tags it, publishes a GitHub Release with the PR's "Release notes" section as notes ([ADR 0015](decisions/0015-release-notes-from-pr.md)), generates the CV PDFs and deploys with `wrangler deploy`. Merges without a new version don't release or deploy.
-- The Cloudflare API token is stored as a GitHub secret.
+- **Pull requests:** GitHub Actions checks the PR title and branch name, then the `CI` job runs `pnpm check`: typecheck (`astro check`), lint (ESLint and Stylelint), format check (Prettier), unit tests (Vitest), build, an internal link check (`scripts/check-links.mjs`), and end-to-end and accessibility tests (Playwright with axe). The `Preview deploy` job (`.github/workflows/preview.yml`) uploads a Worker version with the alias `pr-<number>` (`wrangler versions upload`) and links its preview URL on the PR.
+- **Releases:** every PR sets its own version in `package.json` (the bump the person chose when it was opened; `scripts/version-bump.mjs` suggests and applies it, the `PR title` check verifies it). When a merge to `main` carries a version without a tag, the release workflow tags it, publishes a GitHub Release with the PR's "Release notes" section as notes ([ADR 0015](decisions/0015-release-notes-from-pr.md)), and deploys with `wrangler deploy`. The CV PDF step is added with the CV page. Merges without a new version don't release or deploy.
+- `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are GitHub secrets. Without them, the deploy and preview jobs skip with a notice.
+- Before launch, the Worker runs only on its `workers.dev` address, behind Cloudflare Access, and every page sends `X-Robots-Tag: noindex, nofollow` (`public/_headers`). `robots.txt` disallows all crawlers. See [ADR 0018](decisions/0018-private-preview-before-launch.md).
 - The build runs in GitHub Actions rather than Cloudflare's own build because the CV PDF needs a headless browser.
 
 See [ADR 0009](decisions/0009-git-workflow.md), [ADR 0010](decisions/0010-ci-and-automation.md) and [ADR 0014](decisions/0014-release-on-merge.md).
 
 ## Domain and DNS
+
+Not linked yet. The domain is linked in the 1.0.0 release ([ADR 0018](decisions/0018-private-preview-before-launch.md)).
 
 - The domain stays registered at mijndomein.nl.
 - Nameservers point to Cloudflare. This is required for an apex-domain Worker route and for Email Routing.
@@ -146,7 +149,7 @@ See [ADR 0009](decisions/0009-git-workflow.md), [ADR 0010](decisions/0010-ci-and
 │   │   ├── 404.astro
 │   │   └── [locale]/      # Every page, generated for nl and en
 │   └── styles/            # tokens.css and global.css
-├── worker/                # Cloudflare Worker (redirect, contact API)
+├── worker/                # Cloudflare Worker (language redirect; contact API later)
 ├── scripts/               # Build scripts, such as the CV PDF
 ├── tests/
 │   ├── unit/              # Vitest
@@ -154,5 +157,3 @@ See [ADR 0009](decisions/0009-git-workflow.md), [ADR 0010](decisions/0010-ci-and
 ├── astro.config.mjs
 └── wrangler.jsonc
 ```
-
-`worker/` and `wrangler.jsonc` are added with the Worker.
