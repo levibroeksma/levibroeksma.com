@@ -181,3 +181,11 @@ export interface StackSectionProps {
 export interface ProjectsSectionProps {
   locale: Locale;
 }
+
+/**
+ * Props of the ContactSection component.
+ * @property locale - Language of the page.
+ */
+export interface ContactSectionProps {
+  locale: Locale;
+}

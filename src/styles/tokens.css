@@ -110,6 +110,9 @@
     0 0 0 var(--border-hairline) color-mix(in srgb, var(--color-accent) 30%, transparent),
     0 1.25rem 3.75rem -1.25rem color-mix(in srgb, var(--color-accent) 45%, transparent);
   --focus-ring: 2px solid var(--color-accent);
+
+  /* Masks use only the alpha channel */
+  --mask-opaque: #000;
   --focus-offset: 0.1875rem;
 }
 

@@ -276,6 +276,7 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - **Phone:** the whole photo as a 23.75rem band on top (starting 2.5rem above the section) with an oval fade (`ellipse 85% 50%`, solid to 30%); then heading, intro and form in one column.
 - **Image delivery:** never the original 2.3 MB PNG. Keep one high-quality source in `src/assets/` and let Astro's image pipeline serve AVIF with a WebP fallback at 960px and 1536px (about 44 / 61 KB and 97 / 128 KB at the quality used in the mockup), lazy-loaded, with width and height set.
 - Semantics: a `<section>` with an `<h2>`; a `<form>` with real `<label>`s, `type="email"` for e-mail, required fields marked, and an inline success and error message (no browser alert).
+- Build: the source is a high-quality WebP of Levi's photo (`src/assets/coffee.webp`, 1536 × 1024); `<Picture>` serves AVIF and WebP at 960 and 1536px. The masks use the `--mask-opaque` token, because only their alpha counts. Until the form handler exists, the browser checks the fields and the note under the button (a `role="status"` region) then says the form is not connected yet; nothing is sent.
 
 ### Footer ("Cropped signature")
 
