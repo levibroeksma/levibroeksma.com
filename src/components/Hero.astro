@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import { getEntry } from "astro:content";
 import { useTranslations } from "@i18n";
 import { numberInWords, yearsOfExperience } from "@lib/experience";
-import portrait from "@assets/portrait.png";
+import portrait from "@assets/portrait.webp";
 import Button from "./Button.astro";
 import FollowRail from "./FollowRail.astro";
 import StackTag from "./StackTag.astro";
@@ -55,7 +55,7 @@ const tags = tagSlots.flatMap((slot, index) => {
       <Image
         src={portrait}
         alt={translate("hero.portraitAlt")}
-        widths={[360, 620, 720, 1240]}
+        widths={[360, 620, 820]}
         sizes="(width < 56em) 22.5rem, 38.75rem"
         loading="eager"
         fetchpriority="high"
