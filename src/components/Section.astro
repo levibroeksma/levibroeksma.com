@@ -1,12 +1,11 @@
 ---
-import type { HTMLAttributes } from "astro/types";
-
-type Props = HTMLAttributes<"section">;
+import { classNames } from "@lib/classNames";
+import type { SectionProps as Props } from "./types";
 
 const { class: className, ...attrs } = Astro.props;
 ---
 
-<section class:list={["section", className]} {...attrs}>
+<section class={classNames("section", className)} {...attrs}>
   <div class="section-inner">
     <slot />
   </div>

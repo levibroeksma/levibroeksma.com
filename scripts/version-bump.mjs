@@ -72,12 +72,12 @@ export function nextVersions(version) {
 
 /**
  * Compares two x.y.z versions.
- * @param {string} a
- * @param {string} b
+ * @param {string} left
+ * @param {string} right
  */
-export function compareVersions(a, b) {
-  const pa = a.split(".").map(Number);
-  const pb = b.split(".").map(Number);
+export function compareVersions(left, right) {
+  const pa = left.split(".").map(Number);
+  const pb = right.split(".").map(Number);
   for (let i = 0; i < 3; i++) {
     const diff = (pa[i] ?? 0) - (pb[i] ?? 0);
     if (diff) return Math.sign(diff);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import en from "../../src/i18n/en";
+import en from "@i18n/en";
 import {
   isLocale,
   localizedPath,
@@ -7,8 +7,8 @@ import {
   otherLocale,
   pathWithoutLocale,
   useTranslations,
-} from "../../src/i18n";
-import nl from "../../src/i18n/nl";
+} from "@i18n";
+import nl from "@i18n/nl";
 
 describe("UI strings", () => {
   it("has the same keys in every language", () => {

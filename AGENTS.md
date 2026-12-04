@@ -31,6 +31,11 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 - Design leads the code. Don't build components or add styling, colours, fonts or other design values that aren't in the agreed design system.
 - Use design tokens (`src/styles/tokens.css`) for colour, spacing, type, and similar values. Don't hard-code those values. Style components with scoped `<style>` blocks; no utility framework (see [ADR 0012](docs/decisions/0012-design-system-foundations.md)).
 - Sizes are relative to the visitor's font size: `rem` (and `em` in media queries), never `px` except for hairline border, outline and stroke widths. Stylelint enforces it (see [ADR 0017](docs/decisions/0016-relative-units.md)).
+- Import through the path aliases in `tsconfig.json` (`@components/…`, `@layouts/…`, `@lib/…`, `@i18n`, `@styles/…`, `@scripts/…`), in tests too. A relative path is only allowed within the same folder, such as `./types`. ESLint blocks `../` imports.
+- No single-letter names. The only exceptions are loop variables and callback parameters, such as `users.map((u) => u.name)`. ESLint enforces it.
+- Every component that takes props has an interface named `<Component>Props` in its folder's `types.ts`, imported into the component as `import type { SectionProps as Props } from "./types"`. No interfaces or type aliases inside `.astro` files; ESLint blocks them.
+- Combine class names with `classNames()` from `@lib/classNames`, never `class:list`. ESLint blocks `class:list`.
+- Comments only say what the code can't: no restating what it does, and no repeating a decision that an ADR already records.
 - Accessibility is required: semantic HTML, WCAG 2.2 AA contrast, visible focus, `prefers-reduced-motion`, and alt text in both languages.
 - Free tier only. Don't introduce paid services or dependencies that need an account without an ADR.
 

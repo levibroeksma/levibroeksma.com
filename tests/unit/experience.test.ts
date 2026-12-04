@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { yearsOfExperience } from "../../src/lib/experience";
+import { yearsOfExperience } from "@lib/experience";
 
 describe("yearsOfExperience", () => {
   it("gives 7 in 2026 for a 2018 start", () => {
