@@ -157,3 +157,11 @@ export interface CardProps extends HTMLAttributes<"div"> {
 export interface AboutSectionProps {
   locale: Locale;
 }
+
+/**
+ * Props of the ExperienceSection component.
+ * @property locale - Language of the page.
+ */
+export interface ExperienceSectionProps {
+  locale: Locale;
+}

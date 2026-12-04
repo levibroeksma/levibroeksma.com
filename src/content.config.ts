@@ -32,4 +32,23 @@ const about = defineCollection({
   }),
 });
 
-export const collections = { profile, about };
+const yearMonth = z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/);
+
+const cv = defineCollection({
+  loader: file("src/content/cv.json"),
+  schema: z.object({
+    roles: z
+      .array(
+        z.object({
+          company: z.string(),
+          title: z.string(),
+          start: yearMonth,
+          end: yearMonth.optional(),
+          summary: z.string(),
+        }),
+      )
+      .min(1),
+  }),
+});
+
+export const collections = { profile, about, cv };
