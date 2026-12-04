@@ -9,6 +9,7 @@ The design system grows component by component. Each part starts as an approved 
 - **Source:** the "Carousel" project tiles, approved by Levi on 2026-12-03 (private mockup artifact, desktop and phone in both themes; sample projects and covers).
 - **Code:** tokens in [`src/styles/tokens.css`](../src/styles/tokens.css), globals in [`src/styles/global.css`](../src/styles/global.css). Components use scoped `<style>` blocks built on these tokens.
 - **Status:** tokens and fonts are in place. The components below are specified, not built yet.
+- **Copy:** all text in the mockups and in the examples below (headings, intros, project names and summaries) is placeholder. Levi writes and reviews the final copy later.
 
 ## Principles
 
@@ -201,7 +202,7 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - **Rail:** a native horizontal scroller (`overflow-x: auto`, `scroll-snap-type: x mandatory`, one snap point per card) that bleeds into the right page gutter. Cards 380px wide (300px on phones), gap 20px (14px on phones).
 - **Card:** the card effect, padding about 14px with 26px at the bottom. A cover image on top, 300px tall (220px on phones), `--radius-icon` (14px) with a glass border. Below it the project name in `--font-display` (30px), a mono 13px accent line with client or context and years, and a one-line summary in `--text-body` muted. The newest project uses the highlighted card style.
 - **Controls:** under the rail, round 48px previous (glass) and next (solid `--color-accent-fill`) buttons with arrow-left and arrow-right icons, then a 2px progress line (track `--color-ring`, fill `--color-accent`, max 240px) showing the scroll position. Left and right arrow keys move one card; a button is disabled at its end of the rail; touch devices swipe. Reduced motion: no smooth scrolling.
-- **Icons:** Iconoir, regular, 1.5px stroke in `currentColor` (the set Levi picked for the coffee-cup icon).
+- **Icons:** the arrows in the mockup are Iconoir (arrow-up-right, arrow-left, arrow-right). There is no site-wide icon set: Levi picks each icon on its own merits, so sets may be mixed.
 - Content: a handful of featured projects per language from the projects content collection; each card links to its project page and the button to the projects page.
 - Semantics: a `<section>` with an `<h2>`; the rail is a labelled list; each card is an `<article>` with an `<h3>` link; covers have alt text in both languages.
 
