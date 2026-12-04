@@ -8,6 +8,7 @@ The design system grows component by component. Each part starts as an approved 
 - **Source:** the "Orbit with numbered rings" stack section, approved by Levi on 2026-12-03 (private mockup artifact, desktop and phone in both themes).
 - **Source:** the "Carousel" project tiles, approved by Levi on 2026-12-03 (private mockup artifact, desktop and phone in both themes; sample projects and covers).
 - **Source:** the "Full bleed, text right" contact section, approved by Levi on 2026-12-04 (private mockup artifact, desktop and phone in both themes), using Levi's coffee photo.
+- **Source:** the "Cropped signature" footer and the solid "in" LinkedIn icon, approved by Levi on 2026-12-04 (private mockup artifact, desktop and phone in both themes).
 - **Code:** tokens in [`src/styles/tokens.css`](../src/styles/tokens.css), globals in [`src/styles/global.css`](../src/styles/global.css). Components use scoped `<style>` blocks built on these tokens.
 - **Status:** tokens and fonts are in place. The components below are specified, not built yet.
 - **Copy:** all text in the mockups and in the examples below (headings, intros, project names and summaries) is placeholder. Levi writes and reviews the final copy later.
@@ -156,6 +157,7 @@ Specified from the approved design. Built one by one in later PRs, each with its
 ### FollowRail
 
 - Vertical column between the hero text and the photo: "volg mij" / "follow me" in mono 12px set vertically, a thread, then two square icon buttons (46px, `--radius-icon`, `--color-accent-fill`, `--shadow-accent`) for LinkedIn and GitHub. The first button carries the thread's dot.
+- **Icons:** LinkedIn as the Simple Icons letters only (solid "in", no square; Levi chose it over the square logo, a line "in" and circular marks) and GitHub as the Simple Icons mark, 20px in `--color-on-accent`. The same two icons are used in the Footer.
 - Only LinkedIn and GitHub. Each button has an accessible name ("LinkedIn", "GitHub") and opens the profile.
 - Hidden on phones; the links move to the MobileMenu footer.
 
@@ -218,6 +220,17 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - **Image delivery:** never the original 2.3 MB PNG. Keep one high-quality source in `src/assets/` and let Astro's image pipeline serve AVIF with a WebP fallback at 960px and 1536px (about 44 / 61 KB and 97 / 128 KB at the quality used in the mockup), lazy-loaded, with width and height set.
 - Semantics: a `<section>` with an `<h2>`; a `<form>` with real `<label>`s, `type="email"` for e-mail, required fields marked, and an inline success and error message (no browser alert).
 
+### Footer ("Cropped signature")
+
+- On every page, below the contact section on the homepage.
+- **Desktop:** inside the page gutter, 72px top padding with a 1px hairline (`--color-glass-border`, fading to transparent at both ends) 44px from the top. Then a grid: the coffee line on the left and two link columns on the right (72px apart). Then the bottom row 20px below, and 56px bottom padding. About 340px tall at 1280px.
+- **Coffee line:** `--font-display` 30px, always two lines ("Er is altijd tijd voor" / "koffie en een kennismaking."), the accent word in italic `--color-accent`.
+- **Columns:** mono 13px `--color-accent` titles ("// pagina's", "// volg mij"). Pages as a mono 14px list, the current page in `--color-ink` with `aria-current="page"`, the others muted. Social: 42px round glass buttons with an 18px LinkedIn (solid "in") and GitHub icon.
+- **Bottom row:** copyright and the site version on the left (mono 13px muted, version in `--color-accent`; the version is read from `package.json` at build time, so every release shows up); the LanguageSwitch and a "Terug naar boven" / "Back to top" link with an arrow-up icon (Iconoir for now) on the right.
+- **Signature:** "Broeksma" in `--font-display` italic 300px, `--color-accent` at 15%, behind the bottom row and cut off by the bottom edge (bottom about -0.3em), over a low `--color-glow`. Decorative and `aria-hidden`; the bottom row stays above it.
+- **Phone:** no coffee line and no column titles. The page links on one line, and below them the social buttons (left) and the LanguageSwitch (right), together in a liquid-glass card (radius 26px, padding 24px × 20px). Below the card the copyright with version, then the back-to-top link, centred. The signature at 104px, centred and half cut off by the bottom edge. 16px gutter, 56px bottom padding.
+- Semantics: `<footer>` with a labelled `<nav>` for the pages; social links have accessible names and open the profiles; the back-to-top link targets the top of the page.
+
 ## Accessibility
 
 - Contrast as above; checked by axe in e2e tests for every page in both languages.
@@ -229,4 +242,4 @@ Specified from the approved design. Built one by one in later PRs, each with its
 
 - Motion: no animations or transitions are designed yet.
 - Theme toggle: the theme follows the system setting; a manual toggle is not designed.
-- The footer, the CV page and the project pages.
+- The CV page and the project pages.
