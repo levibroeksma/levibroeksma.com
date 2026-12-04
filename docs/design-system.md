@@ -264,6 +264,7 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - **Icons:** the arrows in the mockup are Iconoir (arrow-up-right, arrow-left, arrow-right). There is no site-wide icon set: Levi picks each icon on its own merits, so sets may be mixed.
 - Content: a handful of featured projects per language from the projects content collection; each card links to its project page and the button to the projects page.
 - Semantics: a `<section>` with an `<h2>`; the rail is a labelled list; each card is an `<article>` with an `<h3>` link; covers have alt text in both languages.
+- Build: the cards come from the `projects` collection (`featured` entries), newest start date first; the first card is highlighted. `initCarousel()` in `src/lib/carousel.ts` connects the buttons, arrow keys and progress line; without JavaScript the rail still scrolls and the controls stay hidden. A button at the end of the rail gets `aria-disabled` instead of `disabled`, so it keeps focus. The covers are placeholder SVGs drawn after the mockup. Until the projects page and project pages exist, the "Alle projecten" button and the card links are left out, as in the header.
 
 ### ContactSection ("Full bleed, text right")
 

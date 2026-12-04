@@ -1,0 +1,305 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import { useTranslations } from "@i18n";
+import { formatRoleDate } from "@lib/dates";
+import AccentText from "./AccentText.astro";
+import Card from "./Card.astro";
+import Icon from "./Icon.astro";
+import type { ProjectsSectionProps as Props } from "./types";
+
+const { locale } = Astro.props;
+const translate = useTranslations(locale);
+const entries = await getCollection("projects", (entry) => entry.data.featured);
+const projects = entries
+  .map(({ id, data }) => {
+    const start = formatRoleDate(locale, data.start).year;
+    const end = data.end ? formatRoleDate(locale, data.end).year : undefined;
+    const years =
+      end === undefined
+        ? `${start} – ${translate("projects.now")}`
+        : end === start
+          ? String(start)
+          : `${start} – ${end}`;
+    return {
+      id,
+      sortKey: data.start,
+      name: data.name[locale],
+      meta: `${data.context[locale]} · ${years}`,
+      summary: data.summary[locale],
+      cover: data.cover,
+      coverAlt: data.coverAlt[locale],
+    };
+  })
+  .sort((first, second) => second.sortKey.localeCompare(first.sortKey));
+---
+
+<section id="projects" class="projects" aria-labelledby="projects-heading" data-carousel>
+  <span class="glow" aria-hidden="true"></span>
+  <div class="inner">
+    <p class="kicker">{translate("projects.kicker")}</p>
+    <h2 id="projects-heading">
+      <AccentText
+        text={{
+          lead: translate("projects.headingLead"),
+          accent: translate("projects.headingAccent"),
+          trail: translate("projects.headingTrail"),
+        }}
+      />
+    </h2>
+    <ul class="rail" aria-label={translate("projects.listLabel")} tabindex="0" data-carousel-rail>
+      {projects.map((project, index) => (
+        <li class="slide">
+          <Card as="article" class="project" active={index === 0}>
+            <Image
+              class="cover"
+              src={project.cover}
+              alt={project.coverAlt}
+              widths={[380, 760]}
+              sizes="(width < 56em) 17rem, 22rem"
+            />
+            <div class="text">
+              <h3>{project.name}</h3>
+              <p class="meta">{project.meta}</p>
+              <p class="summary">{project.summary}</p>
+            </div>
+          </Card>
+        </li>
+      ))}
+    </ul>
+    <div class="controls" hidden data-carousel-controls>
+      <button
+        class="control"
+        type="button"
+        aria-label={translate("projects.previous")}
+        data-carousel-previous
+      >
+        <Icon name="arrow-left" />
+      </button>
+      <button
+        class="control control-next"
+        type="button"
+        aria-label={translate("projects.next")}
+        data-carousel-next
+      >
+        <Icon name="arrow-right" />
+      </button>
+      <span class="progress" aria-hidden="true">
+        <span class="progress-fill" data-carousel-progress></span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initCarousel } from "@lib/carousel";
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-carousel]")) {
+    initCarousel(root);
+  }
+</script>
+
+<style>
+  .projects {
+    position: relative;
+    padding: 6rem var(--gutter) var(--section-gap);
+  }
+
+  .glow {
+    position: absolute;
+    inset-block-start: 10rem;
+    inset-inline-start: 30%;
+    inline-size: 62.5rem;
+    block-size: 50rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--color-accent) 22%, transparent),
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .inner {
+    position: relative;
+    max-inline-size: var(--content-max);
+    margin-inline: auto;
+  }
+
+  .kicker {
+    margin: 0 0 1.375rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-button);
+    font-weight: var(--weight-medium);
+  }
+
+  h2 {
+    max-inline-size: 14ch;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-heading);
+    font-weight: var(--weight-regular);
+    line-height: 1.02;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .rail {
+    display: flex;
+    gap: 1.25rem;
+    margin: 2rem calc((100% - 100vw) / 2) -4.5rem 0;
+    padding: 1.5rem calc((100vw - 100%) / 2) 4.5rem 0;
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+
+  .rail:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 0.25rem;
+  }
+
+  :global([data-carousel-ready]) .rail {
+    scrollbar-width: none;
+  }
+
+  .slide {
+    flex: 0 0 23.75rem;
+    scroll-snap-align: start;
+  }
+
+  .slide :global(.project) {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    padding: 0.875rem 0.875rem 1.625rem;
+  }
+
+  .cover {
+    display: block;
+    inline-size: 100%;
+    block-size: 18.75rem;
+    object-fit: cover;
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: var(--radius-icon);
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--color-card) 70%, var(--color-bg)),
+      var(--color-bg)
+    );
+  }
+
+  .text {
+    padding: 1.25rem 0.625rem 0;
+  }
+
+  h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-title);
+    font-weight: var(--weight-regular);
+    line-height: 1.05;
+  }
+
+  .meta {
+    margin: 0.375rem 0 0;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+  }
+
+  .summary {
+    margin: var(--space-3) 0 0;
+    color: var(--color-ink-muted);
+  }
+
+  .controls {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    margin-block-start: 1.75rem;
+  }
+
+  .controls[hidden] {
+    display: none;
+  }
+
+  .control {
+    display: grid;
+    place-items: center;
+    inline-size: 3rem;
+    block-size: 3rem;
+    padding: 0;
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: 50%;
+    background: var(--color-glass);
+    color: var(--color-ink);
+    cursor: pointer;
+    backdrop-filter: blur(var(--blur-glass));
+  }
+
+  .control-next {
+    border-color: transparent;
+    background: var(--color-accent-fill);
+    color: var(--color-on-accent);
+  }
+
+  .control[aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .control :global(.icon) {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  .progress {
+    position: relative;
+    flex: 1;
+    max-inline-size: 15rem;
+    block-size: 0.125rem;
+    margin-inline-start: var(--space-3);
+    overflow: hidden;
+    background: var(--color-ring);
+  }
+
+  .progress-fill {
+    --progress: 0;
+    --visible: 0.33;
+
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: calc(var(--visible) * 100%);
+    background: var(--color-accent);
+    transform: translateX(calc(var(--progress) * (1 / var(--visible) - 1) * 100%));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rail {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (width < 56em) {
+    .projects {
+      padding: var(--space-16) var(--space-5);
+    }
+
+    .rail {
+      gap: 0.875rem;
+      margin-block-start: 0.5rem;
+    }
+
+    .slide {
+      flex-basis: 18.75rem;
+    }
+
+    .cover {
+      block-size: 13.75rem;
+    }
+  }
+</style>

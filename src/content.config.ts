@@ -60,4 +60,21 @@ const stack = defineCollection({
   }),
 });
 
-export const collections = { profile, about, cv, stack };
+const localized = z.object({ nl: z.string(), en: z.string() });
+
+const projects = defineCollection({
+  loader: file("src/content/projects.json"),
+  schema: ({ image }) =>
+    z.object({
+      name: localized,
+      context: localized,
+      start: yearMonth,
+      end: yearMonth.optional(),
+      summary: localized,
+      cover: image(),
+      coverAlt: localized,
+      featured: z.boolean(),
+    }),
+});
+
+export const collections = { profile, about, cv, stack, projects };
