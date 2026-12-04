@@ -173,3 +173,11 @@ export interface ExperienceSectionProps {
 export interface StackSectionProps {
   locale: Locale;
 }
+
+/**
+ * Props of the ProjectsSection component.
+ * @property locale - Language of the page.
+ */
+export interface ProjectsSectionProps {
+  locale: Locale;
+}
