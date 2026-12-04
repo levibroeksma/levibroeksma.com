@@ -24,6 +24,20 @@ The design system grows component by component. Each part starts as an approved 
 - **Generous space.** Wide margins and few elements per screen.
 - **Always readable.** Decoration (glass, glow, threads, layering) never reduces text below WCAG 2.2 AA contrast.
 
+## Units
+
+Every size is relative to the visitor's default font size, so proportions stay the same when someone sets a larger or smaller font in their browser. At the default setting 1rem is 16px; the root font size is never overridden.
+
+| Unit      | Used for                                                                                           |
+| --------- | -------------------------------------------------------------------------------------------------- |
+| `rem`     | Type, spacing, component sizes, radii, max widths, shadows, blur                                   |
+| `em`      | Media and container query breakpoints, and offsets tied to an element's own type (cropped numbers) |
+| unitless  | Line heights                                                                                       |
+| `%`, `vw` | Fluid layout, mask and gradient stops, the fluid middle of `clamp()`                               |
+| `px`      | Only hairline widths: 1px borders, 2px lines and focus outlines, so they stay crisp                |
+
+Stylelint blocks `px` everywhere else. Pixel widths in this document (such as 390px and 1280px) name the phone and desktop viewports the designs were drawn at, and 960px and 1536px are image widths; neither is a CSS length.
+
 ## Colour
 
 All colours are tokens. Values are `light / dark`.
@@ -65,7 +79,7 @@ Rules that follow from this:
 
 - Accent text passes AA on both `--color-bg` and `--color-surface` in both themes, at any size.
 - Text never sits on the centre of the glow. The glow is behind the photo; text stays on the plain surface.
-- On `--color-card`, light accent is 4.23: accent text inside cards is only used at 24px or larger (card titles), where 3:1 is enough.
+- On `--color-card`, light accent is 4.23: accent text inside cards is only used at 1.5rem (24px at the default size) or larger (card titles), where 3:1 is enough.
 - White text on the dark `--color-accent` (`#4d7cff`) is 3.72, which fails, so solid fills use `--color-accent-fill`.
 - The light accent is `#2658f0`, slightly darker than the mockup's `#2a5bf0`, which was 4.47:1 on `--color-surface` and failed AA for small text.
 
@@ -81,36 +95,36 @@ These two are the only deliberate changes from the approved mockup; both are bar
 
 All three are self-hosted via Fontsource. No font CDN.
 
-| Token               | Value                                         | Use                               |
-| ------------------- | --------------------------------------------- | --------------------------------- |
-| `--text-hero`       | `clamp(3.25rem, …, 6rem)` (52 → 96px)         | Hero name                         |
-| `--text-menu`       | `3rem` (48px)                                 | Phone menu links                  |
-| `--text-lead`       | `clamp(1rem, …, 1.125rem)`                    | Hero intro                        |
-| `--text-body`       | `1rem`                                        | Body copy                         |
-| `--text-button`     | `0.9375rem` (15px)                            | Buttons, role label               |
-| `--text-label`      | `0.8125rem` (13px)                            | Navigation, tags, switches        |
-| `--text-statement`  | `clamp(3.125rem, …, 4.75rem)` (50 → 76px)     | About statement                   |
-| `--text-card-title` | `clamp(1.5625rem, …, 2rem)` (25 → 32px)       | Card titles                       |
-| `--text-number`     | `clamp(7.875rem, …, 10.625rem)` (126 → 170px) | Cropped card numbers              |
-| `--text-year`       | `clamp(6rem, …, 9.375rem)` (96 → 150px)       | Cropped years on experience cards |
-| `--leading-tight`   | `0.95`                                        | Display type                      |
-| `--leading-body`    | `1.55`                                        | Running text                      |
+| Token               | Value                           | Use                               |
+| ------------------- | ------------------------------- | --------------------------------- |
+| `--text-hero`       | `clamp(3.25rem, …, 6rem)`       | Hero name                         |
+| `--text-menu`       | `3rem`                          | Phone menu links                  |
+| `--text-lead`       | `clamp(1rem, …, 1.125rem)`      | Hero intro                        |
+| `--text-body`       | `1rem`                          | Body copy                         |
+| `--text-button`     | `0.9375rem`                     | Buttons, role label               |
+| `--text-label`      | `0.8125rem`                     | Navigation, tags, switches        |
+| `--text-statement`  | `clamp(3.125rem, …, 4.75rem)`   | About statement                   |
+| `--text-card-title` | `clamp(1.5625rem, …, 2rem)`     | Card titles                       |
+| `--text-number`     | `clamp(7.875rem, …, 10.625rem)` | Cropped card numbers              |
+| `--text-year`       | `clamp(6rem, …, 9.375rem)`      | Cropped years on experience cards |
+| `--leading-tight`   | `0.95`                          | Display type                      |
+| `--leading-body`    | `1.55`                          | Running text                      |
 
 Display type uses `--tracking-display` (`-0.02em`). Navigation links are lowercase mono; phone menu links use capitals in the italic serif.
 
 ## Space, layout and radius
 
-- **Section rhythm (homepage v1):** sections are as tall as their content. Desktop gaps between one section's content and the next: about 120px from about to experience, 110px from experience to stack and 130px from stack to projects; the other gaps stay at about 180px. Phone: about 65px from experience to stack, 90px from stack to projects and 92px from contact to the footer.
-- Spacing scale on a 4px base: `--space-1` (4px) to `--space-16` (64px).
-- `--gutter`: page side padding, 20px on phones to 64px on wide screens. `--content-max`: 80rem.
-- Radius: `--radius-tag` (10px) for tags, `--radius-icon` (14px) for square icon buttons, `--radius-sheet` (20px) for sheets and cards, `--radius-pill` for pills and buttons.
+- **Section rhythm (homepage v1):** sections are as tall as their content. Desktop gaps between one section's content and the next: about 7.5rem from about to experience, 6.875rem from experience to stack and 8.125rem from stack to projects; the other gaps stay at about 11.25rem. Phone: about 4.0625rem from experience to stack, 5.625rem from stack to projects and 5.75rem from contact to the footer.
+- Spacing scale on a 0.25rem base: `--space-1` (0.25rem) to `--space-16` (4rem).
+- `--gutter`: page side padding, 1.25rem on phones to 4rem on wide screens. `--content-max`: 80rem.
+- Radius: `--radius-tag` (0.625rem) for tags, `--radius-icon` (0.875rem) for square icon buttons, `--radius-sheet` (1.25rem) for sheets and cards, `--radius-pill` for pills and buttons.
 
 ## Effects
 
 - **Glass:** `--color-glass` background, `--border-hairline` solid `--color-glass-border`, `backdrop-filter: blur(var(--blur-glass))`.
-- **Glow:** a separate radial-gradient element (accent at about 24% fading to transparent) behind the photo. It must never be clipped by a parent: use a large element (about 820 × 720px in the hero, overflowing into the next section) that fades fully to transparent, not a `drop-shadow` on a masked image, which cuts the glow off at hard edges.
+- **Glow:** a separate radial-gradient element (accent at about 24% fading to transparent) behind the photo. It must never be clipped by a parent: use a large element (about 51.25 × 45rem in the hero, overflowing into the next section) that fades fully to transparent, not a `drop-shadow` on a masked image, which cuts the glow off at hard edges.
 - **Page background:** one `--color-bg` behind the whole page; sections add only transparent glows on top of it.
-- **Thread:** a 1px line from transparent to `--color-thread`, ending in a 9px accent dot with `--glow-dot`. Threads are short (130–190px) so their fade stays visible.
+- **Thread:** a 1px line from transparent to `--color-thread`, ending in a 0.5625rem accent dot with `--glow-dot`. Threads are short (130–11.875rem) so their fade stays visible.
 - **Photo fade:** a frameless cut-out with a vertical mask, solid until 62% and transparent at the bottom, so it blends into the section. Slightly desaturated (`saturate(0.85)`, plus `brightness(0.95)` in dark mode).
 - **Outlined number:** very large Outfit 800 with a transparent fill and a 1px `--color-glass-border` stroke, cropped off the section edge. Decorative only (`aria-hidden`).
 - **Accent shadow:** `--shadow-accent` under solid accent buttons.
@@ -127,7 +141,7 @@ Specified from the approved design. Built one by one in later PRs, each with its
 ### SiteHeader (desktop)
 
 - Open bar with no background, on top of the hero; padding `--space-8` vertical, `--gutter` horizontal.
-- Left: logo "Levi." in `--font-display` italic, 30px.
+- Left: logo "Levi." in `--font-display` italic, 1.875rem.
 - Centre: page links in `--font-mono` `--text-label`, lowercase, `--color-ink-muted`; the current page in `--color-ink` with `aria-current="page"`. No dot or underline.
 - Right: LanguageSwitch, ThemeToggle, then a glass pill "Neem contact op" / "Get in touch".
 - Below the tablet breakpoint the links and right group are replaced by a glass "menu" pill that opens MobileMenu.
@@ -135,8 +149,8 @@ Specified from the approved design. Built one by one in later PRs, each with its
 ### MobileMenu
 
 - Full-screen sheet with the radial glow in the upper right, logo and close pill at the top.
-- Links at the bottom in `--font-display` italic, `--text-menu` (48px), with initial capitals. Current page in `--color-accent`; other pages in a muted mix (`--color-ink-muted` 75% into `--color-bg`, 4.69:1 in dark, above the 3:1 needed for large text).
-- Footer row in mono 13px on one line (`white-space: nowrap`, gap 12px): LanguageSwitch and ThemeToggle on the left, "linkedin ↗ github ↗" on the right.
+- Links at the bottom in `--font-display` italic, `--text-menu` (3rem), with initial capitals. Current page in `--color-accent`; other pages in a muted mix (`--color-ink-muted` 75% into `--color-bg`, 4.69:1 in dark, above the 3:1 needed for large text).
+- Footer row in mono 0.8125rem on one line (`white-space: nowrap`, gap 0.75rem): LanguageSwitch and ThemeToggle on the left, "linkedin ↗ github ↗" on the right.
 - Accessible: a `<dialog>` or a disclosure with focus management; works as a plain link list without JavaScript.
 
 ### LanguageSwitch
@@ -145,7 +159,7 @@ Specified from the approved design. Built one by one in later PRs, each with its
 
 ### ThemeToggle ("Three-way pill")
 
-- A glass pill (`--color-glass`, hairline `--color-glass-border`, `--radius-pill`, 3px padding) with three 32 × 28px icon segments, 2px apart: systeem (monitor), licht (Iconoir sun-light) and donker (Iconoir half-moon), 16px icons with a 1.5px line.
+- A glass pill (`--color-glass`, hairline `--color-glass-border`, `--radius-pill`, 0.1875rem padding) with three 2 × 1.75rem icon segments, 0.125rem apart: systeem (monitor), licht (Iconoir sun-light) and donker (Iconoir half-moon), 1rem icons with a 1.5px line.
 - The active segment: `--color-accent-fill` with `--color-on-accent` and a soft accent shadow. The others: `--color-ink-muted`.
 - Systeem is active until a visitor chooses and follows `prefers-color-scheme`. Licht and donker set `data-theme="light"` or `"dark"` on `<html>`.
 - The choice is stored on the device (localStorage) and applied by a small inline script in `<head>` before first paint, so the wrong theme never flashes. Without JavaScript the site simply follows the system setting.
@@ -154,14 +168,14 @@ Specified from the approved design. Built one by one in later PRs, each with its
 
 ### Button
 
-- Pill shape, `--text-button`, weight 600, padding about 14px × 24px (12px × 18px on phones).
+- Pill shape, `--text-button`, weight 600, padding about 0.875rem × 1.5rem (0.75rem × 1.125rem on phones).
 - **Solid:** `--color-accent-fill` background, `--color-on-accent` text, `--shadow-accent`.
 - **Glass:** glass surface, `--color-ink` text, no shadow.
 - Renders as `<a>` for navigation and `<button>` for actions.
 
 ### StackTag
 
-- Glass tag with `--text-label` Outfit 500, padding about 9px × 14px, `--radius-tag`, hanging on a thread with a glowing dot.
+- Glass tag with `--text-label` Outfit 500, padding about 0.5625rem × 0.875rem, `--radius-tag`, hanging on a thread with a glowing dot.
 - Two layers for depth: **front** (scale 1.08, in front of the photo) and **back** (scale 0.94, behind the photo, softer glass at 70% and border at 60%, no glow on the dot).
 - Never rotated. Every tag stays fully readable, and no thread crosses the face.
 - Hero set: front TypeScript, Python, PostgreSQL; back Django, Vue & React, Astro. Labels come from content, not the component.
@@ -169,35 +183,35 @@ Specified from the approved design. Built one by one in later PRs, each with its
 
 ### FollowRail
 
-- Vertical column between the hero text and the photo: "volg mij" / "follow me" in mono 12px set vertically, a thread, then two square icon buttons (46px, `--radius-icon`, `--color-accent-fill`, `--shadow-accent`) for LinkedIn and GitHub. The first button carries the thread's dot.
-- **Icons:** LinkedIn as the Simple Icons letters only (solid "in", no square; Levi chose it over the square logo, a line "in" and circular marks) and GitHub as the Simple Icons mark, 20px in `--color-on-accent`. The same two icons are used in the Footer.
+- Vertical column between the hero text and the photo: "volg mij" / "follow me" in mono 0.75rem set vertically, a thread, then two square icon buttons (2.875rem, `--radius-icon`, `--color-accent-fill`, `--shadow-accent`) for LinkedIn and GitHub. The first button carries the thread's dot.
+- **Icons:** LinkedIn as the Simple Icons letters only (solid "in", no square; Levi chose it over the square logo, a line "in" and circular marks) and GitHub as the Simple Icons mark, 1.25rem in `--color-on-accent`. The same two icons are used in the Footer.
 - Only LinkedIn and GitHub. Each button has an accessible name ("LinkedIn", "GitHub") and opens the profile.
 - Hidden on phones; the links move to the MobileMenu footer.
 
 ### Hero
 
 - Full-viewport section on the shared page background, with the large glow element behind the photo flowing into the about section (no background or clipping of its own).
-- Text block on the left (max about 560px): role label in mono accent ("// full stack engineer"), name in `--font-display` `--text-hero` with the surname in italic accent, intro in `--text-lead` muted (max 40ch), then a solid and a glass Button.
+- Text block on the left (max about 35rem): role label in mono accent ("// full stack engineer"), name in `--font-display` `--text-hero` with the surname in italic accent, intro in `--text-lead` muted (max 40ch), then a solid and a glass Button.
 - Photo on the right with the photo fade and the glow behind it; StackTags in two layers around it; FollowRail in between; outlined years number cropped off the bottom-left.
 - **Years of experience:** Levi started in design and frontend in 2018. The outlined number and the intro ("Ruim zeven jaar") use the current year − 2018 − 1 (7+ in 2026), computed at build time, never hard-coded.
-- Phone: photo centred at the top, text block about 54px below the photo's fade, no FollowRail or outlined number; the hero is about 766px tall at 390px wide.
+- Phone: photo centred at the top, text block about 3.375rem below the photo's fade, no FollowRail or outlined number; the hero is about 47.875rem tall at 390px wide.
 
 ### AboutSection ("Sticky split")
 
-- First section below the hero, on the plain `--color-bg` with a soft radial glow at the top left behind the statement. Two columns on desktop (gap about 80px), padding 96px × `--gutter`.
-- **Left column, sticky** (`position: sticky`, top about 96px): kicker in mono accent ("// over mij" / "// about me"), the statement in `--font-display` `--text-statement` (line-height 1.02, max 12ch) with one phrase in italic accent, the intro in `--text-lead` muted (career: design since 2016, frontend since 2018, full stack since 2021), and a glass Button "Lees mijn cv" / "Read my CV".
+- First section below the hero, on the plain `--color-bg` with a soft radial glow at the top left behind the statement. Two columns on desktop (gap about 5rem), padding 6rem × `--gutter`.
+- **Left column, sticky** (`position: sticky`, top about 6rem): kicker in mono accent ("// over mij" / "// about me"), the statement in `--font-display` `--text-statement` (line-height 1.02, max 12ch) with one phrase in italic accent, the intro in `--text-lead` muted (career: design since 2016, frontend since 2018, full stack since 2021), and a glass Button "Lees mijn cv" / "Read my CV".
 - **Statement:** one of several lines, picked at random on each page load (server-rendered default, swapped on the client; no timed rotation). Lines live in content, per language.
-- **Right column:** three equal cards (`grid-auto-rows: 1fr`, gap 18px), each with a cropped number 01–03, a title in `--font-display` `--text-card-title` on one line (`white-space: nowrap`, with an italic accent phrase) and a body in `--text-body` muted of about two lines. Copy is chosen so every title fits one line at 390px.
+- **Right column:** three equal cards (`grid-auto-rows: 1fr`, gap 1.125rem), each with a cropped number 01–03, a title in `--font-display` `--text-card-title` on one line (`white-space: nowrap`, with an italic accent phrase) and a body in `--text-body` muted of about two lines. Copy is chosen so every title fits one line at 390px.
 - The card currently in view is highlighted (active border, shadow and `--color-number-active`); the first card is highlighted by default. With `prefers-reduced-motion` the highlight changes without transition.
 - A shared ring runs through the three cards, centred right of the numbers.
-- **Phone:** one column, not sticky: kicker, statement (50px), intro, then the cards; the CV button is hidden here because the hero already has it. Card padding leaves room for the larger numbers.
+- **Phone:** one column, not sticky: kicker, statement (3.125rem), intro, then the cards; the CV button is hidden here because the hero already has it. Card padding leaves room for the larger numbers.
 - Semantics: a `<section>` with the statement as its `<h2>`; cards are an ordered list with `<h3>` titles.
 
 ### ExperienceSection ("Year rows")
 
-- Below the AboutSection, mirrored from it for rhythm: the cards on the left (about two thirds), the heading on the right, vertically centred, gap about 72px. Soft radial glow on the right behind the heading.
-- **Heading column:** kicker in mono accent ("// ervaring" / "// experience"), a heading in `--font-display` (60px desktop, 46px phone) with an italic accent phrase, and one line of intro in `--text-lead` muted pointing to the CV page.
-- **Cards:** one per role, newest first, equal height (`grid-auto-rows: 1fr`, gap 18px), using the card effect. Each card has the company in `--font-display` (32px, 27px on phones), the title in mono accent, the dates in mono muted (right-aligned on desktop, above the company on phones), and the one-line summary in `--text-body` muted, max about 30ch on desktop. The start year is a cropped year. The current role is highlighted and carries a "nu" / "now" pill (solid `--color-accent-fill`, mono 12px, `--radius-pill`).
+- Below the AboutSection, mirrored from it for rhythm: the cards on the left (about two thirds), the heading on the right, vertically centred, gap about 4.5rem. Soft radial glow on the right behind the heading.
+- **Heading column:** kicker in mono accent ("// ervaring" / "// experience"), a heading in `--font-display` (3.75rem desktop, 2.875rem phone) with an italic accent phrase, and one line of intro in `--text-lead` muted pointing to the CV page.
+- **Cards:** one per role, newest first, equal height (`grid-auto-rows: 1fr`, gap 1.125rem), using the card effect. Each card has the company in `--font-display` (2rem, 1.6875rem on phones), the title in mono accent, the dates in mono muted (right-aligned on desktop, above the company on phones), and the one-line summary in `--text-body` muted, max about 30ch on desktop. The start year is a cropped year. The current role is highlighted and carries a "nu" / "now" pill (solid `--color-accent-fill`, mono 0.75rem, `--radius-pill`).
 - **Ring:** the shared ring runs through the left part of the cards, clear of the years. Left out on phones, where it can't stay clear of them.
 - **Phone:** heading first, then the cards.
 - Content: company, title, dates and summary per role, per language, from the CV content collection. No stack tags yet.
@@ -205,20 +219,20 @@ Specified from the approved design. Built one by one in later PRs, each with its
 
 ### StackSection ("Orbit with numbered rings")
 
-- Below the ExperienceSection. Heading column on the left (about 40%), the orbit on the right (about 60%, square, max about 660px), vertically centred, gap about 40px. Soft radial glow behind the orbit.
-- **Heading column:** kicker in mono accent ("// stack"), a heading in `--font-display` (60px desktop, 46px phone) with an italic accent phrase, one line of intro in `--text-lead` muted, then the key: four mono 13px muted rows, each starting with its number in `--color-accent` ("01 data & cloud", "02 backend", "03 frontend", "04 tools").
-- **Orbit:** the orbit effect. A core disc (card gradient, glass border) reads "full _stack_" in `--font-display`. Rings at 19%, 28%, 37.5% and 48% of the orbit width from the centre; inside out 01 data and cloud, 02 backend, 03 frontend, 04 tools (operating systems, editors and AI tools, design and planning tools). The tools ring has 14 slots with the top one left free for its number. Tags are StackTags without threads, slightly smaller towards the centre (13px, 12.5px, 12px, 12px).
-- **Phone:** heading, intro and the key in two columns first, then the orbit at full width with 1:2 oval rings (rings at 18%, 28%, 37% and 46%); tags 10px.
+- Below the ExperienceSection. Heading column on the left (about 40%), the orbit on the right (about 60%, square, max about 41.25rem), vertically centred, gap about 2.5rem. Soft radial glow behind the orbit.
+- **Heading column:** kicker in mono accent ("// stack"), a heading in `--font-display` (3.75rem desktop, 2.875rem phone) with an italic accent phrase, one line of intro in `--text-lead` muted, then the key: four mono 0.8125rem muted rows, each starting with its number in `--color-accent` ("01 data & cloud", "02 backend", "03 frontend", "04 tools").
+- **Orbit:** the orbit effect. A core disc (card gradient, glass border) reads "full _stack_" in `--font-display`. Rings at 19%, 28%, 37.5% and 48% of the orbit width from the centre; inside out 01 data and cloud, 02 backend, 03 frontend, 04 tools (operating systems, editors and AI tools, design and planning tools). The tools ring has 14 slots with the top one left free for its number. Tags are StackTags without threads, slightly smaller towards the centre (0.8125rem, 0.78125rem, 0.75rem, 0.75rem).
+- **Phone:** heading, intro and the key in two columns first, then the orbit at full width with 1:2 oval rings (rings at 18%, 28%, 37% and 46%); tags 0.625rem.
 - No skill levels or bars. Content: the groups and their tools per language, from content, not the component.
 - Semantics: a `<section>` with an `<h2>`; the orbit is a list of groups (visually hidden `<h3>` per group, in key order) each with a list of tools.
 
 ### ProjectsSection ("Carousel")
 
 - Below the StackSection. A heading row, then a row of project cards that runs off the right edge so the next card peeks in.
-- **Heading row:** kicker in mono accent ("// projecten" / "// projects") and a heading in `--font-display` (60px desktop, 46px phone) with an italic accent phrase on the left; a glass Button "Alle projecten" / "All projects" with an arrow-up-right icon on the right, aligned to the bottom of the heading. On phones the button sits under the heading.
-- **Rail:** the card shadows must not be clipped by the scroller: give the rail about 24px top and 72px bottom padding, cancelled by negative margins. A native horizontal scroller (`overflow-x: auto`, `scroll-snap-type: x mandatory`, one snap point per card) that bleeds into the right page gutter. Cards 380px wide (300px on phones), gap 20px (14px on phones).
-- **Card:** the card effect, padding about 14px with 26px at the bottom. A cover image on top, 300px tall (220px on phones), `--radius-icon` (14px) with a glass border. Below it the project name in `--font-display` (30px), a mono 13px accent line with client or context and years, and a one-line summary in `--text-body` muted. The newest project uses the highlighted card style.
-- **Controls:** under the rail, round 48px previous (glass) and next (solid `--color-accent-fill`) buttons with arrow-left and arrow-right icons, then a 2px progress line (track `--color-ring`, fill `--color-accent`, max 240px) showing the scroll position. Left and right arrow keys move one card; a button is disabled at its end of the rail; touch devices swipe. Reduced motion: no smooth scrolling.
+- **Heading row:** kicker in mono accent ("// projecten" / "// projects") and a heading in `--font-display` (3.75rem desktop, 2.875rem phone) with an italic accent phrase on the left; a glass Button "Alle projecten" / "All projects" with an arrow-up-right icon on the right, aligned to the bottom of the heading. On phones the button sits under the heading.
+- **Rail:** the card shadows must not be clipped by the scroller: give the rail about 1.5rem top and 4.5rem bottom padding, cancelled by negative margins. A native horizontal scroller (`overflow-x: auto`, `scroll-snap-type: x mandatory`, one snap point per card) that bleeds into the right page gutter. Cards 23.75rem wide (18.75rem on phones), gap 1.25rem (0.875rem on phones).
+- **Card:** the card effect, padding about 0.875rem with 1.625rem at the bottom. A cover image on top, 18.75rem tall (13.75rem on phones), `--radius-icon` (0.875rem) with a glass border. Below it the project name in `--font-display` (1.875rem), a mono 0.8125rem accent line with client or context and years, and a one-line summary in `--text-body` muted. The newest project uses the highlighted card style.
+- **Controls:** under the rail, round 3rem previous (glass) and next (solid `--color-accent-fill`) buttons with arrow-left and arrow-right icons, then a 2px progress line (track `--color-ring`, fill `--color-accent`, max 15rem) showing the scroll position. Left and right arrow keys move one card; a button is disabled at its end of the rail; touch devices swipe. Reduced motion: no smooth scrolling.
 - **Icons:** the arrows in the mockup are Iconoir (arrow-up-right, arrow-left, arrow-right). There is no site-wide icon set: Levi picks each icon on its own merits, so sets may be mixed.
 - Content: a handful of featured projects per language from the projects content collection; each card links to its project page and the button to the projects page.
 - Semantics: a `<section>` with an `<h2>`; the rail is a labelled list; each card is an `<article>` with an `<h3>` link; covers have alt text in both languages.
@@ -226,23 +240,23 @@ Specified from the approved design. Built one by one in later PRs, each with its
 ### ContactSection ("Full bleed, text right")
 
 - The last section of the homepage. Levi's coffee photo (two blue cups on a wooden table, drawn in pencil on the left and photographed on the right) fills the section edge to edge, with the heading and form on the right.
-- **Photo:** full section height, shifted left (about -200px at 1280px wide) so the whole sketch shows uncovered on the left and the cups end before the text column. It has alt text in both languages.
-- **Fade:** no overlay. The photo bleeds 60px above and below the section and fades into the page with two nested masks (one per element, no `mask-composite`, so every browser renders them): an outer wrapper with a horizontal fade (solid to 48%, 30% at 58%, transparent at 66%) and the photo itself with a subtle oval (`radial-gradient(ellipse 66% 50% at 36% 50%)`, solid to 42%, transparent at the edge). No straight edges anywhere. The sketch is never covered.
-- **Text column:** right, max about 500px, vertically centred. Kicker in mono accent ("// contact"), a heading in `--font-display` (60px desktop, 44px phone) with an italic accent word, one line of intro in `--text-lead` muted, then the form.
-- **Form:** name and e-mail side by side, message below, all glass fields (48px, 12px radius, mono 12px muted labels); a solid Button with the coffee-cup icon (Iconoir); a short muted note on reply time. A real form; the handler is decided when it is built.
-- **Phone:** the whole photo as a 380px band on top (starting 40px above the section) with an oval fade (`ellipse 85% 50%`, solid to 30%); then heading, intro and form in one column.
+- **Photo:** full section height, shifted left (about -12.5rem at 1280px wide) so the whole sketch shows uncovered on the left and the cups end before the text column. It has alt text in both languages.
+- **Fade:** no overlay. The photo bleeds 3.75rem above and below the section and fades into the page with two nested masks (one per element, no `mask-composite`, so every browser renders them): an outer wrapper with a horizontal fade (solid to 48%, 30% at 58%, transparent at 66%) and the photo itself with a subtle oval (`radial-gradient(ellipse 66% 50% at 36% 50%)`, solid to 42%, transparent at the edge). No straight edges anywhere. The sketch is never covered.
+- **Text column:** right, max about 31.25rem, vertically centred. Kicker in mono accent ("// contact"), a heading in `--font-display` (3.75rem desktop, 2.75rem phone) with an italic accent word, one line of intro in `--text-lead` muted, then the form.
+- **Form:** name and e-mail side by side, message below, all glass fields (3rem, 0.75rem radius, mono 0.75rem muted labels); a solid Button with the coffee-cup icon (Iconoir); a short muted note on reply time. A real form; the handler is decided when it is built.
+- **Phone:** the whole photo as a 23.75rem band on top (starting 2.5rem above the section) with an oval fade (`ellipse 85% 50%`, solid to 30%); then heading, intro and form in one column.
 - **Image delivery:** never the original 2.3 MB PNG. Keep one high-quality source in `src/assets/` and let Astro's image pipeline serve AVIF with a WebP fallback at 960px and 1536px (about 44 / 61 KB and 97 / 128 KB at the quality used in the mockup), lazy-loaded, with width and height set.
 - Semantics: a `<section>` with an `<h2>`; a `<form>` with real `<label>`s, `type="email"` for e-mail, required fields marked, and an inline success and error message (no browser alert).
 
 ### Footer ("Cropped signature")
 
 - On every page, below the contact section on the homepage.
-- **Desktop:** inside the page gutter, 72px top padding with a 1px hairline (`--color-glass-border`, fading to transparent at both ends) 44px from the top. Then a grid: the coffee line on the left and two link columns on the right (72px apart). Then the bottom row 20px below, and 56px bottom padding. About 340px tall at 1280px.
-- **Coffee line:** `--font-display` 30px, always two lines ("Er is altijd tijd voor" / "koffie en een kennismaking."), the accent word in italic `--color-accent`.
-- **Columns:** mono 13px `--color-accent` titles ("// pagina's", "// volg mij"). Pages as a mono 14px list, the current page in `--color-ink` with `aria-current="page"`, the others muted. Social: 42px round glass buttons with an 18px LinkedIn (solid "in") and GitHub icon.
-- **Bottom row:** the copyright on the left (mono 13px muted, no version number); the LanguageSwitch and a "Terug naar boven" / "Back to top" link with an arrow-up icon (Iconoir for now) on the right.
-- **Signature:** "Broeksma" in `--font-display` italic 300px, `--color-accent` at 15%, behind the bottom row and cut off by the bottom edge (bottom about -0.3em), over a low `--color-glow`. Decorative and `aria-hidden`; the bottom row stays above it.
-- **Phone:** no coffee line and no column titles. The page links on one line, and below them the social buttons (left) and the LanguageSwitch (right), together in a liquid-glass card (radius 26px, padding 24px × 20px). Below the card the copyright, then the back-to-top link, centred. The signature at 104px, centred and half cut off by the bottom edge. The footer container must clip (`overflow: hidden`) so the glass card's top margin can't push the signature out of view. 16px gutter, 56px bottom padding.
+- **Desktop:** inside the page gutter, 4.5rem top padding with a 1px hairline (`--color-glass-border`, fading to transparent at both ends) 2.75rem from the top. Then a grid: the coffee line on the left and two link columns on the right (4.5rem apart). Then the bottom row 1.25rem below, and 3.5rem bottom padding. About 21.25rem tall at 1280px.
+- **Coffee line:** `--font-display` 1.875rem, always two lines ("Er is altijd tijd voor" / "koffie en een kennismaking."), the accent word in italic `--color-accent`.
+- **Columns:** mono 0.8125rem `--color-accent` titles ("// pagina's", "// volg mij"). Pages as a mono 0.875rem list, the current page in `--color-ink` with `aria-current="page"`, the others muted. Social: 2.625rem round glass buttons with an 1.125rem LinkedIn (solid "in") and GitHub icon.
+- **Bottom row:** the copyright on the left (mono 0.8125rem muted, no version number); the LanguageSwitch and a "Terug naar boven" / "Back to top" link with an arrow-up icon (Iconoir for now) on the right.
+- **Signature:** "Broeksma" in `--font-display` italic 18.75rem, `--color-accent` at 15%, behind the bottom row and cut off by the bottom edge (bottom about -0.3em), over a low `--color-glow`. Decorative and `aria-hidden`; the bottom row stays above it.
+- **Phone:** no coffee line and no column titles. The page links on one line, and below them the social buttons (left) and the LanguageSwitch (right), together in a liquid-glass card (radius 1.625rem, padding 1.5rem × 1.25rem). Below the card the copyright, then the back-to-top link, centred. The signature at 6.5rem, centred and half cut off by the bottom edge. The footer container must clip (`overflow: hidden`) so the glass card's top margin can't push the signature out of view. 1rem gutter, 3.5rem bottom padding.
 - Semantics: `<footer>` with a labelled `<nav>` for the pages; social links have accessible names and open the profiles; the back-to-top link targets the top of the page.
 
 ## Accessibility

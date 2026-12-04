@@ -15,6 +15,22 @@ export default {
     "import-notation": "string",
     "color-no-hex": true,
     "color-named": "never",
+    // Sizes scale with the visitor's font size: rem, em or relative units.
+    // px is only allowed for hairline widths (borders, outlines, strokes).
+    "unit-disallowed-list": [
+      ["px"],
+      {
+        ignoreProperties: {
+          px: [
+            "/^border(-(top|right|bottom|left|block|inline)(-(start|end))?)?(-width)?$/",
+            "/^outline(-width)?$/",
+            "stroke-width",
+            "/^--border-/",
+            "/^--focus-ring$/",
+          ],
+        },
+      },
+    ],
     "function-disallowed-list": [
       "rgb",
       "rgba",
