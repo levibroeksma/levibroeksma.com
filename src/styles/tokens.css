@@ -37,6 +37,7 @@
   --color-number: color-mix(in srgb, var(--color-accent) 13%, transparent);
   --color-number-active: color-mix(in srgb, var(--color-accent) 30%, transparent);
   --color-ring: color-mix(in srgb, var(--color-accent) 20%, transparent);
+  --color-ink-subtle: color-mix(in srgb, var(--color-ink-muted) 75%, var(--color-bg));
 
   /* Typography */
   --font-display: "Instrument Serif", georgia, serif;
@@ -52,6 +53,13 @@
   --text-card-title: clamp(1.5625rem, 1.4rem + 0.6vw, 2rem);
   --text-number: clamp(7.875rem, 6.5rem + 5vw, 10.625rem);
   --text-year: clamp(6rem, 4.9rem + 4.5vw, 9.375rem);
+  --text-heading: clamp(2.875rem, 2.492rem + 1.573vw, 3.75rem);
+  --text-heading-contact: clamp(2.75rem, 2.312rem + 1.798vw, 3.75rem);
+  --text-company: clamp(1.6875rem, 1.551rem + 0.562vw, 2rem);
+  --text-title: 1.875rem;
+  --text-signature: clamp(6.5rem, 1.131rem + 22.022vw, 18.75rem);
+  --text-mono-sm: 0.75rem;
+  --text-mono-md: 0.875rem;
   --leading-tight: 0.95;
   --leading-body: 1.55;
   --tracking-display: -0.02em;
@@ -72,11 +80,25 @@
   --space-16: 4rem;
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --content-max: 80rem;
+  --section-gap: 11.25rem;
+  --section-gap-about: 7.5rem;
+  --section-gap-experience: 6.875rem;
+  --section-gap-stack: 8.125rem;
+  --section-gap-phone-experience: 4.0625rem;
+  --section-gap-phone-stack: 5.625rem;
+  --section-gap-phone-contact: 5.75rem;
+
+  /* Control sizes */
+  --size-control-lg: 3rem;
+  --size-control: 2.875rem;
+  --size-control-sm: 2.625rem;
 
   /* Radius */
   --radius-tag: 0.625rem;
   --radius-icon: 0.875rem;
   --radius-sheet: 1.25rem;
+  --radius-field: 0.75rem;
+  --radius-card-glass: 1.625rem;
   --radius-pill: 999rem;
 
   /* Effects */

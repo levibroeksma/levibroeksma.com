@@ -1,5 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro";
+import { getEntry } from "astro:content";
+import Section from "../../components/Section.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { locales, useTranslations, type Locale } from "../../i18n";
 
@@ -8,10 +10,14 @@ export const getStaticPaths = (() =>
 
 const locale = Astro.params.locale as Locale;
 const t = useTranslations(locale);
+const profile = await getEntry("profile", locale);
+if (!profile) throw new Error(`Missing profile content for ${locale}`);
 ---
 
 <BaseLayout locale={locale} title={t("home.title")} path="/">
-  <h1>{t("home.title")}</h1>
-  <p>{t("home.headline")}</p>
-  <p>{t("home.underConstruction")}</p>
+  <Section>
+    <h1>{profile.data.name}</h1>
+    <p>{profile.data.role}</p>
+    <p>{t("home.underConstruction")}</p>
+  </Section>
 </BaseLayout>

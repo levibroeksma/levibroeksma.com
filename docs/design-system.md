@@ -12,7 +12,7 @@ The design system grows component by component. Each part starts as an approved 
 - **Source:** the "Cropped signature" footer and the solid "in" LinkedIn icon, approved by Levi on 2026-12-04 (private mockup artifact, desktop and phone in both themes).
 - **Source:** the whole homepage assembled as **homepage design v1**, approved by Levi on 2026-12-04 for desktop and phone in both themes (private preview artifact). It refines the parts above where they meet on one page; where this document and an earlier part differ, homepage v1 wins.
 - **Code:** tokens in [`src/styles/tokens.css`](../src/styles/tokens.css), globals in [`src/styles/global.css`](../src/styles/global.css). Components use scoped `<style>` blocks built on these tokens.
-- **Status:** tokens and fonts are in place. The components below are specified, not built yet.
+- **Status:** tokens, fonts, the page shell (skip link, `<main>`) and the `Section` wrapper are built. The other components below are specified and built in page order.
 - **Copy:** all text in the mockups and in the examples below (headings, intros, project names and summaries) is placeholder. Levi writes and reviews the final copy later.
 
 ## Principles
@@ -42,24 +42,25 @@ Stylelint blocks `px` everywhere else. Pixel widths in this document (such as 39
 
 All colours are tokens. Values are `light / dark`.
 
-| Token                        | Light                 | Dark                   | Use                                    |
-| ---------------------------- | --------------------- | ---------------------- | -------------------------------------- |
-| `--color-bg`                 | `#eef2f9`             | `#050a18`              | Page background, outer edges           |
-| `--color-surface`            | `#e2e9f6`             | `#081129`              | Card gradient end, glow base           |
-| `--color-ink`                | `#0b1530`             | `#eaf0ff`              | Headings and primary text              |
-| `--color-ink-muted`          | `#4f5c7a`             | `#93a1c4`              | Body copy, inactive links, labels      |
-| `--color-accent`             | `#2658f0`             | `#4d7cff`              | Accent text, italic name, active state |
-| `--color-accent-fill`        | `#2658f0`             | `#3d6af0`              | Solid button and icon-button fill      |
-| `--color-on-accent`          | `#fff`                | `#fff`                 | Text on `--color-accent-fill`          |
-| `--color-glass`              | white 55%             | `rgb(30 52 120)` 38%   | Glass surfaces (pills, tags)           |
-| `--color-glass-border`       | `#2658f0` 22%         | `rgb(130 165 255)` 28% | Glass outlines, outlined numbers       |
-| `--color-thread`             | `#2658f0` 35%         | `rgb(120 155 255)` 50% | Threads that tags and buttons hang on  |
-| `--color-glow`               | accent 30% in surface | accent 30% in surface  | Centre of the radial glow              |
-| `--color-card`               | `#d6e0f2`             | `#0c1838`              | Top of a card's gradient (to surface)  |
-| `--color-card-border-active` | accent 55%            | accent 55%             | Border of the highlighted card         |
-| `--color-number`             | accent 13%            | accent 13%             | Faint cropped numbers                  |
-| `--color-number-active`      | accent 30%            | accent 30%             | Cropped number in the highlighted card |
-| `--color-ring`               | accent 20%            | accent 20%             | Circle line shared by stacked cards    |
+| Token                        | Light                 | Dark                   | Use                                         |
+| ---------------------------- | --------------------- | ---------------------- | ------------------------------------------- |
+| `--color-bg`                 | `#eef2f9`             | `#050a18`              | Page background, outer edges                |
+| `--color-surface`            | `#e2e9f6`             | `#081129`              | Card gradient end, glow base                |
+| `--color-ink`                | `#0b1530`             | `#eaf0ff`              | Headings and primary text                   |
+| `--color-ink-muted`          | `#4f5c7a`             | `#93a1c4`              | Body copy, inactive links, labels           |
+| `--color-accent`             | `#2658f0`             | `#4d7cff`              | Accent text, italic name, active state      |
+| `--color-accent-fill`        | `#2658f0`             | `#3d6af0`              | Solid button and icon-button fill           |
+| `--color-on-accent`          | `#fff`                | `#fff`                 | Text on `--color-accent-fill`               |
+| `--color-glass`              | white 55%             | `rgb(30 52 120)` 38%   | Glass surfaces (pills, tags)                |
+| `--color-glass-border`       | `#2658f0` 22%         | `rgb(130 165 255)` 28% | Glass outlines, outlined numbers            |
+| `--color-thread`             | `#2658f0` 35%         | `rgb(120 155 255)` 50% | Threads that tags and buttons hang on       |
+| `--color-glow`               | accent 30% in surface | accent 30% in surface  | Centre of the radial glow                   |
+| `--color-card`               | `#d6e0f2`             | `#0c1838`              | Top of a card's gradient (to surface)       |
+| `--color-card-border-active` | accent 55%            | accent 55%             | Border of the highlighted card              |
+| `--color-number`             | accent 13%            | accent 13%             | Faint cropped numbers                       |
+| `--color-number-active`      | accent 30%            | accent 30%             | Cropped number in the highlighted card      |
+| `--color-ring`               | accent 20%            | accent 20%             | Circle line shared by stacked cards         |
+| `--color-ink-subtle`         | muted 75% in bg       | muted 75% in bg        | Inactive phone menu links (large text only) |
 
 ### Contrast (WCAG 2.2 AA)
 
@@ -95,29 +96,38 @@ These two are the only deliberate changes from the approved mockup; both are bar
 
 All three are self-hosted via Fontsource. No font CDN.
 
-| Token               | Value                           | Use                               |
-| ------------------- | ------------------------------- | --------------------------------- |
-| `--text-hero`       | `clamp(3.25rem, …, 6rem)`       | Hero name                         |
-| `--text-menu`       | `3rem`                          | Phone menu links                  |
-| `--text-lead`       | `clamp(1rem, …, 1.125rem)`      | Hero intro                        |
-| `--text-body`       | `1rem`                          | Body copy                         |
-| `--text-button`     | `0.9375rem`                     | Buttons, role label               |
-| `--text-label`      | `0.8125rem`                     | Navigation, tags, switches        |
-| `--text-statement`  | `clamp(3.125rem, …, 4.75rem)`   | About statement                   |
-| `--text-card-title` | `clamp(1.5625rem, …, 2rem)`     | Card titles                       |
-| `--text-number`     | `clamp(7.875rem, …, 10.625rem)` | Cropped card numbers              |
-| `--text-year`       | `clamp(6rem, …, 9.375rem)`      | Cropped years on experience cards |
-| `--leading-tight`   | `0.95`                          | Display type                      |
-| `--leading-body`    | `1.55`                          | Running text                      |
+| Token                    | Value                           | Use                                            |
+| ------------------------ | ------------------------------- | ---------------------------------------------- |
+| `--text-hero`            | `clamp(3.25rem, …, 6rem)`       | Hero name                                      |
+| `--text-menu`            | `3rem`                          | Phone menu links                               |
+| `--text-lead`            | `clamp(1rem, …, 1.125rem)`      | Hero intro                                     |
+| `--text-body`            | `1rem`                          | Body copy                                      |
+| `--text-button`          | `0.9375rem`                     | Buttons, role label                            |
+| `--text-label`           | `0.8125rem`                     | Navigation, tags, switches                     |
+| `--text-statement`       | `clamp(3.125rem, …, 4.75rem)`   | About statement                                |
+| `--text-card-title`      | `clamp(1.5625rem, …, 2rem)`     | Card titles                                    |
+| `--text-number`          | `clamp(7.875rem, …, 10.625rem)` | Cropped card numbers                           |
+| `--text-year`            | `clamp(6rem, …, 9.375rem)`      | Cropped years on experience cards              |
+| `--text-heading`         | `clamp(2.875rem, …, 3.75rem)`   | Section headings (experience, stack, projects) |
+| `--text-heading-contact` | `clamp(2.75rem, …, 3.75rem)`    | Contact heading                                |
+| `--text-company`         | `clamp(1.6875rem, …, 2rem)`     | Company names on experience cards              |
+| `--text-title`           | `1.875rem`                      | Logo, project names, the footer's coffee line  |
+| `--text-signature`       | `clamp(6.5rem, …, 18.75rem)`    | Footer signature                               |
+| `--text-mono-sm`         | `0.75rem`                       | Follow rail label, form labels, "nu" pill      |
+| `--text-mono-md`         | `0.875rem`                      | Footer page links                              |
+| `--leading-tight`        | `0.95`                          | Display type                                   |
+| `--leading-body`         | `1.55`                          | Running text                                   |
 
 Display type uses `--tracking-display` (`-0.02em`). Navigation links are lowercase mono; phone menu links use capitals in the italic serif.
 
 ## Space, layout and radius
 
 - **Section rhythm (homepage v1):** sections are as tall as their content. Desktop gaps between one section's content and the next: about 7.5rem from about to experience, 6.875rem from experience to stack and 8.125rem from stack to projects; the other gaps stay at about 11.25rem. Phone: about 4.0625rem from experience to stack, 5.625rem from stack to projects and 5.75rem from contact to the footer.
+- Section gap tokens: `--section-gap` (11.25rem), `--section-gap-about` (7.5rem), `--section-gap-experience` (6.875rem) and `--section-gap-stack` (8.125rem) on desktop; `--section-gap-phone-experience` (4.0625rem), `--section-gap-phone-stack` (5.625rem) and `--section-gap-phone-contact` (5.75rem) on phones. Each is the space after that section's content.
+- Control sizes: `--size-control-lg` (3rem: carousel buttons, form fields), `--size-control` (2.875rem: follow rail buttons), `--size-control-sm` (2.625rem: footer social buttons).
 - Spacing scale on a 0.25rem base: `--space-1` (0.25rem) to `--space-16` (4rem).
 - `--gutter`: page side padding, 1.25rem on phones to 4rem on wide screens. `--content-max`: 80rem.
-- Radius: `--radius-tag` (0.625rem) for tags, `--radius-icon` (0.875rem) for square icon buttons, `--radius-sheet` (1.25rem) for sheets and cards, `--radius-pill` for pills and buttons.
+- Radius: `--radius-tag` (0.625rem) for tags, `--radius-icon` (0.875rem) for square icon buttons, `--radius-sheet` (1.25rem) for sheets and cards, `--radius-field` (0.75rem) for form fields, `--radius-card-glass` (1.625rem) for the footer's glass card on phones, `--radius-pill` for pills and buttons.
 
 ## Effects
 
@@ -149,7 +159,7 @@ Specified from the approved design. Built one by one in later PRs, each with its
 ### MobileMenu
 
 - Full-screen sheet with the radial glow in the upper right, logo and close pill at the top.
-- Links at the bottom in `--font-display` italic, `--text-menu` (3rem), with initial capitals. Current page in `--color-accent`; other pages in a muted mix (`--color-ink-muted` 75% into `--color-bg`, 4.69:1 in dark, above the 3:1 needed for large text).
+- Links at the bottom in `--font-display` italic, `--text-menu` (3rem), with initial capitals. Current page in `--color-accent`; other pages in `--color-ink-subtle` (`--color-ink-muted` 75% into `--color-bg`, 4.69:1 in dark, above the 3:1 needed for large text).
 - Footer row in mono 0.8125rem on one line (`white-space: nowrap`, gap 0.75rem): LanguageSwitch and ThemeToggle on the left, "linkedin ↗ github ↗" on the right.
 - Accessible: a `<dialog>` or a disclosure with focus management; works as a plain link list without JavaScript.
 

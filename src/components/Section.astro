@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"section">;
+
+const { class: className, ...attrs } = Astro.props;
+---
+
+<section class:list={["section", className]} {...attrs}>
+  <div class="section-inner">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    position: relative;
+    padding-inline: var(--gutter);
+    padding-block-end: var(--section-gap);
+  }
+
+  .section-inner {
+    max-inline-size: var(--content-max);
+    margin-inline: auto;
+  }
+</style>

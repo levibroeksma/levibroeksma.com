@@ -134,11 +134,12 @@ See [ADR 0009](decisions/0009-git-workflow.md), [ADR 0010](decisions/0010-ci-and
 ├── README.md
 ├── docs/                  # Goals, architecture, design system, decisions
 ├── src/
-│   ├── content/           # Content collections (CV, projects)
+│   ├── content/           # Content collections (profile, CV, projects)
 │   ├── content.config.ts  # Collection schemas
 │   ├── i18n/              # UI strings per locale
 │   ├── components/        # Built from docs/design-system.md
 │   ├── layouts/
+│   ├── lib/               # Small helpers, such as years of experience
 │   ├── pages/
 │   │   ├── index.astro    # `/` fallback redirect (the Worker handles `/` in production)
 │   │   ├── 404.astro
@@ -153,4 +154,4 @@ See [ADR 0009](decisions/0009-git-workflow.md), [ADR 0010](decisions/0010-ci-and
 └── wrangler.jsonc
 ```
 
-`src/components/` is added with the first component, `src/content/` and `src/content.config.ts` with the CV content, and `worker/` and `wrangler.jsonc` with the Worker.
+`worker/` and `wrangler.jsonc` are added with the Worker.

@@ -48,8 +48,37 @@ const canonical = new URL(localizedPath(locale, path), site);
     )}
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">
+      {t("site.skipToContent")}
+    </a>
+    <main id="content" tabindex="-1">
       <slot />
     </main>
   </body>
 </html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    inset-block-start: var(--space-4);
+    inset-inline-start: var(--space-4);
+    z-index: 100;
+    padding: var(--space-3) var(--space-6);
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: var(--text-button);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>
