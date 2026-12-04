@@ -31,7 +31,7 @@ All colours are tokens. Values are `light / dark`.
 | Token                        | Light                 | Dark                   | Use                                    |
 | ---------------------------- | --------------------- | ---------------------- | -------------------------------------- |
 | `--color-bg`                 | `#eef2f9`             | `#050a18`              | Page background, outer edges           |
-| `--color-surface`            | `#e2e9f6`             | `#081129`              | Hero and section background            |
+| `--color-surface`            | `#e2e9f6`             | `#081129`              | Card gradient end, glow base           |
 | `--color-ink`                | `#0b1530`             | `#eaf0ff`              | Headings and primary text              |
 | `--color-ink-muted`          | `#4f5c7a`             | `#93a1c4`              | Body copy, inactive links, labels      |
 | `--color-accent`             | `#2658f0`             | `#4d7cff`              | Accent text, italic name, active state |
@@ -176,11 +176,11 @@ Specified from the approved design. Built one by one in later PRs, each with its
 
 ### Hero
 
-- Full-viewport section on the layered radial background.
+- Full-viewport section on the shared page background, with the large glow element behind the photo flowing into the about section (no background or clipping of its own).
 - Text block on the left (max about 560px): role label in mono accent ("// full stack engineer"), name in `--font-display` `--text-hero` with the surname in italic accent, intro in `--text-lead` muted (max 40ch), then a solid and a glass Button.
 - Photo on the right with the photo fade and the glow behind it; StackTags in two layers around it; FollowRail in between; outlined years number cropped off the bottom-left.
 - **Years of experience:** Levi started in design and frontend in 2018. The outlined number and the intro ("Ruim zeven jaar") use the current year − 2018 − 1 (7+ in 2026), computed at build time, never hard-coded.
-- Phone: photo centred at the top, text block about 54px below the photo's fade, no FollowRail or outlined number.
+- Phone: photo centred at the top, text block about 54px below the photo's fade, no FollowRail or outlined number; the hero is about 766px tall at 390px wide.
 
 ### AboutSection ("Sticky split")
 
