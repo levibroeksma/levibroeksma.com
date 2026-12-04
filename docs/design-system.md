@@ -215,6 +215,10 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - Photo on the right with the photo fade and the glow behind it; StackTags in two layers around it; FollowRail in between; outlined years number cropped off the bottom-left.
 - **Years of experience:** Levi started in design and frontend in 2018. The outlined number and the intro ("Ruim zeven jaar") use the current year − 2018 − 1 (7+ in 2026), computed at build time, never hard-coded.
 - Phone: photo centred at the top, text block about 3.375rem below the photo's fade, no FollowRail or outlined number; the hero is about 47.875rem tall at 390px wide.
+- Build: the hero is a stage of at least 48.75rem (or the viewport height) and at most `--content-max` plus two gutters wide; text, photo, tags and rail are placed on it as in the mockup. The header lies over it. The glow is a 51.25 × 45rem radial gradient on the section's `::before`, wider than the page; `main` clips it sideways (`overflow-x: clip`) so the page never scrolls sideways. The phone layout applies below 56em, the header breakpoint.
+- Content: role, name, intro (with `{years}` written in words) and the six StackTag labels come from the profile collection. Tag positions are part of the component.
+- Until the CV and projects pages exist, "Bekijk mijn cv" links to `#experience` and "Projecten" to `#projects`.
+- Tablet widths (56em to about 75em) are not designed: there the FollowRail overlaps the photo.
 
 ### AboutSection ("Sticky split")
 

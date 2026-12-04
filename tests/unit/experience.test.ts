@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { yearsOfExperience } from "@lib/experience";
+import { numberInWords, yearsOfExperience } from "@lib/experience";
 
 describe("yearsOfExperience", () => {
   it("gives 7 in 2026 for a 2018 start", () => {
@@ -13,5 +13,17 @@ describe("yearsOfExperience", () => {
 
   it("never goes below zero", () => {
     expect(yearsOfExperience(2026, new Date("2026-06-01"))).toBe(0);
+  });
+});
+
+describe("numberInWords", () => {
+  it("writes small numbers in words in each language", () => {
+    expect(numberInWords("nl", 7)).toBe("zeven");
+    expect(numberInWords("en", 7)).toBe("seven");
+    expect(numberInWords("nl", 20)).toBe("twintig");
+  });
+
+  it("keeps larger numbers in digits", () => {
+    expect(numberInWords("en", 21)).toBe("21");
   });
 });

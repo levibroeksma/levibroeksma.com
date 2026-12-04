@@ -5,7 +5,7 @@ import { applyStoredTheme, themeStorageKey } from "@lib/theme";
 import "@styles/global.css";
 import type { BaseLayoutProps as Props } from "./types";
 
-const { locale, title, description, path, noindex = false } = Astro.props;
+const { locale, title, description, path, noindex = false, overlayHeader = false } = Astro.props;
 const translate = useTranslations(locale);
 const site = Astro.site ?? new URL("https://levibroeksma.com");
 const siteName = translate("site.name");
@@ -42,7 +42,7 @@ const themeScript = `(${applyStoredTheme.toString()})(${JSON.stringify(themeStor
     <a class="skip-link" href="#content">
       {translate("site.skipToContent")}
     </a>
-    <SiteHeader locale={locale} path={path} />
+    <SiteHeader locale={locale} path={path} overlay={overlayHeader} />
     <main id="content" tabindex="-1">
       <slot />
     </main>
@@ -68,6 +68,10 @@ const themeScript = `(${applyStoredTheme.toString()})(${JSON.stringify(themeStor
 
   .skip-link:focus-visible {
     transform: none;
+  }
+
+  main {
+    overflow-x: clip;
   }
 
   main:focus {
