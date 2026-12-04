@@ -230,6 +230,28 @@ const tags = tagSlots.flatMap((slot, index) => {
     margin-block-start: var(--space-8);
   }
 
+  @media (56em <= width < 75em) {
+    .follow {
+      display: none;
+    }
+
+    .portrait {
+      inset-inline-end: 0;
+      inline-size: 56%;
+      block-size: 85%;
+    }
+
+    .text {
+      max-inline-size: 24rem;
+    }
+  }
+
+  @media (56em <= width < 68.75em) {
+    .tags-back {
+      display: none;
+    }
+  }
+
   @media (width < 56em) {
     .stage {
       min-block-size: 47.875rem;

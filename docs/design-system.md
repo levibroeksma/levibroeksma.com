@@ -218,7 +218,7 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - Build: the hero is a stage of at least 48.75rem (or the viewport height) and at most `--content-max` plus two gutters wide; text, photo, tags and rail are placed on it as in the mockup. The header lies over it. The glow is a 51.25 × 45rem radial gradient on the section's `::before`, wider than the page; `main` clips it sideways (`overflow-x: clip`) so the page never scrolls sideways. The phone layout applies below 56em, the header breakpoint.
 - Content: role, name, intro (with `{years}` written in words) and the six StackTag labels come from the profile collection. Tag positions are part of the component.
 - Until the CV and projects pages exist, "Bekijk mijn cv" links to `#experience` and "Projecten" to `#projects`.
-- Tablet widths (56em to about 75em) are not designed: there the FollowRail overlaps the photo.
+- Tablet (56em to 75em, not in the mockups; built in step 11 for Levi to review): no FollowRail (the profile links stay in the footer and the mobile menu), the photo takes 56% of the stage at 85% height and the text column narrows to 24rem, so the text stays clear of the photo. Below 68.75em the back layer of StackTags is hidden, because those tags fall behind the shoulder.
 
 ### AboutSection ("Sticky split")
 
@@ -252,6 +252,7 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - **Phone:** heading, intro and the key in two columns first, then the orbit at full width with 1:2 oval rings (rings at 18%, 28%, 37% and 46%); tags 0.625rem.
 - No skill levels or bars. Content: the groups and their tools per language, from content, not the component.
 - Semantics: a `<section>` with an `<h2>`; the orbit is a list of groups (visually hidden `<h3>` per group, in key order) each with a list of tools.
+- Tablet (56em to 75em): one column, the orbit centred under the heading at its desktop size, so the desktop tag positions apply.
 - Build: `orbitPoints()` places the tags from the ring radius and a start angle per ring (desktop 74.8°, 36.1°, 19.3° and −64.3°, measured from the mockup; phone 68°, 42°, 22.5° and −64.3°). The phone frontend ring turns 22.5° instead of the mockup's 23°, because at 23° two pairs of tags touched. An e2e test checks that no tags overlap at 1280 and 390px. The heading, intro and groups come from the `stack` collection; the intro names no number of tools, so it cannot go stale.
 
 ### ProjectsSection ("Carousel")
@@ -276,6 +277,7 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - **Phone:** the whole photo as a 23.75rem band on top (starting 2.5rem above the section) with an oval fade (`ellipse 85% 50%`, solid to 30%); then heading, intro and form in one column.
 - **Image delivery:** never the original 2.3 MB PNG. Keep one high-quality source in `src/assets/` and let Astro's image pipeline serve AVIF with a WebP fallback at 960px and 1536px (about 44 / 61 KB and 97 / 128 KB at the quality used in the mockup), lazy-loaded, with width and height set.
 - Semantics: a `<section>` with an `<h2>`; a `<form>` with real `<label>`s, `type="email"` for e-mail, required fields marked, and an inline success and error message (no browser alert).
+- Tablet (below 75em): the phone layout, with the photo band on top and the text column centred below it; name and e-mail stay side by side down to 56em.
 - Build: the source is a high-quality WebP of Levi's photo (`src/assets/coffee.webp`, 1536 × 1024); `<Picture>` serves AVIF and WebP at 960 and 1536px. The masks use the `--mask-opaque` token, because only their alpha counts. Until the form handler exists, the browser checks the fields and the note under the button (a `role="status"` region) then says the form is not connected yet; nothing is sent.
 
 ### Footer ("Cropped signature")
@@ -288,6 +290,7 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - **Signature:** "Broeksma" in `--font-display` italic 18.75rem, `--color-accent` at 15%, behind the bottom row and cut off by the bottom edge (bottom about -0.3em), over a low `--color-glow`. Decorative and `aria-hidden`; the bottom row stays above it.
 - **Phone:** no coffee line and no column titles. The page links on one line, and below them the social buttons (left) and the LanguageSwitch (right), together in a liquid-glass card (radius 1.625rem, padding 1.5rem × 1.25rem). Below the card the copyright, then the back-to-top link, centred. The signature at 6.5rem, centred and half cut off by the bottom edge. The footer container must clip (`overflow: hidden`) so the glass card's top margin can't push the signature out of view. 1rem gutter, 3.5rem bottom padding.
 - Semantics: `<footer>` with a labelled `<nav>` for the pages; social links have accessible names and open the profiles; the back-to-top link targets the top of the page.
+- Glow: a radial gradient on the footer's `::before`, centred 2.5rem below the bottom edge, so it fades out before the top edge and leaves no seam.
 - Build: `SiteFooter.astro` is part of `BaseLayout`, so every page has it. The page links come from `navigationLinks()`, the same list as the header, so "cv" and "projecten" appear when those pages exist. The column titles are decorative (`aria-hidden`); the `<nav>` and the social list have their own labels. The footer holds two LanguageSwitches, one per layout, and only one is shown. The back-to-top link points to `#top` on `<body>`. The copyright year is the build year.
 
 ## Accessibility
