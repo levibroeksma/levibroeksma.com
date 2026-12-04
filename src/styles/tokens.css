@@ -1,11 +1,17 @@
 /*
  * Design tokens for levibroeksma.com.
  *
- * Source: the approved "Blended portrait" menu bar and hero, and the
- * "Sticky split" about section and the "Year rows" experience section (all
- * approved 2026-12-03).
+ * Source: the approved homepage design v1 (2026-12-04), which assembles the
+ * menu bar and hero, about, experience, stack, projects, contact, theme
+ * toggle and footer designs approved on 2026-12-03 and 2026-12-04.
  * Documentation: docs/design-system.md. Every colour, font, size, radius and
  * effect used in components comes from here; don't hard-code design values.
+ *
+ * Units: sizes are relative to the visitor's default font size, so the whole
+ * page scales with their browser setting. rem for type, space, sizes, radii,
+ * shadows and blur; em in media and container queries; unitless line
+ * heights; percentages and vw for fluid layout. px only for hairline widths
+ * (1px borders, 2px lines and focus outlines), which stay crisp at any size.
  *
  * Themes: light and dark are equal. The viewer's system setting decides,
  * and `data-theme="light" | "dark"` on <html> overrides it.
@@ -53,7 +59,7 @@
   --weight-medium: 500;
   --weight-semibold: 600;
 
-  /* Spacing: 4px base */
+  /* Spacing: 0.25rem base */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -71,18 +77,18 @@
   --radius-tag: 0.625rem;
   --radius-icon: 0.875rem;
   --radius-sheet: 1.25rem;
-  --radius-pill: 999px;
+  --radius-pill: 999rem;
 
   /* Effects */
-  --blur-glass: 10px;
+  --blur-glass: 0.625rem;
   --border-hairline: 1px;
-  --shadow-accent: 0 8px 30px color-mix(in srgb, var(--color-accent) 45%, transparent);
-  --glow-dot: 0 0 10px var(--color-accent);
+  --shadow-accent: 0 0.5rem 1.875rem color-mix(in srgb, var(--color-accent) 45%, transparent);
+  --glow-dot: 0 0 0.625rem var(--color-accent);
   --shadow-card-active:
-    0 0 0 1px color-mix(in srgb, var(--color-accent) 30%, transparent),
-    0 20px 60px -20px color-mix(in srgb, var(--color-accent) 45%, transparent);
+    0 0 0 var(--border-hairline) color-mix(in srgb, var(--color-accent) 30%, transparent),
+    0 1.25rem 3.75rem -1.25rem color-mix(in srgb, var(--color-accent) 45%, transparent);
   --focus-ring: 2px solid var(--color-accent);
-  --focus-offset: 3px;
+  --focus-offset: 0.1875rem;
 }
 
 :root[data-theme="light"] {

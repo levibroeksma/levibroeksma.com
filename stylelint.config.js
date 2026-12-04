@@ -15,6 +15,20 @@ export default {
     "import-notation": "string",
     "color-no-hex": true,
     "color-named": "never",
+    "unit-disallowed-list": [
+      ["px"],
+      {
+        ignoreProperties: {
+          px: [
+            "/^border(-(top|right|bottom|left|block|inline)(-(start|end))?)?(-width)?$/",
+            "/^outline(-width)?$/",
+            "stroke-width",
+            "/^--border-/",
+            "/^--focus-ring$/",
+          ],
+        },
+      },
+    ],
     "function-disallowed-list": [
       "rgb",
       "rgba",
