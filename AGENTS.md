@@ -30,7 +30,7 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 - Ship as little client-side JavaScript as possible. Forms must work without JavaScript.
 - Design leads the code. Don't build components or add styling, colours, fonts or other design values that aren't in the agreed design system.
 - Use design tokens (`src/styles/tokens.css`) for colour, spacing, type, and similar values. Don't hard-code those values. Style components with scoped `<style>` blocks; no utility framework (see [ADR 0012](docs/decisions/0012-design-system-foundations.md)).
-- Sizes are relative to the visitor's font size: `rem` (and `em` in media queries), never `px` except for hairline border, outline and stroke widths. Stylelint enforces it (see [ADR 0016](docs/decisions/0016-relative-units.md)).
+- Sizes are relative to the visitor's font size: `rem` (and `em` in media queries), never `px` except for hairline border, outline and stroke widths. Stylelint enforces it (see [ADR 0017](docs/decisions/0016-relative-units.md)).
 - Accessibility is required: semantic HTML, WCAG 2.2 AA contrast, visible focus, `prefers-reduced-motion`, and alt text in both languages.
 - Free tier only. Don't introduce paid services or dependencies that need an account without an ADR.
 
@@ -82,7 +82,7 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 - Write branch commits in the same format (`.gitmessage`), small and focused, with a body that explains why.
 - Fill in the PR body from `.github/pull_request_template.md`, and link the issue with `Closes #N`.
 - Write the PR body's **Release notes** section: one to three lines on what the PR changes, for someone reading the changelog. No version bumps, tooling, process or co-author lines. Merging publishes it as the GitHub Release notes under a heading for the title's type, and the `PR title` check fails if it's empty (not needed for Dependabot or `other: no raise`). See [ADR 0015](docs/decisions/0015-release-notes-from-pr.md).
-- Never create tags or GitHub Releases by hand, and never edit `CHANGELOG.md` (frozen at 0.11.2). Change `version` in `package.json` only with `pnpm bump`.
+- Never create tags or GitHub Releases by hand, and never edit `CHANGELOG.md` (it only points to GitHub Releases, ADR 0017). Change `version` in `package.json` only with `pnpm bump`.
 
 ### Version bump: ask before every PR, bump in the PR
 
