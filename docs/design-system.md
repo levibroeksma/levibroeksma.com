@@ -288,6 +288,7 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - **Signature:** "Broeksma" in `--font-display` italic 18.75rem, `--color-accent` at 15%, behind the bottom row and cut off by the bottom edge (bottom about -0.3em), over a low `--color-glow`. Decorative and `aria-hidden`; the bottom row stays above it.
 - **Phone:** no coffee line and no column titles. The page links on one line, and below them the social buttons (left) and the LanguageSwitch (right), together in a liquid-glass card (radius 1.625rem, padding 1.5rem × 1.25rem). Below the card the copyright, then the back-to-top link, centred. The signature at 6.5rem, centred and half cut off by the bottom edge. The footer container must clip (`overflow: hidden`) so the glass card's top margin can't push the signature out of view. 1rem gutter, 3.5rem bottom padding.
 - Semantics: `<footer>` with a labelled `<nav>` for the pages; social links have accessible names and open the profiles; the back-to-top link targets the top of the page.
+- Build: `SiteFooter.astro` is part of `BaseLayout`, so every page has it. The page links come from `navigationLinks()`, the same list as the header, so "cv" and "projecten" appear when those pages exist. The column titles are decorative (`aria-hidden`); the `<nav>` and the social list have their own labels. The footer holds two LanguageSwitches, one per layout, and only one is shown. The back-to-top link points to `#top` on `<body>`. The copyright year is the build year.
 
 ## Accessibility
 

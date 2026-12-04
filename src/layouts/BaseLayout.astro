@@ -1,5 +1,6 @@
 ---
 import { localizedPath, locales, useTranslations } from "@i18n";
+import SiteFooter from "@components/SiteFooter.astro";
 import SiteHeader from "@components/SiteHeader.astro";
 import { applyStoredTheme, themeStorageKey } from "@lib/theme";
 import "@styles/global.css";
@@ -38,7 +39,7 @@ const themeScript = `(${applyStoredTheme.toString()})(${JSON.stringify(themeStor
       </>
     )}
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#content">
       {translate("site.skipToContent")}
     </a>
@@ -46,6 +47,7 @@ const themeScript = `(${applyStoredTheme.toString()})(${JSON.stringify(themeStor
     <main id="content" tabindex="-1">
       <slot />
     </main>
+    <SiteFooter locale={locale} path={path} />
   </body>
 </html>
 

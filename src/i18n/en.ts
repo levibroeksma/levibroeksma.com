@@ -49,6 +49,13 @@ const en: UiStrings = {
   "contact.note": "I usually reply within a few days.",
   "contact.notConnected":
     "The form is not connected yet. Until then, send me a message on LinkedIn.",
+  "footer.coffeeLead": "There is always time for",
+  "footer.coffeeAccent": "coffee",
+  "footer.coffeeTrail": "and an introduction.",
+  "footer.pages": "// pages",
+  "footer.pagesLabel": "Pages",
+  "footer.follow": "// follow me",
+  "footer.backToTop": "Back to top",
   "follow.label": "follow me",
   "home.title": "Levi Broeksma",
   "notFound.title": "Page not found",
