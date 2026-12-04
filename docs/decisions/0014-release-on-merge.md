@@ -13,7 +13,7 @@
 - **The PR body records the choice:** `Version: minor (suggested: patch, chosen by Levi)`, or `other: x.y.z` / `other: no raise`. The `PR title` check fails unless the line names who chose and `package.json` is exactly that bump above `main` (equal for no raise).
 - **Merging releases.** `.github/workflows/release.yml` runs on every push to `main`. If `package.json` has a version without a tag, it creates `vX.Y.Z`, publishes a GitHub Release with the PR's release notes ([ADR 0015](0015-release-notes-from-pr.md)), and will deploy. A merge without a new version (no raise, Dependabot) doesn't release or deploy.
 - **The PR title type no longer decides the version.** It only describes the change. A docs PR can be a minor without being called `feat`.
-- **GitHub Releases are the changelog.** `CHANGELOG.md` is frozen at 0.11.2.
+- **GitHub Releases are the changelog.** `CHANGELOG.md` is frozen at 0.11.2. (Amended by [ADR 0017](0017-release-history-backfill.md): it now only points to GitHub Releases.)
 - **Branches must be up to date** (`strict_required_status_checks_policy` in the ruleset), so the version check always runs against the latest `main`. When another PR merges first, both PRs changed the same `package.json` line, so the second gets a conflict: merge `main` in and run `pnpm bump` again with the same answer.
 - `1.0.0` is still the first production deploy: choose major (or other: 1.0.0) on that PR.
 - The `version-bump` skill, the PR-creation hook (`scripts/pr-guard.mjs`) and the "chosen by" requirement from ADR 0013 stay.
