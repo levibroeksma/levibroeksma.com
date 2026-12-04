@@ -1,0 +1,54 @@
+---
+import { classNames } from "@lib/classNames";
+import type { ButtonProps as Props } from "./types";
+
+const { variant = "solid", href, type = "button", class: className, ...attrs } = Astro.props;
+const classes = classNames("button", `button-${variant}`, className);
+---
+
+{href ? (
+  <a class={classes} href={href} {...attrs}>
+    <slot />
+  </a>
+) : (
+  <button class={classes} type={type} {...attrs}>
+    <slot />
+  </button>
+)}
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0.875rem var(--space-6);
+    border: var(--border-hairline) solid transparent;
+    border-radius: var(--radius-pill);
+    font: inherit;
+    font-size: var(--text-button);
+    font-weight: var(--weight-semibold);
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .button-solid {
+    background: var(--color-accent-fill);
+    color: var(--color-on-accent);
+    box-shadow: var(--shadow-accent);
+  }
+
+  .button-glass {
+    border-color: var(--color-glass-border);
+    background: var(--color-glass);
+    color: var(--color-ink);
+    backdrop-filter: blur(var(--blur-glass));
+  }
+
+  @media (width < 40em) {
+    .button {
+      padding: var(--space-3) 1.125rem;
+    }
+  }
+</style>

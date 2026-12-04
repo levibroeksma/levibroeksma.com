@@ -1,0 +1,49 @@
+---
+import { localizedPath, locales } from "@i18n";
+import type { LanguageSwitchProps as Props } from "./types";
+
+const { locale, path } = Astro.props;
+const names = { nl: "Nederlands", en: "English" } as const;
+---
+
+<p class="language-switch">
+  {locales.map((language, index) => (
+    <>
+      {index > 0 && <span aria-hidden="true"> / </span>}
+      {language === locale ? (
+        <span class="current" lang={language} title={names[language]}>
+          {language}
+        </span>
+      ) : (
+        <a href={localizedPath(language, path)} hreflang={language} lang={language}>
+          {language}
+          <span class="visually-hidden">{names[language]}</span>
+        </a>
+      )}
+    </>
+  ))}
+</p>
+
+<style>
+  .language-switch {
+    margin: 0;
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+  }
+
+  .current {
+    color: var(--color-ink);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--color-ink);
+  }
+</style>

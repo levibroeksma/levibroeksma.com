@@ -1,5 +1,7 @@
 ---
 import { localizedPath, locales, useTranslations } from "@i18n";
+import SiteHeader from "@components/SiteHeader.astro";
+import { applyStoredTheme, themeStorageKey } from "@lib/theme";
 import "@styles/global.css";
 import type { BaseLayoutProps as Props } from "./types";
 
@@ -9,6 +11,7 @@ const site = Astro.site ?? new URL("https://levibroeksma.com");
 const siteName = translate("site.name");
 const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
 const canonical = new URL(localizedPath(locale, path), site);
+const themeScript = `(${applyStoredTheme.toString()})(${JSON.stringify(themeStorageKey)});`;
 ---
 
 <!doctype html>
@@ -16,6 +19,7 @@ const canonical = new URL(localizedPath(locale, path), site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline set:html={themeScript} />
     <title>{fullTitle}</title>
     <meta name="description" content={description ?? translate("site.description")} />
     {noindex ? (
@@ -38,6 +42,7 @@ const canonical = new URL(localizedPath(locale, path), site);
     <a class="skip-link" href="#content">
       {translate("site.skipToContent")}
     </a>
+    <SiteHeader locale={locale} path={path} />
     <main id="content" tabindex="-1">
       <slot />
     </main>

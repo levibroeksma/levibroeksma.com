@@ -139,7 +139,7 @@ See [ADR 0009](decisions/0009-git-workflow.md), [ADR 0010](decisions/0010-ci-and
 │   ├── i18n/              # UI strings per locale
 │   ├── components/        # Built from docs/design-system.md
 │   ├── layouts/
-│   ├── lib/               # Small helpers, such as years of experience
+│   ├── lib/               # Small helpers, such as years of experience and the theme
 │   ├── pages/
 │   │   ├── index.astro    # `/` fallback redirect (the Worker handles `/` in production)
 │   │   ├── 404.astro
