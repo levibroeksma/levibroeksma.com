@@ -189,3 +189,13 @@ export interface ProjectsSectionProps {
 export interface ContactSectionProps {
   locale: Locale;
 }
+
+/**
+ * Props of the SiteFooter component.
+ * @property locale - Language of the page.
+ * @property path - Page path without the locale prefix, such as `/`.
+ */
+export interface SiteFooterProps {
+  locale: Locale;
+  path: string;
+}

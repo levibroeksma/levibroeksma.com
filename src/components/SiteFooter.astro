@@ -1,0 +1,318 @@
+---
+import { getEntry } from "astro:content";
+import { useTranslations } from "@i18n";
+import { navigationLinks } from "@lib/navigation";
+import Icon from "./Icon.astro";
+import LanguageSwitch from "./LanguageSwitch.astro";
+import type { SiteFooterProps as Props } from "./types";
+
+const { locale, path } = Astro.props;
+const translate = useTranslations(locale);
+const profile = await getEntry("profile", locale);
+if (!profile) throw new Error(`Missing profile content for ${locale}`);
+const { name, links } = profile.data;
+const pages = navigationLinks(locale, path);
+const socials = [
+  { name: "LinkedIn", icon: "linkedin", href: links.linkedin },
+  { name: "GitHub", icon: "github", href: links.github },
+] as const;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <span class="glow" aria-hidden="true"></span>
+  <div class="inner">
+    <span class="hairline" aria-hidden="true"></span>
+    <div class="top">
+      <p class="coffee">
+        {translate("footer.coffeeLead")}
+        <br />
+        <i class="accent">{translate("footer.coffeeAccent")}</i> {translate("footer.coffeeTrail")}
+      </p>
+      <div class="column">
+        <p class="title" aria-hidden="true">
+          {translate("footer.pages")}
+        </p>
+        <nav aria-label={translate("footer.pagesLabel")}>
+          <ul class="pages">
+            {pages.map((page) => (
+              <li>
+                <a href={page.href} aria-current={page.current ? "page" : undefined}>
+                  {page.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+      <div class="column column-social">
+        <p class="title" aria-hidden="true">
+          {translate("footer.follow")}
+        </p>
+        <ul class="socials" aria-label={translate("menu.social")}>
+          {socials.map((social) => (
+            <li>
+              <a class="social" href={social.href} aria-label={social.name}>
+                <Icon name={social.icon} />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="language-phone">
+          <LanguageSwitch locale={locale} path={path} />
+        </div>
+      </div>
+    </div>
+    <div class="bottom">
+      <p class="copyright">
+        © {year} {name}
+      </p>
+      <div class="bottom-end">
+        <div class="language-desktop">
+          <LanguageSwitch locale={locale} path={path} />
+        </div>
+        <a class="back-to-top" href="#top">
+          {translate("footer.backToTop")}
+          <Icon name="arrow-up" />
+        </a>
+      </div>
+    </div>
+  </div>
+  <p class="signature" aria-hidden="true">
+    Broeksma
+  </p>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+    padding: 0 var(--gutter) 3.5rem;
+  }
+
+  .glow {
+    position: absolute;
+    inset-block-end: -16.25rem;
+    inset-inline-start: 50%;
+    inline-size: 68.75rem;
+    block-size: 37.5rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--color-accent) 22%, transparent),
+      transparent
+    );
+    pointer-events: none;
+    translate: -50% 0;
+  }
+
+  .inner {
+    position: relative;
+    z-index: 1;
+    max-inline-size: var(--content-max);
+    margin-inline: auto;
+  }
+
+  .hairline {
+    position: absolute;
+    inset-block-start: 2.75rem;
+    inset-inline: 0;
+    block-size: var(--border-hairline);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-glass-border) 12%,
+      var(--color-glass-border) 88%,
+      transparent
+    );
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) auto auto;
+    gap: 4.5rem;
+    align-items: start;
+    padding-block-start: 4.5rem;
+  }
+
+  .coffee {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-title);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .accent {
+    color: var(--color-accent);
+  }
+
+  .title {
+    margin: 0 0 0.875rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+  }
+
+  .pages,
+  .socials {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pages {
+    flex-direction: column;
+    gap: 0.625rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-md);
+    font-weight: var(--weight-medium);
+  }
+
+  .pages a {
+    color: var(--color-ink-muted);
+    text-decoration: none;
+  }
+
+  .pages a[aria-current="page"] {
+    color: var(--color-ink);
+  }
+
+  .socials {
+    gap: 0.625rem;
+  }
+
+  .social {
+    display: grid;
+    place-items: center;
+    inline-size: 2.625rem;
+    block-size: 2.625rem;
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: 50%;
+    background: var(--color-glass);
+    color: var(--color-ink);
+    backdrop-filter: blur(var(--blur-glass));
+  }
+
+  .social :global(.icon) {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+  }
+
+  .language-phone {
+    display: none;
+  }
+
+  .bottom,
+  .bottom-end {
+    display: flex;
+    gap: 1.375rem;
+    align-items: center;
+  }
+
+  .bottom {
+    justify-content: space-between;
+    margin-block-start: var(--space-5);
+  }
+
+  .copyright {
+    margin: 0;
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+  }
+
+  .back-to-top {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .back-to-top :global(.icon) {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  .signature {
+    position: absolute;
+    inset-block-end: -0.3em;
+    inset-inline-start: 3.125rem;
+    margin: 0;
+    color: color-mix(in srgb, var(--color-accent) 15%, transparent);
+    font-family: var(--font-display);
+    font-size: 18.75rem;
+    font-style: italic;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  @media (width < 56em) {
+    .site-footer {
+      padding: 0 var(--space-4) 3.5rem;
+    }
+
+    .glow {
+      inline-size: 37.5rem;
+      block-size: 26.25rem;
+      inset-block-end: -12.5rem;
+    }
+
+    .hairline,
+    .coffee,
+    .title,
+    .language-desktop {
+      display: none;
+    }
+
+    .top {
+      grid-template-columns: 1fr;
+      gap: 1.375rem;
+      margin-block-start: var(--space-10);
+      padding: var(--space-6) var(--space-5);
+      border: var(--border-hairline) solid var(--color-glass-border);
+      border-radius: var(--radius-card-glass);
+      background: var(--color-glass);
+      backdrop-filter: blur(1rem);
+    }
+
+    .pages {
+      flex-flow: row wrap;
+      gap: 0.625rem var(--space-5);
+    }
+
+    .column-social {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .language-phone {
+      display: block;
+    }
+
+    .bottom {
+      flex-direction: column;
+      gap: 0.875rem;
+      margin-block-start: 1.375rem;
+    }
+
+    .signature {
+      inset-inline-start: 50%;
+      font-size: 6.5rem;
+      translate: -50% 0;
+    }
+  }
+</style>

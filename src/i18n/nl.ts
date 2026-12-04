@@ -51,6 +51,13 @@ const nl = {
   "contact.note": "Ik reageer meestal binnen een paar dagen.",
   "contact.notConnected":
     "Het formulier is nog niet aangesloten. Stuur me zolang een bericht via LinkedIn.",
+  "footer.coffeeLead": "Er is altijd tijd voor",
+  "footer.coffeeAccent": "koffie",
+  "footer.coffeeTrail": "en een kennismaking.",
+  "footer.pages": "// pagina's",
+  "footer.pagesLabel": "Pagina's",
+  "footer.follow": "// volg mij",
+  "footer.backToTop": "Terug naar boven",
   "follow.label": "volg mij",
   "home.title": "Levi Broeksma",
   "notFound.title": "Pagina niet gevonden",
