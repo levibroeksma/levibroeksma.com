@@ -5,7 +5,7 @@ import {
   headingFor,
   releaseNotesSection,
   summaryOf,
-} from "../../scripts/release-notes.mjs";
+} from "@scripts/release-notes.mjs";
 
 const body = [
   "<!-- claude-projects-attribution: {} -->",

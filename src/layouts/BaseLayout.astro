@@ -1,25 +1,12 @@
 ---
-import { localizedPath, locales, useTranslations, type Locale } from "../i18n";
-import "../styles/global.css";
-
-// Document shell: language, metadata, hreflang and the global design tokens.
-// Visual structure (header, menu, footer) comes from components.
-
-interface Props {
-  locale: Locale;
-  /** Page title. The site name is appended unless it is the same. */
-  title: string;
-  description?: string;
-  /** Page path without the locale prefix, such as `/` or `/cv/`. */
-  path: string;
-  /** Leave out canonical and hreflang links, for pages such as the 404. */
-  noindex?: boolean;
-}
+import { localizedPath, locales, useTranslations } from "@i18n";
+import "@styles/global.css";
+import type { BaseLayoutProps as Props } from "./types";
 
 const { locale, title, description, path, noindex = false } = Astro.props;
-const t = useTranslations(locale);
+const translate = useTranslations(locale);
 const site = Astro.site ?? new URL("https://levibroeksma.com");
-const siteName = t("site.name");
+const siteName = translate("site.name");
 const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
 const canonical = new URL(localizedPath(locale, path), site);
 ---
@@ -30,7 +17,7 @@ const canonical = new URL(localizedPath(locale, path), site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description ?? t("site.description")} />
+    <meta name="description" content={description ?? translate("site.description")} />
     {noindex ? (
       <meta name="robots" content="noindex" />
     ) : (
@@ -48,8 +35,37 @@ const canonical = new URL(localizedPath(locale, path), site);
     )}
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">
+      {translate("site.skipToContent")}
+    </a>
+    <main id="content" tabindex="-1">
       <slot />
     </main>
   </body>
 </html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    inset-block-start: var(--space-4);
+    inset-inline-start: var(--space-4);
+    z-index: 100;
+    padding: var(--space-3) var(--space-6);
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: var(--text-button);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

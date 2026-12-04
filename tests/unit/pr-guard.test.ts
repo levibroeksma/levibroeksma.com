@@ -2,7 +2,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { createsPullRequest, guard } from "../../scripts/pr-guard.mjs";
+import { createsPullRequest, guard } from "@scripts/pr-guard.mjs";
 
 const chosen = "Version: patch (suggested: patch, chosen by Levi)";
 

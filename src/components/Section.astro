@@ -1,0 +1,25 @@
+---
+import { classNames } from "@lib/classNames";
+import type { SectionProps as Props } from "./types";
+
+const { class: className, ...attrs } = Astro.props;
+---
+
+<section class={classNames("section", className)} {...attrs}>
+  <div class="section-inner">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    position: relative;
+    padding-inline: var(--gutter);
+    padding-block-end: var(--section-gap);
+  }
+
+  .section-inner {
+    max-inline-size: var(--content-max);
+    margin-inline: auto;
+  }
+</style>

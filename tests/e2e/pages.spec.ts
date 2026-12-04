@@ -21,6 +21,15 @@ for (const { locale, path } of pages) {
       await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute("href", `${site}/`);
     });
 
+    test("starts with a skip link to the content", async ({ page }) => {
+      await page.goto(path);
+      await page.keyboard.press("Tab");
+      const skip = page.locator(".skip-link");
+      await expect(skip).toBeFocused();
+      await expect(skip).toHaveAttribute("href", "#content");
+      await expect(page.locator("main#content")).toHaveCount(1);
+    });
+
     test("has no detectable accessibility violations", async ({ page }) => {
       await page.goto(path);
       const results = await new AxeBuilder({ page })

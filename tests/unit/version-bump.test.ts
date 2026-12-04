@@ -5,7 +5,7 @@ import {
   nextVersions,
   suggestBump,
   targetVersion,
-} from "../../scripts/version-bump.mjs";
+} from "@scripts/version-bump.mjs";
 
 describe("suggestBump", () => {
   it("suggests major for breaking commits or removed pages", () => {

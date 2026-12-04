@@ -1,0 +1,22 @@
+[
+  {
+    "id": "nl",
+    "name": "Levi Broeksma",
+    "role": "full stack engineer",
+    "careerStartYear": 2018,
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/levibroeksma/",
+      "github": "https://github.com/levibroeksma"
+    }
+  },
+  {
+    "id": "en",
+    "name": "Levi Broeksma",
+    "role": "full stack engineer",
+    "careerStartYear": 2018,
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/levibroeksma/",
+      "github": "https://github.com/levibroeksma"
+    }
+  }
+]
