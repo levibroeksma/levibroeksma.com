@@ -56,6 +56,12 @@ jobs:
           export HEAD_VERSION=$(node -p "require('./package.json').version")
           node scripts/version-bump.mjs check
 
+      - name: Check the release notes
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BRANCH: ${{ github.head_ref }}
+        run: node scripts/release-notes.mjs check
+
   branch-name:
     name: Branch name
     runs-on: ubuntu-latest

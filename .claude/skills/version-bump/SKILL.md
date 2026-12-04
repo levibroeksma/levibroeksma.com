@@ -28,7 +28,8 @@ Every PR raises the version in its own `package.json`, and merging it into `main
      Version: <major|minor|patch|other: x.y.z|other: no raise> (suggested: <suggestion>, chosen by <person's name>)
      ```
 
-6. Open the PR. If the hook blocks it, you skipped a step: go back to step 2.
+6. Fill in the `## Release notes` section of the body (one to three lines on what the PR changes, no version bump or tooling; [ADR 0015](../../../docs/decisions/0015-release-notes-from-pr.md)). The `PR title` check fails without it.
+7. Open the PR. If the hook blocks it, you skipped a step: go back to step 2.
 
 ## When main moves
 
