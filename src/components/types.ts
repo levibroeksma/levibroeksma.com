@@ -165,3 +165,11 @@ export interface AboutSectionProps {
 export interface ExperienceSectionProps {
   locale: Locale;
 }
+
+/**
+ * Props of the StackSection component.
+ * @property locale - Language of the page.
+ */
+export interface StackSectionProps {
+  locale: Locale;
+}

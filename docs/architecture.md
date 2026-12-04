@@ -135,7 +135,7 @@ See [ADR 0009](decisions/0009-git-workflow.md), [ADR 0010](decisions/0010-ci-and
 ├── docs/                  # Goals, architecture, design system, decisions
 ├── src/
 │   ├── assets/            # Images optimised at build time, such as the portrait
-│   ├── content/           # Content collections (profile, about, cv, projects)
+│   ├── content/           # Content collections (profile, about, cv, stack, projects)
 │   ├── content.config.ts  # Collection schemas
 │   ├── i18n/              # UI strings per locale
 │   ├── components/        # Built from docs/design-system.md

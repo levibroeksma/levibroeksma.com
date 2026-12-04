@@ -252,6 +252,7 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - **Phone:** heading, intro and the key in two columns first, then the orbit at full width with 1:2 oval rings (rings at 18%, 28%, 37% and 46%); tags 0.625rem.
 - No skill levels or bars. Content: the groups and their tools per language, from content, not the component.
 - Semantics: a `<section>` with an `<h2>`; the orbit is a list of groups (visually hidden `<h3>` per group, in key order) each with a list of tools.
+- Build: `orbitPoints()` places the tags from the ring radius and a start angle per ring (desktop 74.8°, 36.1°, 19.3° and −64.3°, measured from the mockup; phone 68°, 42°, 22.5° and −64.3°). The phone frontend ring turns 22.5° instead of the mockup's 23°, because at 23° two pairs of tags touched. An e2e test checks that no tags overlap at 1280 and 390px. The heading, intro and groups come from the `stack` collection; the intro names no number of tools, so it cannot go stale.
 
 ### ProjectsSection ("Carousel")
 

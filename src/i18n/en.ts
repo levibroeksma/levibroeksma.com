@@ -26,6 +26,8 @@ const en: UiStrings = {
   "experience.headingAccent": "network management",
   "experience.intro": "From design to full stack. The full overview is in my CV.",
   "experience.now": "now",
+  "stack.kicker": "// stack",
+  "stack.core": "full",
   "follow.label": "follow me",
   "home.title": "Levi Broeksma",
   "notFound.title": "Page not found",
