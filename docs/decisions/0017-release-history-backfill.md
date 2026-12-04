@@ -36,6 +36,7 @@ The versioning rules changed three times in two days ([ADR 0008](0008-versioning
 | 0.2.12  | #24 | v0.11.8            |
 | 0.2.13  | #25 | v0.11.9            |
 | 0.2.14  | #26 | v0.11.10           |
+| 0.2.15  | #27 | v0.11.11           |
 
 ## Consequences
 
@@ -47,5 +48,5 @@ The versioning rules changed three times in two days ([ADR 0008](0008-versioning
 
 ## Alternatives considered
 
-- **Keep the 0.11.x tags and add notes:** the numbering would stay wrong, and 0.11.10 would stay above any corrected version.
+- **Keep the 0.11.x tags and add notes:** the numbering would stay wrong, and 0.11.11 would stay above any corrected version.
 - **Start counting at #4, the first PR with a version:** gives the same 0.2.15, with three fewer releases. Rejected because every merged PR should have one.
