@@ -1,7 +1,9 @@
 ---
 import { Picture } from "astro:assets";
+import { getEntry } from "astro:content";
 import { useTranslations } from "@i18n";
 import coffee from "@assets/coffee.webp";
+import { newTabAttributes } from "@lib/externalLinks";
 import AccentText from "./AccentText.astro";
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
@@ -9,6 +11,9 @@ import type { ContactSectionProps as Props } from "./types";
 
 const { locale } = Astro.props;
 const translate = useTranslations(locale);
+const profile = await getEntry("profile", locale);
+if (!profile) throw new Error(`Missing profile content for ${locale}`);
+const { links } = profile.data;
 ---
 
 <section id="contact" class="contact" aria-labelledby="contact-heading">
@@ -57,9 +62,16 @@ const translate = useTranslations(locale);
           {translate("contact.submit")}
           <Icon name="coffee-cup" />
         </Button>
-        <p class="note" role="status" data-form-status={translate("contact.notConnected")}>
+        <p class="note" role="status" data-form-status>
           {translate("contact.note")}
         </p>
+        <template data-form-status-message>
+          {translate("contact.notConnectedLead")}{" "}
+          <a href={links.linkedin} {...newTabAttributes}>
+            LinkedIn<span class="visually-hidden"> ({translate("link.newTab")})</span>
+          </a>
+          {translate("contact.notConnectedTrail")}
+        </template>
       </form>
     </div>
   </div>
@@ -215,6 +227,11 @@ const translate = useTranslations(locale);
     margin: var(--space-1) 0 0;
     color: var(--color-ink-muted);
     font-size: 0.875rem;
+  }
+
+  .note a {
+    color: var(--color-accent);
+    text-underline-offset: 0.2em;
   }
 
   @media (width < 75em) {

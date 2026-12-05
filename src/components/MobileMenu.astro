@@ -1,5 +1,6 @@
 ---
 import { localizedPath, useTranslations } from "@i18n";
+import { newTabAttributes, socialLinks } from "@lib/externalLinks";
 import LanguageSwitch from "./LanguageSwitch.astro";
 import PillButton from "./PillButton.astro";
 import ThemeToggle from "./ThemeToggle.astro";
@@ -7,10 +8,7 @@ import type { MobileMenuProps as Props } from "./types";
 
 const { id, locale, path, links, social } = Astro.props;
 const translate = useTranslations(locale);
-const socialLinks = [
-  { label: "linkedin", href: social.linkedin },
-  { label: "github", href: social.github },
-];
+const profiles = socialLinks(social);
 ---
 
 <dialog id={id} class="mobile-menu" aria-label={translate("menu.label")} data-mobile-menu>
@@ -39,11 +37,12 @@ const socialLinks = [
       <ThemeToggle locale={locale} name="theme-menu" size="sm" />
     </div>
     <ul class="social" aria-label={translate("menu.social")}>
-      {socialLinks.map((link) => (
+      {profiles.map((profile) => (
         <li>
-          <a href={link.href}>
-            {link.label}
+          <a href={profile.href} {...newTabAttributes}>
+            {profile.name.toLowerCase()}
             <span aria-hidden="true"> ↗</span>
+            <span class="visually-hidden"> ({translate("link.newTab")})</span>
           </a>
         </li>
       ))}

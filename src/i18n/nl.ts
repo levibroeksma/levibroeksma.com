@@ -49,8 +49,9 @@ const nl = {
   "contact.message": "bericht",
   "contact.submit": "Plan een koffie",
   "contact.note": "Ik reageer meestal binnen een paar dagen.",
-  "contact.notConnected":
-    "Het formulier is nog niet aangesloten. Stuur me zolang een bericht via LinkedIn.",
+  "contact.notConnectedLead":
+    "Het formulier is nog niet aangesloten. Stuur me zolang een bericht via",
+  "contact.notConnectedTrail": ".",
   "footer.coffeeLead": "Er is altijd tijd voor",
   "footer.coffeeAccent": "koffie",
   "footer.coffeeTrail": "en een kennismaking.",
@@ -59,6 +60,7 @@ const nl = {
   "footer.follow": "// volg mij",
   "footer.backToTop": "Terug naar boven",
   "follow.label": "volg mij",
+  "link.newTab": "opent in een nieuw tabblad",
   "home.title": "Levi Broeksma",
   "notFound.title": "Pagina niet gevonden",
   "notFound.body": "Deze pagina bestaat niet (meer).",

@@ -1,14 +1,12 @@
 ---
 import { useTranslations } from "@i18n";
+import { newTabAttributes, socialLinks } from "@lib/externalLinks";
 import Icon from "./Icon.astro";
 import type { FollowRailProps as Props } from "./types";
 
 const { locale, links } = Astro.props;
 const translate = useTranslations(locale);
-const buttons = [
-  { name: "LinkedIn", icon: "linkedin", href: links.linkedin },
-  { name: "GitHub", icon: "github", href: links.github },
-] as const;
+const buttons = socialLinks(links);
 ---
 
 <div class="follow-rail">
@@ -19,7 +17,12 @@ const buttons = [
   <ul aria-label={translate("menu.social")}>
     {buttons.map((button) => (
       <li>
-        <a class="button" href={button.href} aria-label={button.name}>
+        <a
+          class="button"
+          href={button.href}
+          aria-label={`${button.name} (${translate("link.newTab")})`}
+          {...newTabAttributes}
+        >
           <Icon name={button.icon} />
         </a>
       </li>
