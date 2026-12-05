@@ -28,6 +28,23 @@ export function carouselState(
 }
 
 /**
+ * Calculates where the rail must scroll to show the previous or next card.
+ * The result is always a card position inside the scroll range, also when a smooth scroll is still busy.
+ */
+export function carouselTarget(
+  scrollLeft: number,
+  scrollWidth: number,
+  clientWidth: number,
+  step: number,
+  direction: -1 | 1,
+): number {
+  const range = Math.max(scrollWidth - clientWidth, 0);
+  if (step <= 0) return Math.min(Math.max(scrollLeft, 0), range);
+  const card = Math.round(Math.min(scrollLeft, range) / step);
+  return Math.min(Math.max((card + direction) * step, 0), range);
+}
+
+/**
  * Connects the previous and next buttons, the arrow keys and the progress line to the rail.
  * Without this script the rail still scrolls and the controls stay hidden.
  */
@@ -45,13 +62,16 @@ export function initCarousel(root: HTMLElement): void {
     const gap = Number.parseFloat(getComputedStyle(rail).columnGap) || 0;
     return card instanceof HTMLElement ? card.offsetWidth + gap : rail.clientWidth;
   };
-  const move = (direction: number) => {
-    rail.scrollBy({
-      left: direction * cardStep(),
-      behavior: reducedMotion.matches ? "auto" : "smooth",
-    });
+  let pending: number | undefined;
+  const move = (direction: -1 | 1) => {
+    const from = pending ?? rail.scrollLeft;
+    const state = carouselState(from, rail.scrollWidth, rail.clientWidth);
+    if (direction < 0 ? state.atStart : state.atEnd) return;
+    pending = carouselTarget(from, rail.scrollWidth, rail.clientWidth, cardStep(), direction);
+    rail.scrollTo({ left: pending, behavior: reducedMotion.matches ? "auto" : "smooth" });
   };
   const update = () => {
+    if (pending !== undefined && Math.abs(rail.scrollLeft - pending) <= 1) pending = undefined;
     const state = carouselState(rail.scrollLeft, rail.scrollWidth, rail.clientWidth);
     previous.setAttribute("aria-disabled", String(state.atStart));
     next.setAttribute("aria-disabled", String(state.atEnd));
@@ -66,6 +86,12 @@ export function initCarousel(root: HTMLElement): void {
     event.preventDefault();
     move(event.key === "ArrowLeft" ? -1 : 1);
   });
+  const release = () => {
+    pending = undefined;
+  };
+  rail.addEventListener("pointerdown", release, { passive: true });
+  rail.addEventListener("wheel", release, { passive: true });
+  rail.addEventListener("scrollend", release);
   rail.addEventListener("scroll", update, { passive: true });
   new ResizeObserver(update).observe(rail);
   controls.hidden = false;
