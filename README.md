@@ -4,7 +4,7 @@ Personal website and portfolio of Levi Broeksma, a full stack engineer. It's an 
 
 ## Status
 
-Base setup. The Astro project, i18n routing and CI checks are in place. The design system foundations (tokens and fonts, see [docs/design-system.md](docs/design-system.md)) are in place; components are built from it next.
+The homepage is built in both languages. Until launch it runs on a private preview address; the CV page, project pages and the contact form handler come next.
 
 ## Stack
 
@@ -49,5 +49,18 @@ git config commit.template .gitmessage
 - PR titles follow [Conventional Commits](https://www.conventionalcommits.org). PRs are squash-merged, so the title becomes the commit on `main`.
 - Every PR raises the version in its own `package.json`. Before opening a PR, run `pnpm bump:suggest`, choose major, minor, patch or other, then run `pnpm bump <choice>` and commit it.
 - Merging a PR into `main` tags the new version, publishes a GitHub Release and deploys the site. Release notes are on GitHub Releases.
+- Until launch, the site runs only on its private `workers.dev` address, and each PR gets its own preview link ([ADR 0018](docs/decisions/0018-private-preview-before-launch.md)).
+
+## Deployment setup
+
+Once, before the first deploy:
+
+1. In Cloudflare, create an API token from the **Edit Cloudflare Workers** template.
+2. Add it to the GitHub repository as the secret `CLOUDFLARE_API_TOKEN`, and your account ID as `CLOUDFLARE_ACCOUNT_ID`.
+3. In **Workers & Pages**, create a Hello World Worker named `levibroeksma` (the name in `wrangler.jsonc`). It only reserves the name; the first deploy replaces it.
+4. Turn on **Protect with Cloudflare Access** for that Worker, scope **All traffic**, with an Allow policy for your email (rule **Emails**, or **Email domain** with only the domain). Other Workers on the account are not affected.
+5. In Cloudflare One, add the **One-time PIN** login method (Settings → Authentication), so you can sign in with a code sent by email.
+
+To run the Worker locally against the built site: `pnpm build && pnpm exec wrangler dev`.
 
 See [ADR 0009](docs/decisions/0009-git-workflow.md), [ADR 0010](docs/decisions/0010-ci-and-automation.md) and [ADR 0014](docs/decisions/0014-release-on-merge.md).

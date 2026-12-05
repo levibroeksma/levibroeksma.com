@@ -1,6 +1,6 @@
 {
   "name": "levibroeksma.com",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "private": true,
   "description": "Levi Broeksma's portfolio and online CV",
   "type": "module",
@@ -27,7 +27,8 @@
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild",
-      "sharp"
+      "sharp",
+      "workerd"
     ]
   },
   "dependencies": {
@@ -54,6 +55,7 @@
     "stylelint-config-standard": "41.1.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "wrangler": "4.171.0"
   }
 }
