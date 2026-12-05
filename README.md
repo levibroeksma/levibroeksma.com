@@ -57,7 +57,9 @@ Once, before the first deploy:
 
 1. In Cloudflare, create an API token from the **Edit Cloudflare Workers** template.
 2. Add it to the GitHub repository as the secret `CLOUDFLARE_API_TOKEN`, and your account ID as `CLOUDFLARE_ACCOUNT_ID`.
-3. In **Workers & Pages**, turn on **Protect all Workers** with Cloudflare Access (Zero Trust, free plan), and allow your own email address.
+3. In **Workers & Pages**, create a Hello World Worker named `levibroeksma` (the name in `wrangler.jsonc`). It only reserves the name; the first deploy replaces it.
+4. Turn on **Protect with Cloudflare Access** for that Worker, scope **All traffic**, with an Allow policy for your email (rule **Emails**, or **Email domain** with only the domain). Other Workers on the account are not affected.
+5. In Cloudflare One, add the **One-time PIN** login method (Settings → Authentication), so you can sign in with a code sent by email.
 
 To run the Worker locally against the built site: `pnpm build && pnpm exec wrangler dev`.
 
