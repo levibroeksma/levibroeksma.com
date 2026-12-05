@@ -42,11 +42,41 @@ test.describe("projects section", () => {
       await page.keyboard.press("ArrowLeft");
       await expect.poll(scrollLeft).toBe(0);
 
+      await previous.dispatchEvent("click");
+      await expect.poll(scrollLeft).toBe(0);
+
       await rail.evaluate((element) => element.scrollTo({ left: element.scrollWidth }));
       await expect(next).toHaveAttribute("aria-disabled", "true");
+      const end = await scrollLeft();
+      await next.dispatchEvent("click");
+      await next.dispatchEvent("click");
+      await expect.poll(scrollLeft).toBe(end);
 
       const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       expect(scrollWidth).toBe(viewport.width);
     });
   }
+
+  test("rapid taps on the buttons stop at the first and the last card", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/nl/");
+    const rail = page.locator("#projects .rail");
+    const previous = page.getByRole("button", { name: "Vorig project" });
+    const next = page.getByRole("button", { name: "Volgend project" });
+    const range = await rail.evaluate((element) => element.scrollWidth - element.clientWidth);
+    const scrollLeft = () => rail.evaluate((element) => element.scrollLeft);
+
+    for (let index = 0; index < 8; index++) await next.dispatchEvent("click");
+    await expect.poll(scrollLeft).toBeCloseTo(range, 0);
+    await expect(next).toHaveAttribute("aria-disabled", "true");
+
+    for (let index = 0; index < 8; index++) await previous.dispatchEvent("click");
+    await expect.poll(scrollLeft).toBe(0);
+    await expect(previous).toHaveAttribute("aria-disabled", "true");
+  });
+
+  test("a double tap does not zoom the page", async ({ page }) => {
+    await page.goto("/nl/");
+    await expect(page.locator("html")).toHaveCSS("touch-action", "manipulation");
+  });
 });

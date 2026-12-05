@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { carouselState } from "@lib/carousel";
+import { carouselState, carouselTarget } from "@lib/carousel";
 
 describe("carouselState", () => {
   it("is at the start before scrolling", () => {
@@ -31,5 +31,31 @@ describe("carouselState", () => {
       atStart: true,
       atEnd: true,
     });
+  });
+});
+
+describe("carouselTarget", () => {
+  it("moves one card on", () => {
+    expect(carouselTarget(0, 1262, 370, 314, 1)).toBe(314);
+  });
+
+  it("stops at the end of the range", () => {
+    expect(carouselTarget(628, 1262, 370, 314, 1)).toBe(892);
+    expect(carouselTarget(892, 1262, 370, 314, 1)).toBe(892);
+  });
+
+  it("stops at the start of the range", () => {
+    expect(carouselTarget(314, 1262, 370, 314, -1)).toBe(0);
+    expect(carouselTarget(0, 1262, 370, 314, -1)).toBe(0);
+  });
+
+  it("snaps to a card when a scroll is still busy", () => {
+    expect(carouselTarget(400, 1262, 370, 314, 1)).toBe(628);
+    expect(carouselTarget(892, 1262, 370, 314, -1)).toBe(628);
+  });
+
+  it("stays inside the range when the rail reports a position past the end", () => {
+    expect(carouselTarget(1200, 1262, 370, 314, 1)).toBe(892);
+    expect(carouselTarget(-80, 1262, 370, 314, -1)).toBe(0);
   });
 });
