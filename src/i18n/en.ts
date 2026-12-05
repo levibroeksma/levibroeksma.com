@@ -57,6 +57,7 @@ const en: UiStrings = {
   "footer.follow": "// follow me",
   "footer.backToTop": "Back to top",
   "follow.label": "follow me",
+  "link.newTab": "opens in a new tab",
   "home.title": "Levi Broeksma",
   "notFound.title": "Page not found",
   "notFound.body": "This page doesn't exist (anymore).",

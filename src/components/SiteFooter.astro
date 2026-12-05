@@ -1,6 +1,7 @@
 ---
 import { getEntry } from "astro:content";
 import { useTranslations } from "@i18n";
+import { newTabAttributes, socialLinks } from "@lib/externalLinks";
 import { navigationLinks } from "@lib/navigation";
 import Icon from "./Icon.astro";
 import LanguageSwitch from "./LanguageSwitch.astro";
@@ -12,10 +13,7 @@ const profile = await getEntry("profile", locale);
 if (!profile) throw new Error(`Missing profile content for ${locale}`);
 const { name, links } = profile.data;
 const pages = navigationLinks(locale, path);
-const socials = [
-  { name: "LinkedIn", icon: "linkedin", href: links.linkedin },
-  { name: "GitHub", icon: "github", href: links.github },
-] as const;
+const socials = socialLinks(links);
 const year = new Date().getFullYear();
 ---
 
@@ -51,7 +49,12 @@ const year = new Date().getFullYear();
         <ul class="socials" aria-label={translate("menu.social")}>
           {socials.map((social) => (
             <li>
-              <a class="social" href={social.href} aria-label={social.name}>
+              <a
+                class="social"
+                href={social.href}
+                aria-label={`${social.name} (${translate("link.newTab")})`}
+                {...newTabAttributes}
+              >
                 <Icon name={social.icon} />
               </a>
             </li>

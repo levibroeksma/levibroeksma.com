@@ -1,5 +1,6 @@
 import type { HTMLAttributes } from "astro/types";
 import type { Locale } from "@i18n";
+import type { ProfileLinks } from "@lib/externalLinks";
 import type { NavigationLink } from "@lib/navigation";
 import type { IconName } from "./icons";
 
@@ -70,7 +71,7 @@ export interface MobileMenuProps {
   locale: Locale;
   path: string;
   links: NavigationLink[];
-  social: { linkedin: string; github: string };
+  social: ProfileLinks;
 }
 
 /** Props of the PillButton component: the small glass mono pill that opens and closes the menu. */
@@ -109,7 +110,7 @@ export interface StackTagProps {
  */
 export interface FollowRailProps {
   locale: Locale;
-  links: { linkedin: string; github: string };
+  links: ProfileLinks;
 }
 
 /**

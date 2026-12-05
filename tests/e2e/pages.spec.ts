@@ -30,6 +30,16 @@ for (const { locale, path } of pages) {
       await expect(page.locator("main#content")).toHaveCount(1);
     });
 
+    test("opens links to other sites in a new tab", async ({ page }) => {
+      await page.goto(path);
+      const externalLinks = page.locator('a[href^="http"]');
+      expect(await externalLinks.count()).toBeGreaterThan(0);
+      for (const link of await externalLinks.all()) {
+        await expect(link).toHaveAttribute("target", "_blank");
+        await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      }
+    });
+
     test("has no detectable accessibility violations", async ({ page }) => {
       await page.goto(path);
       const results = await new AxeBuilder({ page })

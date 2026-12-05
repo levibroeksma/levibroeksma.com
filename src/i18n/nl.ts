@@ -59,6 +59,7 @@ const nl = {
   "footer.follow": "// volg mij",
   "footer.backToTop": "Terug naar boven",
   "follow.label": "volg mij",
+  "link.newTab": "opent in een nieuw tabblad",
   "home.title": "Levi Broeksma",
   "notFound.title": "Pagina niet gevonden",
   "notFound.body": "Deze pagina bestaat niet (meer).",
