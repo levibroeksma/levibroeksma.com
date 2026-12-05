@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test.describe("contact section", () => {
@@ -23,6 +24,12 @@ test.describe("contact section", () => {
     await form.getByLabel("bericht").fill("Hoi");
     await form.getByRole("button", { name: "Plan een koffie" }).click();
     await expect(status).toHaveText(/nog niet aangesloten/);
+    const linkedin = status.getByRole("link", { name: /LinkedIn/ });
+    await expect(linkedin).toHaveAttribute("href", "https://www.linkedin.com/in/levibroeksma/");
+    await expect(linkedin).toHaveAttribute("target", "_blank");
+    await expect(linkedin).toHaveAttribute("rel", "noopener noreferrer");
+    const results = await new AxeBuilder({ page }).include("#contact form").analyze();
+    expect(results.violations).toEqual([]);
     await expect(page).toHaveURL(/\/nl\/$/);
   });
 

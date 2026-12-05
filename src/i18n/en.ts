@@ -47,8 +47,8 @@ const en: UiStrings = {
   "contact.message": "message",
   "contact.submit": "Plan a coffee",
   "contact.note": "I usually reply within a few days.",
-  "contact.notConnected":
-    "The form is not connected yet. Until then, send me a message on LinkedIn.",
+  "contact.notConnectedLead": "The form is not connected yet. Until then, send me a message on",
+  "contact.notConnectedTrail": ".",
   "footer.coffeeLead": "There is always time for",
   "footer.coffeeAccent": "coffee",
   "footer.coffeeTrail": "and an introduction.",
