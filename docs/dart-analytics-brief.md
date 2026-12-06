@@ -6,16 +6,16 @@ All copy below is a **draft**. Levi reviews site text section by section, back a
 
 ## Decisions
 
-| Topic | Decision |
-| --- | --- |
-| Public name | **Dart Analytics** (as in the repo) |
-| Repository link | Link to [github.com/levibroeksma/dart-analytics](https://github.com/levibroeksma/dart-analytics) from the card and the case study |
-| Live app | Not linked. The app is private behind a login. |
-| Status | **Ongoing**. Show it as a tag on the homepage card, the master page card and the case study. |
-| Story order | 1. Engineering discipline. 2. Building with AI inside guardrails. 3. Product and data depth as the proof. |
-| AI | Said openly: it is Levi's first project built with Claude Code, and he used it to learn how to build effectively with AI. Do **not** quote the share of commits by Claude. |
-| Audience of the app | Only Levi uses it today, while it is in development. Copy says it is "built to scale to more users". No mention of commercialisation. |
-| Homepage carousel | Dart Analytics plus a second "more coming soon" card (launch checklist). |
+| Topic               | Decision                                                                                                                                                                   |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Public name         | **Dart Analytics** (as in the repo)                                                                                                                                        |
+| Repository link     | Link to [github.com/levibroeksma/dart-analytics](https://github.com/levibroeksma/dart-analytics) from the card and the case study                                          |
+| Live app            | Not linked. The app is private behind a login.                                                                                                                             |
+| Status              | **Ongoing**. Show it as a tag on the homepage card, the master page card and the case study.                                                                               |
+| Story order         | 1. Engineering discipline. 2. Building with AI inside guardrails. 3. Product and data depth as the proof.                                                                  |
+| AI                  | Said openly: it is Levi's first project built with Claude Code, and he used it to learn how to build effectively with AI. Do **not** quote the share of commits by Claude. |
+| Audience of the app | Only Levi uses it today, while it is in development. Copy says it is "built to scale to more users". No mention of commercialisation.                                      |
+| Homepage carousel   | Dart Analytics plus a second "more coming soon" card (launch checklist).                                                                                                   |
 
 ## Why it exists
 
@@ -27,23 +27,23 @@ Do not name a competing app on the site.
 
 Counted in the repository on 2026-12-06. Recount before the copy is final, because the project is ongoing.
 
-| Fact | Value |
-| --- | --- |
-| Started | July 2026 |
-| Game modes | 18, from 501, 121 and Cricket to training games such as Bob's 27, Shanghai and Around the Clock |
-| Game rulesets documented | 52 |
-| DartBot opponent | 15 levels, calibrated on real throw data |
-| Statistics | Heatmap, target accuracy, miss direction, grouping, checkout rate and paths, bust rate, scoring trend, and a replay of every session |
-| Training | Configurable routines and weekly schedules |
-| Decision records | More than 500 (MADR files, numbered by a bot in CI) |
-| Custom agent skills | 12 (for example `retro`, `capturing-discovered-work`, `run-all-gates`, `authoring-game-rules`) |
-| Agent hooks | 6 (edit gate, reuse lookup, no commits on `main`, context drift, session start, worktree create) |
-| Repository check scripts | 33 |
-| CI workflows | 9 |
-| Database migrations | 55 |
-| Test files | About 640 |
-| Commits | More than 2,800 (optional; do not split by author) |
-| Stack | Astro, TypeScript, Alpine.js, PostgreSQL on Neon, Drizzle, Cloudflare Workers, Vitest, installable as a PWA |
+| Fact                     | Value                                                                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Started                  | July 2026                                                                                                                            |
+| Game modes               | 18, from 501, 121 and Cricket to training games such as Bob's 27, Shanghai and Around the Clock                                      |
+| Game rulesets documented | 52                                                                                                                                   |
+| DartBot opponent         | 15 levels, calibrated on real throw data                                                                                             |
+| Statistics               | Heatmap, target accuracy, miss direction, grouping, checkout rate and paths, bust rate, scoring trend, and a replay of every session |
+| Training                 | Configurable routines and weekly schedules                                                                                           |
+| Decision records         | More than 500 (MADR files, numbered by a bot in CI)                                                                                  |
+| Custom agent skills      | 12 (for example `retro`, `capturing-discovered-work`, `run-all-gates`, `authoring-game-rules`)                                       |
+| Agent hooks              | 6 (edit gate, reuse lookup, no commits on `main`, context drift, session start, worktree create)                                     |
+| Repository check scripts | 33                                                                                                                                   |
+| CI workflows             | 9                                                                                                                                    |
+| Database migrations      | 55                                                                                                                                   |
+| Test files               | About 640                                                                                                                            |
+| Commits                  | More than 2,800 (optional; do not split by author)                                                                                   |
+| Stack                    | Astro, TypeScript, Alpine.js, PostgreSQL on Neon, Drizzle, Cloudflare Workers, Vitest, installable as a PWA                          |
 
 ## Keep out of view
 
@@ -119,17 +119,17 @@ The master page lists projects. Dart Analytics needs: name, tag (ongoing), perio
 
 Placeholders for now. Levi provides the real assets later; he can make all of them.
 
-| Asset | Use | Notes |
-| --- | --- | --- |
-| Cover image | Card, master page, social preview | Phone frame with the play screen or a heatmap |
-| Screenshot: play screen (board input) | Case study, "What it does" | Mid-leg against the DartBot |
-| Screenshot: statistics heatmap | Case study | Real data is fine in the image |
-| Screenshot: miss direction or checkout paths | Case study | |
-| Screenshot: DartBot level picker | Case study | Shows average and checkout bands per level |
-| Screenshot: training routine or schedule | Case study | |
-| Short loop video, 10 to 20 seconds, muted | Case study, near the top | A visit against the DartBot. Must respect `prefers-reduced-motion`: show a still frame with a play button instead of autoplay. |
-| Diagram: architecture and data flow | Case study, "Architecture first" | Facts, derived statistics, Worker, Neon |
-| Diagram: the guardrail loop | Case study, "Building with AI" | Session, gates, retro, new check |
+| Asset                                        | Use                               | Notes                                                                                                                          |
+| -------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Cover image                                  | Card, master page, social preview | Phone frame with the play screen or a heatmap                                                                                  |
+| Screenshot: play screen (board input)        | Case study, "What it does"        | Mid-leg against the DartBot                                                                                                    |
+| Screenshot: statistics heatmap               | Case study                        | Real data is fine in the image                                                                                                 |
+| Screenshot: miss direction or checkout paths | Case study                        |                                                                                                                                |
+| Screenshot: DartBot level picker             | Case study                        | Shows average and checkout bands per level                                                                                     |
+| Screenshot: training routine or schedule     | Case study                        |                                                                                                                                |
+| Short loop video, 10 to 20 seconds, muted    | Case study, near the top          | A visit against the DartBot. Must respect `prefers-reduced-motion`: show a still frame with a play button instead of autoplay. |
+| Diagram: architecture and data flow          | Case study, "Architecture first"  | Facts, derived statistics, Worker, Neon                                                                                        |
+| Diagram: the guardrail loop                  | Case study, "Building with AI"    | Session, gates, retro, new check                                                                                               |
 
 Every image needs alt text in Dutch and English. Every screenshot shows both light and dark, if the app has both.
 
