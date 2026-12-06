@@ -1,12 +1,13 @@
 name: Preview
 
-# Uploads a Worker version for each PR under the alias `pr-<number>` and links
-# its preview URL in a PR comment (ADR 0010, ADR 0018). The live Worker does not
-# change. Without the Cloudflare secrets (forks, Dependabot) the job is skipped.
+# Uploads a version of the acceptance Worker for each PR into acceptance under
+# the alias `pr-<number>` and links its preview URL in a PR comment (ADR 0010,
+# ADR 0018, ADR 0019). The deployed sites do not change. Without the Cloudflare
+# secrets (forks, Dependabot) the job is skipped.
 
 on:
   pull_request:
-    branches: [main]
+    branches: [acceptance]
     types: [opened, synchronize, reopened]
 
 permissions:
@@ -71,6 +72,7 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           pnpm exec wrangler versions upload \
+            --env acceptance \
             --preview-alias "pr-$PR_NUMBER" \
             --message "PR #$PR_NUMBER at ${HEAD_SHA:0:7}" | tee upload.log
           url=$(grep -oE "https://pr-$PR_NUMBER-[a-z0-9.-]+\.workers\.dev" upload.log | head -n 1)

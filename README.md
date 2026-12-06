@@ -46,9 +46,9 @@ git config commit.template .gitmessage
 ## Workflow
 
 - Branches are named `<type>/<short-description>`, for example `feat/contact-form`.
-- PR titles follow [Conventional Commits](https://www.conventionalcommits.org). PRs are squash-merged, so the title becomes the commit on `main`.
-- Every PR raises the version in its own `package.json`. Before opening a PR, run `pnpm bump:suggest`, choose major, minor, patch or other, then run `pnpm bump <choice>` and commit it.
-- Merging a PR into `main` tags the new version, publishes a GitHub Release and deploys the site. Release notes are on GitHub Releases.
+- Every PR targets `acceptance`. PR titles follow [Conventional Commits](https://www.conventionalcommits.org). PRs are squash-merged, so the title becomes the commit.
+- Merging into `acceptance` deploys the acceptance site. Test and approve changes there.
+- To release, open a promotion PR from `acceptance` to `main`: run `pnpm release:suggest`, choose major, minor, patch or other, and write the body with `pnpm release:body <choice> <name>`. Merge it with a merge commit. That tags the version, publishes a GitHub Release with the combined release notes, and deploys production.
 - Until launch, the site runs only on its private `workers.dev` address, and each PR gets its own preview link ([ADR 0018](docs/decisions/0018-private-preview-before-launch.md)).
 
 ## Deployment setup
@@ -63,4 +63,4 @@ Once, before the first deploy:
 
 To run the Worker locally against the built site: `pnpm build && pnpm exec wrangler dev`.
 
-See [ADR 0009](docs/decisions/0009-git-workflow.md), [ADR 0010](docs/decisions/0010-ci-and-automation.md) and [ADR 0014](docs/decisions/0014-release-on-merge.md).
+See [ADR 0009](docs/decisions/0009-git-workflow.md), [ADR 0010](docs/decisions/0010-ci-and-automation.md) and [ADR 0019](docs/decisions/0019-acceptance-branch-and-promotion.md).
