@@ -53,6 +53,8 @@ const nl = {
   "contact.note": "Ik reageer meestal binnen een paar dagen.",
   "contact.honeypot": "Laat dit veld leeg",
   "contact.sending": "Je bericht wordt verstuurd…",
+  "contact.verify":
+    "Vink het vakje hierboven aan om te bevestigen dat je een mens bent. Daarna verstuur ik je bericht.",
   "contact.sent": "Bedankt, je bericht is onderweg. Ik reageer meestal binnen een paar dagen.",
   "contact.invalid": "Controleer je naam, e-mailadres en bericht en probeer het opnieuw.",
   "contact.limited": "Je hebt net al een bericht gestuurd. Probeer het over een minuut opnieuw.",

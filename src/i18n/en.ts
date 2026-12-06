@@ -51,6 +51,7 @@ const en: UiStrings = {
   "contact.note": "I usually reply within a few days.",
   "contact.honeypot": "Leave this field empty",
   "contact.sending": "Sending your message…",
+  "contact.verify": "Tick the box above to confirm you are human. Then your message is sent.",
   "contact.sent": "Thanks, your message is on its way. I usually reply within a few days.",
   "contact.invalid": "Check your name, email address and message, then try again.",
   "contact.limited": "You just sent a message. Please try again in a minute.",

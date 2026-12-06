@@ -2,7 +2,8 @@ import { loadTurnstile, type TurnstileApi } from "@lib/turnstile";
 import type { ContactStatus } from "@worker/contact";
 
 /** Message to show for each result. `fallback` points to LinkedIn. */
-export type StatusMessage = "sending" | "sent" | "invalid" | "limited" | "retry" | "fallback";
+export type StatusMessage =
+  "sending" | "verify" | "sent" | "invalid" | "limited" | "retry" | "fallback";
 
 const tokenTimeout = 15000;
 
@@ -33,6 +34,7 @@ export function initContactForm(form: HTMLFormElement): void {
   if (!status || !widget || !submit) return;
 
   let busy = false;
+  let interactive = false;
   let token = "";
   let failures = 0;
   let widgetId: string | undefined;
@@ -61,6 +63,10 @@ export function initContactForm(form: HTMLFormElement): void {
         language: document.documentElement.lang,
         appearance: "interaction-only",
         callback: settle,
+        "before-interactive-callback": () => {
+          interactive = true;
+          if (busy) show("verify");
+        },
         "expired-callback": () => settle(""),
         "error-callback": () => settle(""),
       });
@@ -74,7 +80,9 @@ export function initContactForm(form: HTMLFormElement): void {
     if (token) return Promise.resolve(token);
     return new Promise((resolve) => {
       waiting = resolve;
-      window.setTimeout(() => settle(""), tokenTimeout);
+      window.setTimeout(() => {
+        if (!interactive) settle("");
+      }, tokenTimeout);
     });
   };
 
@@ -86,12 +94,13 @@ export function initContactForm(form: HTMLFormElement): void {
     busy = true;
     submit.setAttribute("aria-disabled", "true");
     form.setAttribute("aria-busy", "true");
-    show("sending");
+    show(interactive && !token ? "verify" : "sending");
     void start();
 
     let result: ContactStatus = "failed";
     const formToken = await nextToken();
     if (formToken) {
+      show("sending");
       const body = new FormData(form);
       body.set("cf-turnstile-response", formToken);
       try {

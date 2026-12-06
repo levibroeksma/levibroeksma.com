@@ -21,7 +21,12 @@ test.describe("contact section", () => {
             window.turnstile = {
               render: (container, options) => {
                 solve = () => setTimeout(() => options.callback("test-token"));
-                solve();
+                if (window.needsTick) {
+                  options["before-interactive-callback"]();
+                  window.tick = solve;
+                } else {
+                  solve();
+                }
                 return "widget";
               },
               reset: () => solve(),
@@ -60,6 +65,22 @@ test.describe("contact section", () => {
       const results = await new AxeBuilder({ page }).include("#contact form").analyze();
       expect(results.violations).toEqual([]);
       await expect(page).toHaveURL(/\/nl\/$/);
+    });
+
+    test("asks to tick the Turnstile box when it needs one, then sends", async ({ page }) => {
+      await page.addInitScript(() => Object.assign(window, { needsTick: true }));
+      await page.route("**/api/contact", (route) => route.fulfill({ json: { status: "sent" } }));
+      await page.goto("/en/");
+      const form = page.locator("#contact form");
+      await form.getByLabel("name").fill("Ada");
+      await form.getByLabel("email").fill("ada@example.com");
+      await form.getByLabel("message").fill("Hi");
+      await form.getByRole("button", { name: "Plan a coffee" }).click();
+      const status = form.getByRole("status");
+      await expect(status).toHaveText(/Tick the box above/);
+      await page.waitForTimeout(500);
+      await page.evaluate(() => (window as unknown as { tick: () => void }).tick());
+      await expect(status).toHaveText(/Thanks, your message is on its way/);
     });
 
     test("asks to try again, then points to LinkedIn", async ({ page }) => {

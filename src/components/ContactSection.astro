@@ -105,7 +105,7 @@ const turnstileSiteKey = import.meta.env.DEV ? testSiteKey : siteKey;
             {translate("contact.noScriptTrail")}
           </p>
         </noscript>
-        {(["sending", "sent", "invalid", "limited", "retry"] as const).map((message) => (
+        {(["sending", "verify", "sent", "invalid", "limited", "retry"] as const).map((message) => (
           <template data-status-message={message}>{translate(`contact.${message}`)}</template>
         ))}
         <template data-status-message="fallback">

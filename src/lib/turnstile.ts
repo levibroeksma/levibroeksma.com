@@ -10,12 +10,14 @@ export const turnstileScriptUrl =
 /**
  * Options for `turnstile.render`. See Cloudflare's Turnstile client-side rendering docs.
  * @property appearance - `interaction-only` shows the widget only when a visitor must interact.
+ * @property before-interactive-callback - Runs when the widget shows a checkbox that the visitor must tick.
  */
 export interface TurnstileOptions {
   sitekey: string;
   language: string;
   appearance: "always" | "execute" | "interaction-only";
   callback: (token: string) => void;
+  "before-interactive-callback": () => void;
   "expired-callback": () => void;
   "error-callback": () => void;
 }
