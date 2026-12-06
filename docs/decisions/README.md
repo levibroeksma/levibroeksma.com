@@ -22,3 +22,4 @@ Each significant decision is recorded as a short ADR. To record a new one, copy 
 | [0016](0016-relative-units.md)                | Sizes relative to the visitor's font size                      | Accepted                    |
 | [0017](0017-release-history-backfill.md)      | One-off renumbering of the release history                     | Accepted                    |
 | [0018](0018-private-preview-before-launch.md) | Private preview on workers.dev before launch                   | Accepted                    |
+| [0020](0020-dependency-updates.md)            | Dependency updates with Renovate and a 48-hour release age     | Accepted                    |

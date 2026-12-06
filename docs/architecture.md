@@ -131,7 +131,7 @@ Not linked yet. The domain is linked in the 1.0.0 release ([ADR 0018](decisions/
 
 ```
 .
-├── .github/               # Workflows, templates, Dependabot, rulesets
+├── .github/               # Workflows, templates, Renovate, rulesets
 ├── AGENTS.md              # Instructions for coding agents
 ├── CHANGELOG.md           # Points to GitHub Releases (ADR 0017)
 ├── README.md
