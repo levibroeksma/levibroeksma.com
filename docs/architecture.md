@@ -19,8 +19,9 @@
           │  everything else ───────►│──► Static assets (Astro build)
           └──────────────────────────┘
 
-   Pull request ──► GitHub Actions: checks, preview deploy
-   PR merged with a new version ──► GitHub Actions: release, astro build,
+   Pull request into acceptance ──► GitHub Actions: checks, preview deploy
+   PR merged into acceptance ──► wrangler deploy --env acceptance
+   Promotion acceptance → main ──► GitHub Actions: release, astro build,
                          CV PDF (Playwright) ──► wrangler deploy
 ```
 
@@ -111,13 +112,14 @@ Cloudflare Web Analytics. It is cookieless, so no consent banner is needed.
 ## Build and deploy
 
 - **Package manager:** pnpm. **Runtime:** Node LTS.
-- **Pull requests:** GitHub Actions checks the PR title and branch name, then the `CI` job runs `pnpm check`: typecheck (`astro check`), lint (ESLint and Stylelint), format check (Prettier), unit tests (Vitest), build, an internal link check (`scripts/check-links.mjs`), and end-to-end and accessibility tests (Playwright with axe). The `Preview deploy` job (`.github/workflows/preview.yml`) uploads a Worker version with the alias `pr-<number>` (`wrangler versions upload`) and links its preview URL on the PR.
-- **Releases:** every PR sets its own version in `package.json` (the bump the person chose when it was opened; `scripts/version-bump.mjs` suggests and applies it, the `PR title` check verifies it). When a merge to `main` carries a version without a tag, the release workflow tags it, publishes a GitHub Release with the PR's "Release notes" section as notes ([ADR 0015](decisions/0015-release-notes-from-pr.md)), and deploys with `wrangler deploy`. The CV PDF step is added with the CV page. Merges without a new version don't release or deploy.
+- **Pull requests:** GitHub Actions checks the PR title, target branch and branch name, then the `CI` job runs `pnpm check`: typecheck (`astro check`), lint (ESLint and Stylelint), format check (Prettier), unit tests (Vitest), build, an internal link check (`scripts/check-links.mjs`), and end-to-end and accessibility tests (Playwright with axe). The `Preview deploy` job (`.github/workflows/preview.yml`) uploads a Worker version with the alias `pr-<number>` (`wrangler versions upload`) and links its preview URL on the PR.
+- **Acceptance:** every PR targets the `acceptance` branch. A merge there deploys the acceptance Worker (`.github/workflows/acceptance.yml`, `wrangler deploy --env acceptance`). PR previews are versions of that Worker.
+- **Releases:** `main` only changes by a promotion PR from `acceptance`, merged with a merge commit. Its body has the person's version choice and the combined release notes of the included PRs (`scripts/promote.mjs`, `scripts/release-notes.mjs`). The release workflow raises the latest `vX.Y.Z` tag by that choice, tags the merge, publishes a GitHub Release with those notes, and deploys production with `wrangler deploy`. `package.json` has no version; the tag is the version. The CV PDF step is added with the CV page. See [ADR 0019](decisions/0019-acceptance-branch-and-promotion.md).
 - `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are GitHub secrets. Without them, the deploy and preview jobs skip with a notice.
 - Before launch, the Worker runs only on its `workers.dev` address, behind Cloudflare Access, and every page sends `X-Robots-Tag: noindex, nofollow` (`public/_headers`). `robots.txt` disallows all crawlers. See [ADR 0018](decisions/0018-private-preview-before-launch.md).
 - The build runs in GitHub Actions rather than Cloudflare's own build because the CV PDF needs a headless browser.
 
-See [ADR 0009](decisions/0009-git-workflow.md), [ADR 0010](decisions/0010-ci-and-automation.md) and [ADR 0014](decisions/0014-release-on-merge.md).
+See [ADR 0009](decisions/0009-git-workflow.md), [ADR 0010](decisions/0010-ci-and-automation.md) and [ADR 0019](decisions/0019-acceptance-branch-and-promotion.md).
 
 ## Domain and DNS
 

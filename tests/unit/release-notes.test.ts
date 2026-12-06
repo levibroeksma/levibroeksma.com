@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  asListItems,
   buildReleaseNotes,
   checkReleaseNotes,
+  combineReleaseNotes,
   headingFor,
   releaseNotesSection,
   summaryOf,
@@ -54,46 +56,92 @@ describe("releaseNotesSection", () => {
   });
 });
 
-describe("buildReleaseNotes", () => {
-  const release = {
-    title: "docs(design): specify the approved theme toggle",
-    body,
-    number: "24",
-    repo: "o/r",
-    tag: "v0.11.8",
-    previousTag: "v0.11.7",
-  };
+describe("asListItems", () => {
+  it("makes text one item and keeps list items", () => {
+    expect(asListItems("One line\nwrapped.", "L")).toBe("- One line wrapped. (L)");
+    expect(asListItems("- First\n- Second", "L")).toBe("- First (L)\n- Second (L)");
+  });
+});
 
-  it("prints the heading, notes and links", () => {
-    expect(buildReleaseNotes(release)).toBe(
+describe("combineReleaseNotes", () => {
+  it("groups each PR's notes under its type, in a fixed order", () => {
+    const notes = combineReleaseNotes(
       [
+        { number: 41, title: "fix: open links in a new tab", body: "" },
+        { number: 24, title: "docs(design): specify the approved theme toggle", body },
+        {
+          number: 43,
+          title: "feat(projects): add darts analytics",
+          body: "## Release notes\n\nA project.",
+        },
+      ],
+      "o/r",
+    );
+    expect(notes).toBe(
+      [
+        "### Features",
+        "",
+        "- A project. ([#43](https://github.com/o/r/pull/43))",
+        "",
+        "### Fixes",
+        "",
+        "- Open links in a new tab ([#41](https://github.com/o/r/pull/41))",
+        "",
         "### Documentation",
         "",
-        "The design system now specifies the theme toggle.",
+        "- The design system now specifies the theme toggle. ([#24](https://github.com/o/r/pull/24))",
+      ].join("\n"),
+    );
+    expect(notes).not.toMatch(/co-authored-by|claude-session/i);
+  });
+});
+
+describe("buildReleaseNotes", () => {
+  const promotion = [
+    "Version: minor (suggested: minor, chosen by Levi)",
+    "",
+    "## Release notes",
+    "",
+    "### Fixes",
+    "",
+    "- Open links in a new tab ([#41](https://github.com/o/r/pull/41))",
+    "",
+    "## Included pull requests",
+    "",
+    "- #41 fix: open links in a new tab",
+  ].join("\n");
+
+  it("prints the promotion's notes and links", () => {
+    expect(
+      buildReleaseNotes({
+        body: promotion,
+        number: "45",
+        repo: "o/r",
+        tag: "v0.14.0",
+        previousTag: "v0.13.3",
+      }),
+    ).toBe(
+      [
+        "### Fixes",
         "",
-        "[#24](https://github.com/o/r/pull/24) · [Full changelog](https://github.com/o/r/compare/v0.11.7...v0.11.8)",
+        "- Open links in a new tab ([#41](https://github.com/o/r/pull/41))",
+        "",
+        "[Promotion #45](https://github.com/o/r/pull/45) · [Full changelog](https://github.com/o/r/compare/v0.13.3...v0.14.0)",
         "",
       ].join("\n"),
     );
   });
 
-  it("falls back to the title summary", () => {
-    const notes = buildReleaseNotes({ ...release, body: "", previousTag: undefined });
-    expect(notes).toBe(
-      "### Documentation\n\nSpecify the approved theme toggle\n\n[#24](https://github.com/o/r/pull/24)\n",
-    );
+  it("summarises titles", () => {
     expect(summaryOf("fix(cv): correct dates (#3)")).toBe("Correct dates");
-  });
-
-  it("never contains trailers", () => {
-    expect(buildReleaseNotes(release)).not.toMatch(/co-authored-by|claude-session/i);
   });
 });
 
 describe("checkReleaseNotes", () => {
-  it("passes with notes, for Dependabot, or without a raise", () => {
+  it("passes with notes, for dependency updates, or without a raise", () => {
     expect(checkReleaseNotes({ body, branch: "docs/x" })).toEqual([]);
     expect(checkReleaseNotes({ body: "", branch: "dependabot/npm/x" })).toEqual([]);
+    expect(checkReleaseNotes({ body: "", branch: "renovate/npm-non-major" })).toEqual([]);
     expect(
       checkReleaseNotes({ body: "Version: other: no raise (chosen by Levi)", branch: "ci/x" }),
     ).toEqual([]);

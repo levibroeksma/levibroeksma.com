@@ -2,7 +2,7 @@ name: Pull request
 
 on:
   pull_request:
-    branches: [main]
+    branches: [acceptance, main]
     types: [opened, edited, synchronize, reopened]
 
 permissions:
@@ -44,17 +44,17 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          fetch-tags: true
 
-      - name: Check the version matches the chosen bump
+      - name: Check the target branch and the version choice
         env:
           BODY: ${{ github.event.pull_request.body }}
-          BRANCH: ${{ github.head_ref }}
           BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
         run: |
-          git fetch --depth=1 origin "$BASE_REF"
-          export BASE_VERSION=$(git show FETCH_HEAD:package.json | node -p "JSON.parse(require('fs').readFileSync(0)).version")
-          export HEAD_VERSION=$(node -p "require('./package.json').version")
-          node scripts/version-bump.mjs check
+          latest=$(git tag --list 'v*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1)
+          LATEST_VERSION="${latest#v}" node scripts/version-bump.mjs check
 
       - name: Check the release notes
         env:
@@ -69,9 +69,14 @@ jobs:
       - name: Check branch name
         env:
           BRANCH: ${{ github.head_ref }}
+          BASE: ${{ github.base_ref }}
         run: |
+          if [ "$BASE" = "main" ] && [ "$BRANCH" = "acceptance" ]; then
+            echo "Promotion from acceptance."
+            exit 0
+          fi
           pattern='^(feat|fix|perf|refactor|docs|style|test|build|ci|chore|revert)/[a-z0-9]+(-[a-z0-9]+)*$'
-          if [[ "$BRANCH" =~ ^dependabot/ ]]; then
+          if [[ "$BRANCH" =~ ^(dependabot|renovate)/ ]]; then
             echo "Automation branch '$BRANCH' is exempt."
             exit 0
           fi

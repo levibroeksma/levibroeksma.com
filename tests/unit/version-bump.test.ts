@@ -3,6 +3,8 @@ import {
   checkPullRequest,
   compareVersions,
   nextVersions,
+  parseVersionLine,
+  releaseVersion,
   suggestBump,
   targetVersion,
 } from "@scripts/version-bump.mjs";
@@ -60,52 +62,68 @@ describe("versions", () => {
   });
 });
 
+describe("parseVersionLine", () => {
+  it("reads the choice", () => {
+    expect(parseVersionLine("Version: minor (suggested: patch, chosen by Levi)")).toMatchObject({
+      choice: "minor",
+    });
+    expect(parseVersionLine("Version: other: 1.0.0 (chosen by Levi)")).toMatchObject({
+      choice: "1.0.0",
+    });
+    expect(parseVersionLine("Version: other: no raise (chosen by Levi)")).toMatchObject({
+      choice: "none",
+    });
+  });
+
+  it("requires a line that says who chose, and the other follow-up", () => {
+    expect(parseVersionLine("")).toHaveProperty("problem");
+    expect(parseVersionLine("Version: patch (suggested: patch)")).toHaveProperty("problem");
+    expect(parseVersionLine("Version: other (chosen by Levi)")).toHaveProperty("problem");
+  });
+});
+
 describe("checkPullRequest", () => {
-  const pr = {
+  const promotion = {
     body: "Version: patch (suggested: patch, chosen by Levi)",
-    branch: "docs/x",
-    baseVersion: "0.11.2",
-    headVersion: "0.11.3",
+    base: "main",
+    head: "acceptance",
+    latestVersion: "0.13.3",
   };
 
-  it("passes when package.json matches the choice on top of main", () => {
-    expect(checkPullRequest(pr)).toEqual([]);
+  it("lets every PR into acceptance through without a Version line", () => {
+    expect(checkPullRequest({ ...promotion, body: "", base: "acceptance", head: "fix/x" })).toEqual(
+      [],
+    );
     expect(
-      checkPullRequest({ ...pr, body: "Version: minor (chosen by Levi)", headVersion: "0.12.0" }),
+      checkPullRequest({ ...promotion, body: "", base: "acceptance", head: "renovate/npm-x" }),
     ).toEqual([]);
   });
 
-  it("fails when the version wasn't raised, or raised from an old main", () => {
-    expect(checkPullRequest({ ...pr, headVersion: "0.11.2" })).toHaveLength(1);
-    expect(checkPullRequest({ ...pr, baseVersion: "0.11.3" })).toHaveLength(1);
+  it("only lets acceptance into main", () => {
+    expect(checkPullRequest(promotion)).toEqual([]);
+    expect(checkPullRequest({ ...promotion, head: "fix/x" })).toHaveLength(1);
+    expect(checkPullRequest({ ...promotion, base: "feat/y" })).toHaveLength(1);
   });
 
-  it("requires a Version line that says who chose", () => {
-    expect(checkPullRequest({ ...pr, body: "" })).toHaveLength(1);
-    expect(checkPullRequest({ ...pr, body: "Version: patch (suggested: patch)" })).toHaveLength(1);
-  });
-
-  it("handles other: an exact version or no raise", () => {
+  it("requires the person's choice on a promotion", () => {
+    expect(checkPullRequest({ ...promotion, body: "" })).toHaveLength(1);
     expect(
-      checkPullRequest({
-        ...pr,
-        body: "Version: other: 1.0.0 (chosen by Levi)",
-        headVersion: "1.0.0",
-      }),
-    ).toEqual([]);
-    expect(
-      checkPullRequest({
-        ...pr,
-        body: "Version: other: no raise (chosen by Levi)",
-        headVersion: "0.11.2",
-      }),
-    ).toEqual([]);
-    expect(checkPullRequest({ ...pr, body: "Version: other (chosen by Levi)" })).toHaveLength(1);
+      checkPullRequest({ ...promotion, body: "Version: other: 0.13.0 (chosen by Levi)" }),
+    ).toHaveLength(1);
+  });
+});
+
+describe("releaseVersion", () => {
+  it("raises the latest tag by the choice", () => {
+    expect(releaseVersion("Version: minor (chosen by Levi)", "0.13.3")).toBe("0.14.0");
+    expect(releaseVersion("Version: other: 1.0.0 (chosen by Levi)", "0.13.3")).toBe("1.0.0");
   });
 
-  it("lets Dependabot through only without a version change", () => {
-    const bot = { ...pr, body: "", branch: "dependabot/npm_and_yarn/x" };
-    expect(checkPullRequest({ ...bot, headVersion: "0.11.2" })).toEqual([]);
-    expect(checkPullRequest(bot)).toHaveLength(1);
+  it("releases nothing for no raise", () => {
+    expect(releaseVersion("Version: other: no raise (chosen by Levi)", "0.13.3")).toBeNull();
+  });
+
+  it("throws without a valid choice", () => {
+    expect(() => releaseVersion("", "0.13.3")).toThrow();
   });
 });

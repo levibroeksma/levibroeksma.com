@@ -23,27 +23,51 @@ describe("createsPullRequest", () => {
 });
 
 describe("guard", () => {
-  it("blocks a PR without the person's choice", () => {
-    const event = {
-      tool_name: "Bash",
-      tool_input: { command: 'gh pr create --body "Version: patch"' },
-    };
-    expect(guard(event)).toMatch(/Blocked/);
+  const promote = "gh api repos/o/r/pulls -f title=x -f head=acceptance -f base=main";
+
+  it("allows a PR into acceptance without a Version line", () => {
+    const command = 'gh pr create --base acceptance --title "docs: x" --body "y"';
+    expect(guard({ tool_name: "Bash", tool_input: { command } })).toBeNull();
   });
 
-  it("allows a PR whose body file has the choice", () => {
+  it("asks for an explicit base", () => {
+    const command = 'gh pr create --title "docs: x"';
+    expect(guard({ tool_name: "Bash", tool_input: { command } })).toMatch(/base branch/);
+  });
+
+  it("blocks a PR into main from another branch than acceptance", () => {
+    const command = `gh api repos/o/r/pulls -f head=fix/x -f base=main -f body='${chosen}'`;
+    expect(guard({ tool_name: "Bash", tool_input: { command } })).toMatch(/only `acceptance`/);
+  });
+
+  it("blocks a promotion without the person's choice", () => {
+    const command = `${promote} -f body='Version: patch'`;
+    expect(guard({ tool_name: "Bash", tool_input: { command } })).toMatch(/version-bump choice/);
+  });
+
+  it("allows a promotion whose body file has the choice", () => {
     const dir = mkdtempSync(join(tmpdir(), "pr-guard-"));
-    writeFileSync(join(dir, "body.md"), `${chosen}\n\n## What and why\n`);
-    const command = "gh api repos/o/r/pulls -f title=x -F body=@body.md";
+    writeFileSync(join(dir, "body.md"), `${chosen}\n\n## Release notes\n`);
+    const command = `${promote} -F body=@body.md`;
     expect(guard({ tool_name: "Bash", tool_input: { command }, cwd: dir })).toBeNull();
   });
 
   it("checks GitHub MCP PR creation too", () => {
+    const input = { base: "main", head: "acceptance" };
     expect(
-      guard({ tool_name: "mcp__github__create_pull_request", tool_input: { body: "" } }),
+      guard({ tool_name: "mcp__github__create_pull_request", tool_input: { ...input, body: "" } }),
     ).toMatch(/Blocked/);
     expect(
-      guard({ tool_name: "mcp__github__create_pull_request", tool_input: { body: chosen } }),
+      guard({
+        tool_name: "mcp__github__create_pull_request",
+        tool_input: { ...input, body: chosen },
+      }),
+    ).toBeNull();
+    expect(
+      guard({
+        tool_name: "mcp__github__create_pull_request",
+        tool_input: { base: "acceptance", head: "fix/x", body: "" },
+      }),
     ).toBeNull();
   });
 

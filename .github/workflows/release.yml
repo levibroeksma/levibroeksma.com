@@ -1,10 +1,9 @@
 name: Release
 
-# Every PR sets its own version in package.json (ADR 0014). When a merge to
-# main carries a version that has no tag yet, this tags it and publishes a
-# GitHub Release. The notes come from the merged PR's "Release notes" section
-# (scripts/release-notes.mjs, ADR 0015), never from the squash commit message.
-# A release then deploys the Worker (ADR 0018).
+# Main only changes by a promotion PR from acceptance (ADR 0019). Its Version
+# line raises the latest tag; this tags the merge, publishes a GitHub Release
+# with the promotion's combined release notes (scripts/release-notes.mjs) and
+# deploys the production Worker. "other: no raise" releases nothing.
 
 on:
   push:
@@ -31,30 +30,39 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+          fetch-tags: true
 
       - name: Tag and publish the release
         id: release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(node -p "require('./package.json').version")
-          tag="v$version"
-          echo "tag_name=$tag" >> "$GITHUB_OUTPUT"
-          if gh release view "$tag" >/dev/null 2>&1 || git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
-            echo "$tag already exists: this merge didn't raise the version, so nothing to release."
-            echo "released=false" >> "$GITHUB_OUTPUT"
+          echo "released=false" >> "$GITHUB_OUTPUT"
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" \
+            --jq '[.[] | select(.base.ref == "main" and .head.ref == "acceptance")][0] // {}')
+          PR_NUMBER=$(jq -r '.number // empty' <<< "$pr")
+          PR_BODY=$(jq -r '.body // empty' <<< "$pr")
+          if [ -z "$PR_NUMBER" ]; then
+            echo "::warning::$GITHUB_SHA is not a merged promotion from acceptance, so nothing is released."
             exit 0
           fi
-          previous=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>/dev/null || true)
-          pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0] // {}')
-          PR_TITLE=$(jq -r '.title // empty' <<< "$pr")
-          PR_BODY=$(jq -r '.body // empty' <<< "$pr")
-          PR_NUMBER=$(jq -r '.number // empty' <<< "$pr")
-          if [ -z "$PR_TITLE" ]; then PR_TITLE=$(git log -1 --format=%s "$GITHUB_SHA"); fi
-          PR_TITLE="$PR_TITLE" PR_BODY="$PR_BODY" PR_NUMBER="$PR_NUMBER" REPO="$GITHUB_REPOSITORY" \
+          previous=$(git tag --list 'v*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1)
+          version=$(BODY="$PR_BODY" LATEST_VERSION="${previous#v}" node scripts/version-bump.mjs release)
+          if [ -z "$version" ]; then
+            echo "Promotion #$PR_NUMBER chose no raise, so nothing is released."
+            exit 0
+          fi
+          tag="v$version"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            echo "::error::$tag already exists."
+            exit 1
+          fi
+          PR_BODY="$PR_BODY" PR_NUMBER="$PR_NUMBER" REPO="$GITHUB_REPOSITORY" \
             TAG="$tag" PREVIOUS_TAG="$previous" node scripts/release-notes.mjs build > notes.md
           cat notes.md
           gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes-file notes.md
+          echo "tag_name=$tag" >> "$GITHUB_OUTPUT"
           echo "released=true" >> "$GITHUB_OUTPUT"
 
   deploy:
@@ -66,7 +74,7 @@ jobs:
     permissions:
       contents: read
     environment:
-      name: preview
+      name: production
       url: ${{ steps.deploy.outputs.url }}
     env:
       ASTRO_TELEMETRY_DISABLED: "1"
