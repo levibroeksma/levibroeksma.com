@@ -2,7 +2,7 @@
 
 Input for the projects master page and the Dart Analytics case study. It records what Levi decided in the brainstorm of 2026-12-06, the facts the copy may use, a content outline in Dutch and English, the assets to make, and what is still open.
 
-All copy below is a **draft**. Levi reviews site text section by section, back and forth, before it is final. The design of the projects master page and the case study page is a separate task.
+All copy below is a **draft**. Levi reviews site text section by section, back and forth, before it is final. The case study page design ("E · Custom") was approved by Levi on 2026-12-06; its spec is in [the design system](design-system.md#case-study-page-e--custom) and the page is built at `/{locale}/projects/dart-analytics/`. The projects master page is still to be designed.
 
 ## Decisions
 
@@ -35,7 +35,7 @@ Counted in the repository on 2026-12-06. Recount before the copy is final, becau
 | DartBot opponent         | 15 levels, calibrated on real throw data                                                                                             |
 | Statistics               | Heatmap, target accuracy, miss direction, grouping, checkout rate and paths, bust rate, scoring trend, and a replay of every session |
 | Training                 | Configurable routines and weekly schedules                                                                                           |
-| Decision records         | More than 500 (MADR files, numbered by a bot in CI)                                                                                  |
+| Decision records         | 501+ (MADR files, numbered by a bot in CI; "501" doubles as a darts reference)                                                       |
 | Custom agent skills      | 12 (for example `retro`, `capturing-discovered-work`, `run-all-gates`, `authoring-game-rules`)                                       |
 | Agent hooks              | 6 (edit gate, reuse lookup, no commits on `main`, context drift, session start, worktree create)                                     |
 | Repository check scripts | 33                                                                                                                                   |
@@ -83,7 +83,7 @@ The master page lists projects. Dart Analytics needs: name, tag (ongoing), perio
 3. **Architecture first** (story 1)
    - Every change is designed in the docs before it is built. The docs are the source of truth.
    - The data model rule: "store what happened, derive what it means". Every dart is stored as a fact; statistics are derived from facts, so they can be replayed and recomputed.
-   - More than 500 decision records explain why each choice was made.
+   - 501+ decision records explain why each choice was made.
    - CI: quality gates on every PR, a decision ledger check, migrations rehearsed on a throwaway copy of the production database before deploy, then migrate and deploy to Cloudflare Workers.
    - NL: "Eerst ontwerpen, dan bouwen. Elke beslissing staat op papier, met de reden erbij."
    - EN: "Design first, then build. Every decision is written down, with the reason why."
@@ -144,4 +144,4 @@ Every image needs alt text in Dutch and English. Every screenshot shows both lig
 - Which next steps to name under "What's next".
 - Real screenshots, the loop video and the cover image.
 - Recount the facts just before the copy is final.
-- Content model: `src/content/projects.json` needs fields for the status tag, the repository link and the case study, and a page for the case study. That is part of the projects master page design and build.
+- Content model: `src/content/projects.json` has a `caseStudy` flag; the case study content lives in `src/content/case-studies.json`. The projects overview page is part of the master page design and build.

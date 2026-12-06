@@ -6,13 +6,18 @@ test.describe("projects section", () => {
     const cards = page.locator("#projects .rail > li > article");
     await expect(cards.locator("h3")).toHaveText([
       "Pollux",
+      "Dart Analytics",
       "levibroeksma.com",
       "Infra dashboards",
       "Web shops",
     ]);
     await expect(cards.first()).toHaveAttribute("data-active", "");
     await expect(cards.first().locator(".meta")).toHaveText("Co-one · 2026 – now");
-    await expect(cards.nth(1).locator(".meta")).toHaveText("Own project · 2026");
+    await expect(cards.nth(1).locator(".meta")).toHaveText("Own project · 2026 – now");
+    await expect(cards.nth(1).getByRole("link", { name: "Dart Analytics" })).toHaveAttribute(
+      "href",
+      "/en/projects/dart-analytics/",
+    );
     await expect(page.locator("#projects .rail")).toHaveAccessibleName("Projects");
   });
 

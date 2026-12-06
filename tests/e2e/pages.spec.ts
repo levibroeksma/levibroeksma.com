@@ -5,19 +5,28 @@ const site = "https://levibroeksma.com";
 
 /** Every page template, in both languages. Add new pages here. */
 const pages = [
-  { locale: "nl", path: "/nl/" },
-  { locale: "en", path: "/en/" },
+  { locale: "nl", page: "/" },
+  { locale: "en", page: "/" },
+  { locale: "nl", page: "/projects/dart-analytics/" },
+  { locale: "en", page: "/projects/dart-analytics/" },
 ] as const;
 
-for (const { locale, path } of pages) {
+for (const { locale, page: pagePath } of pages) {
+  const path = `/${locale}${pagePath}`;
   test.describe(path, () => {
     test("has the right language and metadata", async ({ page }) => {
       await page.goto(path);
       await expect(page.locator("html")).toHaveAttribute("lang", locale);
       await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${site}${path}`);
-      await expect(page.locator('link[hreflang="nl"]')).toHaveAttribute("href", `${site}/nl/`);
-      await expect(page.locator('link[hreflang="en"]')).toHaveAttribute("href", `${site}/en/`);
+      await expect(page.locator('link[hreflang="nl"]')).toHaveAttribute(
+        "href",
+        `${site}/nl${pagePath}`,
+      );
+      await expect(page.locator('link[hreflang="en"]')).toHaveAttribute(
+        "href",
+        `${site}/en${pagePath}`,
+      );
       await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute("href", `${site}/`);
     });
 

@@ -1,4 +1,5 @@
 import type { HTMLAttributes } from "astro/types";
+import type { CollectionEntry } from "astro:content";
 import type { Locale } from "@i18n";
 import type { ProfileLinks } from "@lib/externalLinks";
 import type { NavigationLink } from "@lib/navigation";
@@ -199,4 +200,131 @@ export interface ContactSectionProps {
 export interface SiteFooterProps {
   locale: Locale;
   path: string;
+}
+
+/** The text of one case study in one language, from the `caseStudies` collection. */
+export type CaseStudyText = CollectionEntry<"caseStudies">["data"]["nl"];
+
+/**
+ * Props of the CaseStudyHero component.
+ * @property locale - Language of the page.
+ * @property name - Project name, with its accent word.
+ * @property repository - URL of the source code.
+ * @property text - Case study text in the page language.
+ * @property storyTarget - Id of the first chapter, for the "read the story" link.
+ */
+export interface CaseStudyHeroProps {
+  locale: Locale;
+  name: AccentPhrase;
+  repository: string;
+  text: CaseStudyText;
+  storyTarget: string;
+}
+
+/**
+ * Props of the PhoneFrame component.
+ * @property project - Case study id, for the image folder.
+ * @property file - Screenshot file name without extension.
+ * @property alt - Description of the screenshot.
+ */
+export interface PhoneFrameProps extends HTMLAttributes<"figure"> {
+  project: string;
+  file: string;
+  alt: string;
+}
+
+/**
+ * Props of the CaseStudyStats component.
+ * @property project - Case study id, for the image folder.
+ * @property text - Case study text in the page language.
+ * @property label - Accessible name of the section.
+ */
+export interface CaseStudyStatsProps {
+  project: string;
+  text: CaseStudyText;
+  label: string;
+}
+
+/**
+ * Props of the CaseStudyChapter component: text on one side and a visual in its slot.
+ * @property id - Section id, for links to the chapter.
+ * @property number - Chapter number, shown as the cropped number.
+ * @property kicker - Mono label above the heading, without the `//` prefix.
+ * @property heading - Heading with its accent phrase.
+ * @property paragraphs - Body text.
+ * @property quote - Optional pull quote.
+ * @property points - Optional list of points.
+ * @property reverse - True to put the visual on the left.
+ * @property numberPlacement - `top` on the visual side, `bottom` under the text.
+ */
+export interface CaseStudyChapterProps {
+  id: string;
+  number: number;
+  kicker: string;
+  heading: AccentPhrase;
+  paragraphs: string[];
+  quote?: string | undefined;
+  points?: string[] | undefined;
+  reverse?: boolean;
+  numberPlacement?: "top" | "bottom";
+}
+
+/**
+ * Props of the FactCards component.
+ * @property facts - Label and value of each fact.
+ */
+export interface FactCardsProps {
+  facts: CaseStudyText["facts"];
+}
+
+/**
+ * Props of the CaseStudyDiagram component.
+ * @property project - Case study id, for the image folder.
+ * @property diagram - Diagram file, alt text and caption.
+ */
+export interface CaseStudyDiagramProps {
+  project: string;
+  diagram: NonNullable<CaseStudyText["chapters"][number]["diagram"]>;
+}
+
+/**
+ * Props of the FeatureGrid component.
+ * @property id - Section id, for links to the section.
+ * @property project - Case study id, for the image folder.
+ * @property text - Case study text in the page language.
+ */
+export interface FeatureGridProps {
+  id: string;
+  project: string;
+  text: CaseStudyText;
+}
+
+/**
+ * Props of the StackLayers component.
+ * @property layers - The layers of the stack, top first.
+ */
+export interface StackLayersProps {
+  layers: CaseStudyText["stack"]["layers"];
+}
+
+/**
+ * Props of the RoadmapTimeline component.
+ * @property id - Section id, for links to the section.
+ * @property number - Chapter number, shown as the cropped number.
+ * @property roadmap - Roadmap text and steps.
+ */
+export interface RoadmapTimelineProps {
+  id: string;
+  number: number;
+  roadmap: CaseStudyText["roadmap"];
+}
+
+/**
+ * Props of the NextProjectCard component.
+ * @property next - Card text.
+ * @property href - Link target.
+ */
+export interface NextProjectCardProps {
+  next: CaseStudyText["next"];
+  href: string;
 }
