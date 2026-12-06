@@ -1,6 +1,6 @@
 # 0010. CI checks, preview deploys and repository automation
 
-- **Status:** Accepted
+- **Status:** Accepted. The Dependencies section is superseded by [0020](0020-dependency-updates.md).
 - **Date:** 2026-12-02
 
 ## Context

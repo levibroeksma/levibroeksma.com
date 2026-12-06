@@ -30,6 +30,8 @@ const nl = {
   "experience.now": "nu",
   "stack.kicker": "// stack",
   "stack.core": "full",
+  "stack.pause": "pauze",
+  "stack.play": "afspelen",
   "projects.kicker": "// projecten",
   "projects.headingLead": "Een paar dingen die ik",
   "projects.headingAccent": "gebouwd",
