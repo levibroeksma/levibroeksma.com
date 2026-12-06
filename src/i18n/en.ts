@@ -28,6 +28,8 @@ const en: UiStrings = {
   "experience.now": "now",
   "stack.kicker": "// stack",
   "stack.core": "full",
+  "stack.pause": "pause",
+  "stack.play": "play",
   "projects.kicker": "// projects",
   "projects.headingLead": "A few things I’ve",
   "projects.headingAccent": "built",

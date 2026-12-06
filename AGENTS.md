@@ -60,19 +60,19 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 ### Workflow
 
 - Before considering work done, run `pnpm check` (typecheck, lint, format check, unit tests, build, link check, end-to-end tests). CI runs the same command.
-- Never push to `main`. All changes go through a pull request.
+- Every PR targets `acceptance`. Merging it deploys the acceptance site, where Levi tests and approves. `main` is production and only changes by a promotion PR from `acceptance` ([ADR 0019](docs/decisions/0019-acceptance-branch-and-promotion.md)). Never push to `acceptance` or `main` directly.
 - **Only Levi merges.** Never merge a PR and never enable auto-merge.
 
 ### Branches
 
 - Name every branch `<type>/<short-kebab-description>`, optionally with an issue number: `feat/contact-form`, `fix/12-nl-date-format`, `docs/adr-preview-deploys`.
 - `<type>` is one of the Conventional Commit types below. Lowercase letters, digits and hyphens only.
-- Don't use tool-generated names such as `claude/…`. If your environment suggests or checks out such a branch, create a correctly named branch from the latest `main` instead and push that. This rule is Levi's standing permission to do so.
+- Don't use tool-generated names such as `claude/…`. If your environment suggests or checks out such a branch, create a correctly named branch from the latest `acceptance` instead and push that. This rule is Levi's standing permission to do so.
 - A `Branch name` check fails the PR otherwise. See [ADR 0009](docs/decisions/0009-git-workflow.md).
 
 ### Commits, PR titles and versions
 
-- PRs are squash-merged, so **the PR title becomes the commit on `main`**. It must be a Conventional Commit: `type(scope): summary`, with an imperative, lowercase summary and no trailing period. A `PR title` check enforces it. The type describes the change; it doesn't decide the version.
+- PRs into `acceptance` are squash-merged, so **the PR title becomes the commit**, and later reaches `main` unchanged. It must be a Conventional Commit: `type(scope): summary`, with an imperative, lowercase summary and no trailing period. A `PR title` check enforces it. The type describes the change; it doesn't decide the version.
 - Types (see [ADR 0009](docs/decisions/0009-git-workflow.md)):
 
   | Type                                                        | Use for                                                  |
@@ -87,23 +87,19 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 - Common scopes: `content`, `i18n`, `cv`, `contact`, `worker`, `design`, `deps`.
 - Write branch commits in the same format (`.gitmessage`), small and focused, with a body that explains why.
 - Fill in the PR body from `.github/pull_request_template.md`, and link the issue with `Closes #N`.
-- Write the PR body's **Release notes** section: one to three lines on what the PR changes, for someone reading the changelog. No version bumps, tooling, process or co-author lines. Merging publishes it as the GitHub Release notes under a heading for the title's type, and the `PR title` check fails if it's empty (not needed for Dependabot or `other: no raise`). See [ADR 0015](docs/decisions/0015-release-notes-from-pr.md).
-- Never create tags or GitHub Releases by hand, and never edit `CHANGELOG.md` (it only points to GitHub Releases, ADR 0017). Change `version` in `package.json` only with `pnpm bump`.
+- Write the PR body's **Release notes** section: one to three lines on what the PR changes, for someone reading the changelog. No version bumps, tooling, process or co-author lines. The promotion PR combines these sections under a heading for each title's type, and the `PR title` check fails if it's empty (not needed for dependency update PRs). See [ADR 0015](docs/decisions/0015-release-notes-from-pr.md).
+- Never create tags or GitHub Releases by hand, and never edit `CHANGELOG.md` (it only points to GitHub Releases, ADR 0017). The git tag is the version: don't add a `version` to `package.json`.
 
-### Version bump: ask before every PR, bump in the PR
+### Releases: promote acceptance to main, ask the version there
 
-Every PR raises the version in its own `package.json`, and merging it into `main` releases that version ([ADR 0014](docs/decisions/0014-release-on-merge.md)). **Before opening a PR, always ask the person which bump it gets, and wait for the answer. Never choose it yourself.** Claude Code: use the `version-bump` skill ([.claude/skills/version-bump/SKILL.md](.claude/skills/version-bump/SKILL.md)); a hook blocks PR creation until the PR body records the person's choice.
+PRs into `acceptance` have no version. A release is one promotion PR from `acceptance` to `main` that carries every PR merged into acceptance since the last release ([ADR 0019](docs/decisions/0019-acceptance-branch-and-promotion.md)). Open one only when Levi asks for a release. **Before opening it, always ask the person which bump it gets, and wait for the answer. Never choose it yourself.** Claude Code: use the `version-bump` skill ([.claude/skills/version-bump/SKILL.md](.claude/skills/version-bump/SKILL.md)); a hook blocks a PR into `main` until its body records the person's choice.
 
-1. Run `pnpm bump:suggest`. It prints a suggested bump with a reason, and the versions each option gives on top of `main`.
+1. Run `pnpm release:suggest`. It prints a suggested bump with a reason, and the versions each option gives on top of the latest release tag.
 2. Ask one question with exactly four options: **major**, **minor**, **patch** and **other**. Mark the suggestion as recommended and include its reason. Use your environment's question tool (a decision card or `AskUserQuestion`); otherwise ask in plain text. The person's answer overrules the suggestion. If they choose other, ask the follow-up: an exact version, or no raise.
-3. Run `pnpm bump <major|minor|patch|x.y.z|none>` and commit the `package.json` change on the branch.
-4. Put the `Version:` line at the top of the PR body: `Version: minor (suggested: patch, chosen by Levi)`, or `Version: other: 1.0.0 (…)` / `Version: other: no raise (…)`.
+3. Run `pnpm release:body <major|minor|patch|x.y.z|none> <their name> > body.md`. It writes the Version line (`Version: minor (suggested: patch, chosen by Levi)`), the combined release notes of all included PRs, and the list of PRs.
+4. Open the PR with head `acceptance`, base `main`, a title such as `chore(release): v0.14.0`, and that body (with the attribution lines, if any, above it).
 
-The `PR title` check fails if the line is missing, doesn't name who chose, or `package.json` isn't exactly that bump above `main`.
-
-When `main` moves (another PR merged), the branch must be updated before merging: merge `main` in, resolve the `package.json` conflict by running `pnpm bump` again with the same answer, and push. Ask again only if the PR's contents changed meaningfully.
-
-- A merge to `main` with a new version tags `vX.Y.Z`, publishes a GitHub Release and (once the Worker exists) deploys. A merge without a version change (other: no raise, Dependabot) doesn't release.
+Levi merges it with a merge commit. That tags `vX.Y.Z`, publishes a GitHub Release with the promotion's release notes, and deploys production. `other: no raise` merges without a release. The `PR title` check fails a PR into `main` from any other branch than `acceptance`, or without a Version line that names who chose.
 
 ### CI and automation
 
@@ -111,7 +107,7 @@ When `main` moves (another PR merged), the branch must be updated before merging
 - Pin third-party GitHub Actions to a full commit SHA with the version in a comment, and give workflows least-privilege `permissions`.
 - Renovate opens grouped dependency update PRs into `acceptance` on Mondays, only for versions at least 48 hours old. Breaking (major) updates open as draft PRs labelled `breaking`, with a manual test checklist ([ADR 0020](docs/decisions/0020-dependency-updates.md)). Don't merge them; Levi does.
 - `pnpm-workspace.yaml` sets `minimumReleaseAge: 2880`, so pnpm installs only versions at least 48 hours old. Never lower or bypass it.
-- When a ruleset or workflow job name changes, update `.github/rulesets/main.json` and the docs in the same PR.
+- When a ruleset or workflow job name changes, update `.github/rulesets/` and the docs in the same PR.
 
 ## Commands
 
@@ -128,7 +124,7 @@ When `main` moves (another PR merged), the branch must be updated before merging
 | `pnpm linkcheck`                    | Check internal links in `dist/` (run after `pnpm build`)                  |
 | `pnpm test:e2e`                     | End-to-end and accessibility tests (Playwright with axe), against `dist/` |
 | `pnpm check`                        | All of the above, in CI order                                             |
-| `pnpm bump:suggest`                 | Suggest the version bump for the current branch (ask before every PR)     |
-| `pnpm bump <choice>`                | Set `package.json` to the chosen bump above `main`                        |
+| `pnpm release:suggest`              | Suggest the version bump for promoting `acceptance` to `main`             |
+| `pnpm release:body <choice> <name>` | Write the promotion PR body: Version line, combined release notes         |
 
 The first time, install the Playwright browser with `pnpm exec playwright install chromium`.

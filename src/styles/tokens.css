@@ -37,6 +37,10 @@
   --color-number: color-mix(in srgb, var(--color-accent) 13%, transparent);
   --color-number-active: color-mix(in srgb, var(--color-accent) 30%, transparent);
   --color-ring: color-mix(in srgb, var(--color-accent) 20%, transparent);
+  --color-orbit-1: light-dark(#08728a, #3fc3dc);
+  --color-orbit-2: var(--color-accent);
+  --color-orbit-3: light-dark(#7140d9, #a27dff);
+  --color-orbit-4: light-dark(#b8358f, #e07bc4);
   --color-ink-subtle: color-mix(in srgb, var(--color-ink-muted) 75%, var(--color-bg));
 
   /* Typography */

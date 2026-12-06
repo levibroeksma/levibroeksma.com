@@ -1,6 +1,5 @@
 {
   "name": "levibroeksma.com",
-  "version": "0.13.3",
   "private": true,
   "description": "Levi Broeksma's portfolio and online CV",
   "type": "module",
@@ -20,8 +19,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "linkcheck": "node scripts/check-links.mjs",
-    "bump:suggest": "node scripts/version-bump.mjs suggest",
-    "bump": "node scripts/version-bump.mjs apply",
+    "release:suggest": "git fetch --tags origin main acceptance && node scripts/version-bump.mjs suggest",
+    "release:body": "node scripts/promote.mjs",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build && pnpm linkcheck && pnpm test:e2e"
   },
   "dependencies": {

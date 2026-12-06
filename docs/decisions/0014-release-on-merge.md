@@ -1,6 +1,6 @@
 # 0014. Bump the version in the PR, release on merge
 
-- **Status:** Accepted
+- **Status:** Superseded by [0019](0019-acceptance-branch-and-promotion.md)
 - **Date:** 2026-12-03
 
 ## Context

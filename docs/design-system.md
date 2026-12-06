@@ -60,6 +60,10 @@ All colours are tokens. Values are `light / dark`.
 | `--color-number`             | accent 13%            | accent 13%             | Faint cropped numbers                       |
 | `--color-number-active`      | accent 30%            | accent 30%             | Cropped number in the highlighted card      |
 | `--color-ring`               | accent 20%            | accent 20%             | Circle line shared by stacked cards         |
+| `--color-orbit-1`            | `#08728a`             | `#3fc3dc`              | Atom orbit 01 (data and cloud), cyan        |
+| `--color-orbit-2`            | accent                | accent                 | Atom orbit 02 (backend), blue               |
+| `--color-orbit-3`            | `#7140d9`             | `#a27dff`              | Atom orbit 03 (frontend), violet            |
+| `--color-orbit-4`            | `#b8358f`             | `#e07bc4`              | Atom orbit 04 (tools), pink                 |
 | `--color-ink-subtle`         | muted 75% in bg       | muted 75% in bg        | Inactive phone menu links (large text only) |
 
 ### Contrast (WCAG 2.2 AA)
@@ -142,7 +146,7 @@ Display type uses `--tracking-display` (`-0.02em`). Navigation links are lowerca
 - **Cropped number:** Outfit 800 at `--text-number`, letter-spacing `-0.06em`, filled with `--color-number`, placed at `left: -0.24em` so about 55% of the leading 0 shows. Unlike the hero's outlined years number, it has a fill and no stroke. Decorative (`aria-hidden`).
 - **Cropped year:** the same faint Outfit 800 number at `--text-year`, anchored to a card's bottom-right corner (`right: -0.08em`, `bottom: -0.16em`) so it is cropped off two edges. Card text keeps a max width so it wraps before the year. Decorative (`aria-hidden`).
 - **Shared ring:** one circle drawn through several stacked cards, visible inside the cards but not in the gaps: a 2px `--color-ring` line, no fill. Each card draws its own slice with the same centre (positioned per card, clipped by the card's `overflow: hidden`). It stays clear of the cropped numbers.
-- **Orbit:** concentric shared rings (2px `--color-ring`, no fill) around a core disc, with glass tags centred on the rings and spread evenly. Each ring is rotated so its tags fall between the tags of the next ring, and no tag touches another tag, the core or a ring number. Ring numbers 01 to 04 sit at the top of each ring in mono `--color-accent` on a `--color-bg` patch that cuts a gap into the line. On phones the rings become 1:2 ovals so every tag has room. A ring may leave its top slot empty so its number has room. Rings, core and numbers are decorative (`aria-hidden`).
+- **Atom:** a core disc with tilted electron orbits around it, seen in 3D. Each orbit has its own colour (`--color-orbit-1` to `--color-orbit-4`): a 2px line at 38% (60% for the near half, which is drawn over the core), and the dot and border of its tags. Tags move slowly along their orbit; on the far half they shrink to 82%, fade to 60% and pass behind the core. Every tag stays readable. Orbits and core are decorative (`aria-hidden`).
 
 ## Components
 
@@ -244,16 +248,16 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - Semantics: a `<section>` with an `<h2>`; the roles are an ordered list with `<h3>` company names and `<time>` elements for the dates.
 - Build: roles come from the `cv` collection (`start` and optional `end` as `YYYY` or `YYYY-MM`); a role without `end` is the current one, gets the highlight and the pill. Dates use the short month of the page language (`formatRoleDate()`). The heading and intro are UI strings. The intro does not name a number of years, so it cannot disagree with the hero.
 
-### StackSection ("Orbit with numbered rings")
+### StackSection ("Atom")
 
-- Below the ExperienceSection. Heading column on the left (about 40%), the orbit on the right (about 60%, square, max about 41.25rem), vertically centred, gap about 2.5rem. Soft radial glow behind the orbit.
-- **Heading column:** kicker in mono accent ("// stack"), a heading in `--font-display` (3.75rem desktop, 2.875rem phone) with an italic accent phrase, one line of intro in `--text-lead` muted, then the key: four mono 0.8125rem muted rows, each starting with its number in `--color-accent` ("01 data & cloud", "02 backend", "03 frontend", "04 tools").
-- **Orbit:** the orbit effect. A core disc (card gradient, glass border) reads "full _stack_" in `--font-display`. Rings at 19%, 28%, 37.5% and 48% of the orbit width from the centre; inside out 01 data and cloud, 02 backend, 03 frontend, 04 tools (operating systems, editors and AI tools, design and planning tools). The tools ring has 14 slots with the top one left free for its number. Tags are StackTags without threads, slightly smaller towards the centre (0.8125rem, 0.78125rem, 0.75rem, 0.75rem).
-- **Phone:** heading, intro and the key in two columns first, then the orbit at full width with 1:2 oval rings (rings at 18%, 28%, 37% and 46%); tags 0.625rem.
+- Below the ExperienceSection. Heading column on the left (about 40%), the atom on the right (about 60%, max 41.25rem wide, aspect 660:380), vertically centred, gap about 2.5rem. Soft radial glow behind the atom. Approved by Levi on 6 December 2026 (mockup in the project files, `design/stack-atom-v1/`); it replaces the "Orbit with numbered rings".
+- **Heading column:** kicker in mono accent ("// stack"), a heading in `--font-display` (3.75rem desktop, 2.875rem phone) with an italic accent phrase, one line of intro in `--text-lead` muted, then the legend: four mono 0.8125rem muted rows, each starting with a short 2px line and its number in the orbit colour ("01 data & cloud", "02 backend", "03 frontend", "04 tools"). Hovering a row lights up its orbit and tags and dims the others. Under the legend a glass pill button "pauze" / "pause" (mono, pause icon) stops the motion and becomes "afspelen" / "play".
+- **Atom:** the atom effect. A core disc (card gradient, glass border, 23% of the atom width) reads "full _stack_" in `--font-display`. Orbits inside out: 01 data and cloud, 02 backend, 03 frontend, 04 tools (operating systems, editors and AI tools, design and planning tools), with radii of 17.6%, 26.7%, 37.6% and 48.8% of the atom width, tilts of 58°, 62°, 64° and 66°, and screen rotations of −58°, 52°, −24° and 14°. Inner orbits turn faster: about 72 seconds per turn for 01 to 3 minutes for 04. Tags are glass tags with an orbit-coloured dot and border, `--text-label` (01: `--text-mono-md`).
+- **Motion:** hovering the atom slows it to a quarter of its speed. The animation runs only while the atom is in view and the tab is visible. With reduced motion the tags hold still at their start positions and the pause button is hidden. Without JavaScript the tags show at their start positions.
+- **Phone and tablet:** the atom keeps its 41.25rem width. On phones it is centred on the core under the heading column, and the outer orbits run off both screen edges (the page clips them, it never scrolls sideways). Tablet (56em to 75em): one column, the atom centred under the heading.
 - No skill levels or bars. Content: the groups and their tools per language, from content, not the component.
-- Semantics: a `<section>` with an `<h2>`; the orbit is a list of groups (visually hidden `<h3>` per group, in key order) each with a list of tools.
-- Tablet (56em to 75em): one column, the orbit centred under the heading at its desktop size, so the desktop tag positions apply.
-- Build: `orbitPoints()` places the tags from the ring radius and a start angle per ring (desktop 74.8°, 36.1°, 19.3° and −64.3°, measured from the mockup; phone 68°, 42°, 22.5° and −64.3°). The phone frontend ring turns 22.5° instead of the mockup's 23°, because at 23° two pairs of tags touched. An e2e test checks that no tags overlap at 1280 and 390px. The heading, intro and groups come from the `stack` collection; the intro names no number of tools, so it cannot go stale.
+- Semantics: a `<section>` with an `<h2>`; the atom holds a list of groups (visually hidden `<h3>` per group, in legend order) each with a list of tools. The legend is `aria-hidden`.
+- Build: `src/lib/atom.ts` holds the orbits, `atomPoint()` (a tag's place and depth at a moment) and `initAtom()` (the animation loop, pause button and legend hover). The atom is a size container; tags are placed with `translate` in `cqi`, so the layout scales with the atom. The server renders the start positions. The heading, intro and groups come from the `stack` collection.
 
 ### ProjectsSection ("Carousel")
 
