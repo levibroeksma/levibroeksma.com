@@ -1,12 +1,6 @@
 <!--
-Title: Conventional Commit, e.g. `feat(cv): add education section`. It becomes the squash commit on main.
--->
-
-Version: <!-- major | minor | patch | other: x.y.z | other: no raise --> (suggested: <!-- from `pnpm bump:suggest` -->, chosen by <!-- the person who answered -->)
-
-<!--
-Ask the person before opening the PR; agents never choose (ADR 0014).
-Then run `pnpm bump <choice>` and commit package.json. Merging releases the new version.
+Base branch: acceptance. Title: Conventional Commit, e.g. `feat(cv): add education section`. It becomes the squash commit.
+A promotion from acceptance to main uses the body from `pnpm release:body` instead of this template (ADR 0019).
 -->
 
 ## Release notes
@@ -14,7 +8,7 @@ Then run `pnpm bump <choice>` and commit package.json. Merging releases the new 
 <!--
 One to three lines for the GitHub Release, for someone reading the changelog:
 what changed on the site or in the repo. No version bumps, tooling or process.
-It appears under a heading for the title's type (Features, Fixes, Documentation, ...).
+The release that carries this PR lists it under a heading for the title's type (Features, Fixes, Documentation, ...).
 -->
 
 ## What and why

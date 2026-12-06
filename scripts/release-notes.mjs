@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // @ts-check
 /**
- * Release notes from the merged pull request (ADR 0015). Each PR has a short
- * "## Release notes" section; the release workflow publishes it under a
- * heading for the PR title's type, with the PR and compare links. The notes
- * never come from the squash commit message, so commit trailers
- * (Co-authored-by, Claude-Session) and version-bump commits stay out.
+ * Release notes from pull requests (ADR 0015, ADR 0019). Each PR into
+ * acceptance has a short "## Release notes" section. The promotion PR to main
+ * combines those sections under headings for each PR title's type, and the
+ * release workflow publishes the promotion's section with a compare link.
+ * The notes never come from commit messages, so commit trailers
+ * (Co-authored-by, Claude-Session) stay out.
  *
- *   node scripts/release-notes.mjs build   print the notes (PR_TITLE, PR_BODY, PR_NUMBER, REPO, TAG, PREVIOUS_TAG env)
+ *   node scripts/release-notes.mjs build   print the release notes (PR_BODY, PR_NUMBER, REPO, TAG, PREVIOUS_TAG env)
  *   node scripts/release-notes.mjs check   check a PR has notes (PR_BODY, BRANCH env)
  */
 import { fileURLToPath } from "node:url";
@@ -21,6 +22,19 @@ const headings = /** @type {Record<string, string>} */ ({
   revert: "Reverts",
 });
 
+/** The order of the headings in combined notes. */
+const headingOrder = [
+  "Breaking changes",
+  "Features",
+  "Fixes",
+  "Performance",
+  "Documentation",
+  "Reverts",
+  "Maintenance",
+  "Changes",
+];
+
+const automationBranchPattern = /^(dependabot|renovate)\//;
 const trailerPattern = /^\s*(co-authored-by|claude-session|signed-off-by)\s*:/i;
 const noRaisePattern = /^Version:\s*other:\s*no raise\b/im;
 
@@ -69,27 +83,69 @@ export function summaryOf(title) {
 }
 
 /**
- * The GitHub Release notes for a merged PR.
- * @param {{ title: string, body: string, number?: string | undefined, repo: string, tag: string, previousTag?: string | undefined }} release
+ * One PR's notes as list items that each end with a link to the PR. Notes
+ * that are already a list keep their items; other text becomes one item.
+ * @param {string} notes
+ * @param {string} link
  */
-export function buildReleaseNotes({ title, body, number, repo, tag, previousTag }) {
-  const text = releaseNotesSection(body) || summaryOf(title);
-  const links = [];
-  if (number) links.push(`[#${number}](https://github.com/${repo}/pull/${number})`);
-  if (previousTag) {
-    links.push(`[Full changelog](https://github.com/${repo}/compare/${previousTag}...${tag})`);
+export function asListItems(notes, link) {
+  const lines = notes
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const items = [];
+  for (const line of lines) {
+    const item = /^[-*]\s+(.*)$/.exec(line);
+    if (item) items.push(item[1] ?? "");
+    else if (items.length) items[items.length - 1] += ` ${line}`;
+    else items.push(line);
   }
-  return [`### ${headingFor(title)}`, text, links.join(" · ")].filter(Boolean).join("\n\n") + "\n";
+  return items.map((item) => `- ${item} (${link})`).join("\n");
 }
 
 /**
- * Checks a PR has release notes. Dependabot PRs and PRs without a version
- * raise don't release, so they don't need them.
+ * The combined release notes for a promotion: each PR's notes, or its title
+ * summary when it has none, grouped under the heading for its title's type.
+ * @param {{ number: number | string, title: string, body: string }[]} pulls
+ * @param {string} repo owner/name
+ */
+export function combineReleaseNotes(pulls, repo) {
+  /** @type {Map<string, string[]>} */
+  const groups = new Map();
+  for (const pull of pulls) {
+    const heading = headingFor(pull.title);
+    const link = `[#${pull.number}](https://github.com/${repo}/pull/${pull.number})`;
+    const notes = releaseNotesSection(pull.body) || summaryOf(pull.title);
+    groups.set(heading, [...(groups.get(heading) ?? []), asListItems(notes, link)]);
+  }
+  return headingOrder
+    .filter((heading) => groups.has(heading))
+    .map((heading) => `### ${heading}\n\n${(groups.get(heading) ?? []).join("\n")}`)
+    .join("\n\n");
+}
+
+/**
+ * The GitHub Release notes for a merged promotion PR.
+ * @param {{ body: string, number?: string | undefined, repo: string, tag: string, previousTag?: string | undefined }} release
+ */
+export function buildReleaseNotes({ body, number, repo, tag, previousTag }) {
+  const text = releaseNotesSection(body);
+  const links = [];
+  if (number) links.push(`[Promotion #${number}](https://github.com/${repo}/pull/${number})`);
+  if (previousTag) {
+    links.push(`[Full changelog](https://github.com/${repo}/compare/${previousTag}...${tag})`);
+  }
+  return [text, links.join(" · ")].filter(Boolean).join("\n\n") + "\n";
+}
+
+/**
+ * Checks a PR has release notes. Dependency update PRs fall back to their
+ * title, and a promotion without a version raise doesn't release.
  * @param {{ body: string, branch: string }} pr
  * @returns {string[]} the problems; empty when it passes
  */
 export function checkReleaseNotes({ body, branch }) {
-  if (/^dependabot\//.test(branch) || noRaisePattern.test(body)) return [];
+  if (automationBranchPattern.test(branch) || noRaisePattern.test(body)) return [];
   if (releaseNotesSection(body)) return [];
   return [
     'Fill in the "## Release notes" section of the PR body: one to three lines on what this PR changes, for the GitHub Release (see .github/pull_request_template.md).',
@@ -106,7 +162,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   } else {
     process.stdout.write(
       buildReleaseNotes({
-        title: env["PR_TITLE"] ?? "",
         body: env["PR_BODY"] ?? "",
         number: env["PR_NUMBER"] || undefined,
         repo: env["REPO"] ?? "",
