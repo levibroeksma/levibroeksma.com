@@ -19,7 +19,7 @@ const profile = await getEntry("profile", locale);
 if (!profile) throw new Error(`Missing profile content for ${locale}`);
 ---
 
-<header class={classNames("site-header", overlay && "site-header-overlay")}>
+<header class={classNames("site-header", overlay && "site-header-overlay")} data-site-header>
   <div class="site-header-inner">
     <a class="logo" href={home}>
       Levi.
@@ -55,15 +55,46 @@ if (!profile) throw new Error(`Missing profile content for ${locale}`);
   />
 </header>
 
+<script>
+  for (const header of document.querySelectorAll<HTMLElement>("[data-site-header]")) {
+    const update = () => header.toggleAttribute("data-scrolled", window.scrollY > 0);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+  }
+</script>
+
 <style>
   .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 50;
     padding: var(--space-8) var(--gutter);
+    transition: padding-block 0.2s ease;
+  }
+
+  .site-header::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-block-end: var(--border-hairline) solid var(--color-glass-border);
+    background: var(--color-glass);
+    backdrop-filter: blur(var(--blur-glass));
+    content: "";
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .site-header-overlay[data-scrolled] {
+    padding-block: var(--space-4);
+  }
+
+  .site-header[data-scrolled]::before {
+    opacity: 1;
   }
 
   .site-header-overlay {
-    position: absolute;
+    position: fixed;
     inset: 0 0 auto;
-    z-index: 5;
   }
 
   .site-header-inner {
@@ -123,6 +154,10 @@ if (!profile) throw new Error(`Missing profile content for ${locale}`);
   @media (width < 56em) {
     .site-header {
       padding: var(--space-5);
+    }
+
+    .site-header-overlay[data-scrolled] {
+      padding-block: var(--space-3);
     }
 
     .links,

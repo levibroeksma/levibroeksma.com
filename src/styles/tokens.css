@@ -84,6 +84,7 @@
   --space-16: 4rem;
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --content-max: 80rem;
+  --header-offset: 6rem;
   --section-gap: 11.25rem;
   --section-gap-about: 7.5rem;
   --section-gap-experience: 6.875rem;
