@@ -132,6 +132,7 @@ Display type uses `--tracking-display` (`-0.02em`). Navigation links are lowerca
 - Control sizes: `--size-control-lg` (3rem: carousel buttons, form fields), `--size-control` (2.875rem: follow rail buttons), `--size-control-sm` (2.625rem: footer social buttons).
 - Spacing scale on a 0.25rem base: `--space-1` (0.25rem) to `--space-16` (4rem).
 - `--gutter`: page side padding, 1.25rem on phones to 4rem on wide screens. `--content-max`: 80rem.
+- `--header-offset`: 6rem, the space the sticky header takes at the top of the viewport. In-page links land below it (`scroll-padding-block-start` on `html`), and sticky content starts below it.
 - Radius: `--radius-tag` (0.625rem) for tags, `--radius-icon` (0.875rem) for square icon buttons, `--radius-sheet` (1.25rem) for sheets and cards, `--radius-field` (0.75rem) for form fields, `--radius-card-glass` (1.625rem) for the footer's glass card on phones, `--radius-pill` for pills and buttons.
 
 ## Effects
@@ -156,6 +157,7 @@ Specified from the approved design. Built one by one in later PRs, each with its
 ### SiteHeader (desktop)
 
 - Open bar with no background, on top of the hero; padding `--space-8` vertical, `--gutter` horizontal.
+- Sticky on every screen size: it stays at the top of the viewport when the page scrolls. When the page is scrolled, the bar gets a glass layer (`--color-glass`, `--blur-glass` and a `--color-glass-border` hairline at the bottom) so its content stays readable over the page, and on pages where it lies over the hero its vertical padding shrinks to `--space-4` (`--space-3` below 56em). Both changes fade in over 0.2s. At the top of the page it is the open bar again.
 - Left: logo "Levi." in `--font-display` italic, 1.875rem, a link to the homepage.
 - Centre: page links in `--font-mono` `--text-label`, lowercase, `--color-ink-muted`, 2.25rem apart; the current page in `--color-ink` with `aria-current="page"`. No dot or underline. Only pages that exist are linked: "cv" and "projecten" are added when those pages are built.
 - Right: LanguageSwitch, ThemeToggle, then a glass pill "Neem contact op" / "Get in touch".
