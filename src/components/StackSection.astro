@@ -1,8 +1,9 @@
 ---
 import { getEntry } from "astro:content";
 import { useTranslations } from "@i18n";
-import { orbitPoints } from "@lib/orbit";
+import { atomOrbits, atomPoint, atomTagStyle, orbitMinorRadius } from "@lib/atom";
 import AccentText from "./AccentText.astro";
+import Icon from "./Icon.astro";
 import type { StackSectionProps as Props } from "./types";
 
 const { locale } = Astro.props;
@@ -11,43 +12,34 @@ const stack = await getEntry("stack", locale);
 if (!stack) throw new Error(`Missing stack content for ${locale}`);
 const { heading, intro, groups } = stack.data;
 
-const toolsSlots = 14;
-const rings = [
-  { radius: 19, phoneRadius: 18, start: 74.8, phoneStart: 68 },
-  { radius: 28, phoneRadius: 28, start: 36.1, phoneStart: 42 },
-  { radius: 37.5, phoneRadius: 37, start: 19.3, phoneStart: 22.5 },
-  {
-    radius: 48,
-    phoneRadius: 46,
-    start: -90 + 360 / toolsSlots,
-    phoneStart: -90 + 360 / toolsSlots,
-  },
-];
-const orbit = groups.flatMap((group, index) => {
-  const ring = rings[index];
-  if (!ring) return [];
-  const slots = index === rings.length - 1 ? toolsSlots : group.tools.length;
-  const desktop = orbitPoints(group.tools.length, ring.radius, ring.start, slots);
-  const phone = orbitPoints(group.tools.length, ring.phoneRadius, ring.phoneStart, slots);
-  const entry = {
-    ...group,
-    number: String(index + 1).padStart(2, "0"),
-    ring,
-    tools: group.tools.map((name, toolIndex) => ({
-      name,
-      style: [
-        `--x: ${desktop[toolIndex]?.x}%`,
-        `--y: ${desktop[toolIndex]?.y}%`,
-        `--phone-x: ${phone[toolIndex]?.x}%`,
-        `--phone-y: ${phone[toolIndex]?.y}%`,
-      ].join("; "),
-    })),
-  };
-  return [entry];
+const orbits = groups.flatMap((group, orbitIndex) => {
+  const orbit = atomOrbits[orbitIndex];
+  if (!orbit) return [];
+  const count = group.tools.length;
+  return [
+    {
+      ...group,
+      key: String(orbitIndex + 1),
+      number: String(orbitIndex + 1).padStart(2, "0"),
+      radius: orbit.radius,
+      minorRadius: orbitMinorRadius(orbit),
+      turn: orbit.turn,
+      tools: group.tools.map((name, index) => {
+        const style = atomTagStyle(atomPoint(orbitIndex, index, count, 0));
+        return {
+          name,
+          data: { "data-orbit": orbitIndex, "data-index": index, "data-count": count },
+          style: Object.entries(style)
+            .map(([property, value]) => `${property}: ${value}`)
+            .join("; "),
+        };
+      }),
+    },
+  ];
 });
 ---
 
-<section id="stack" class="stack" aria-labelledby="stack-heading">
+<section id="stack" class="stack" aria-labelledby="stack-heading" data-stack>
   <span class="glow" aria-hidden="true"></span>
   <div class="inner">
     <div class="heading">
@@ -57,43 +49,58 @@ const orbit = groups.flatMap((group, index) => {
       </h2>
       <p class="intro">{intro}</p>
       <ol class="key" aria-hidden="true">
-        {orbit.map((group) => (
-          <li>
+        {orbits.map((group) => (
+          <li data-key-orbit={group.key} data-color={group.key}>
             <span class="key-number">{group.number}</span>
             {group.name}
           </li>
         ))}
       </ol>
+      <button
+        type="button"
+        class="pause"
+        data-atom-pause
+        data-pause={translate("stack.pause")}
+        data-play={translate("stack.play")}
+        hidden
+      >
+        <Icon name="pause" class="pause-icon" />
+        <Icon name="play" class="play-icon" />
+        <span data-label>{translate("stack.pause")}</span>
+      </button>
     </div>
-    <div class="orbit">
-      {orbit.map((group) => (
-        <span
-          class="ring"
-          aria-hidden="true"
-          style={`--radius: ${group.ring.radius}%; --phone-radius: ${group.ring.phoneRadius}%`}
-        />
-      ))}
-      {orbit.map((group) => (
-        <span
-          class="ring-number"
-          aria-hidden="true"
-          style={`--radius: ${group.ring.radius}%; --phone-radius: ${group.ring.phoneRadius}%`}
-        >
-          {group.number}
-        </span>
-      ))}
+    <div class="atom" data-atom>
+      <svg class="orbits back" viewBox="-50 -28.79 100 57.58" aria-hidden="true">
+        {orbits.map((group) => (
+          <ellipse
+            rx={group.radius}
+            ry={group.minorRadius}
+            transform={`rotate(${group.turn})`}
+            data-color={group.key}
+          />
+        ))}
+      </svg>
       <div class="core" aria-hidden="true">
         <p>
           {translate("stack.core")} <i>stack</i>
         </p>
       </div>
+      <svg class="orbits front" viewBox="-50 -28.79 100 57.58" aria-hidden="true">
+        {orbits.map((group) => (
+          <path
+            d={`M${group.radius} 0A${group.radius} ${group.minorRadius} 0 0 1 ${-group.radius} 0`}
+            transform={`rotate(${group.turn})`}
+            data-color={group.key}
+          />
+        ))}
+      </svg>
       <ul class="groups">
-        {orbit.map((group, index) => (
-          <li class={`group group-${index + 1}`}>
+        {orbits.map((group) => (
+          <li class="group" data-color={group.key}>
             <h3 class="visually-hidden">{group.name}</h3>
             <ul>
               {group.tools.map((tool) => (
-                <li class="tool" style={tool.style}>
+                <li class="tool" style={tool.style} {...tool.data}>
                   {tool.name}
                 </li>
               ))}
@@ -105,10 +112,34 @@ const orbit = groups.flatMap((group, index) => {
   </div>
 </section>
 
+<script>
+  import { initAtom } from "@lib/atom";
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-stack]")) {
+    initAtom(root);
+  }
+</script>
+
 <style>
   .stack {
     position: relative;
     padding: 6rem var(--gutter) var(--section-gap-stack);
+  }
+
+  [data-color="1"] {
+    --orbit-color: var(--color-orbit-1);
+  }
+
+  [data-color="2"] {
+    --orbit-color: var(--color-orbit-2);
+  }
+
+  [data-color="3"] {
+    --orbit-color: var(--color-orbit-3);
+  }
+
+  [data-color="4"] {
+    --orbit-color: var(--color-orbit-4);
   }
 
   .glow {
@@ -177,60 +208,117 @@ const orbit = groups.flatMap((group, index) => {
   .key li {
     display: flex;
     gap: 0.875rem;
+    align-items: center;
+    transition: color 0.2s;
+  }
+
+  .key li::before {
+    inline-size: 1.125rem;
+    border-block-start: 2px solid var(--orbit-color);
+    content: "";
+  }
+
+  .key li:hover {
+    color: var(--color-ink);
   }
 
   .key-number {
     min-inline-size: 2ch;
-    color: var(--color-accent);
+    color: var(--orbit-color);
   }
 
-  .orbit {
+  .pause {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    margin-block-start: var(--space-8);
+    padding: 0.5625rem var(--space-4);
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-glass);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+  }
+
+  .pause[hidden] {
+    display: none;
+  }
+
+  .pause:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 0.125rem;
+  }
+
+  .pause :global(.icon) {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+  }
+
+  .pause :global(.play-icon),
+  .pause[data-paused] :global(.pause-icon) {
+    display: none;
+  }
+
+  .pause[data-paused] :global(.play-icon) {
+    display: block;
+  }
+
+  .atom {
     position: relative;
     justify-self: end;
     inline-size: 100%;
     max-inline-size: 41.25rem;
-    aspect-ratio: 1;
+    aspect-ratio: 660 / 380;
+    container-type: size;
   }
 
-  .ring,
-  .ring-number,
-  .core,
-  .tool {
+  .orbits {
     position: absolute;
-    translate: -50% -50%;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    pointer-events: none;
   }
 
-  .ring {
-    inset-block-start: 50%;
-    inset-inline-start: 50%;
-    inline-size: calc(2 * var(--radius));
-    block-size: calc(2 * var(--radius));
-    border: 2px solid var(--color-ring);
-    border-radius: 50%;
+  .back {
+    z-index: 1;
   }
 
-  .ring-number {
-    inset-block-start: calc(50% - var(--radius));
-    inset-inline-start: 50%;
-    padding: 0.125rem 0.375rem;
-    border-radius: 0.375rem;
-    background: var(--color-bg);
-    color: var(--color-accent);
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    font-weight: var(--weight-medium);
+  .front {
+    z-index: 3;
+  }
+
+  .orbits ellipse,
+  .orbits path {
+    fill: none;
+    stroke: color-mix(in srgb, var(--orbit-color) 38%, transparent);
+    stroke-width: 2px;
+    transition: stroke 0.25s;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .front path {
+    stroke: color-mix(in srgb, var(--orbit-color) 60%, transparent);
   }
 
   .core {
+    position: absolute;
     inset-block-start: 50%;
     inset-inline-start: 50%;
+    z-index: 2;
     display: grid;
     place-items: center;
-    inline-size: 23%;
+    inline-size: 23cqi;
     aspect-ratio: 1;
     border: var(--border-hairline) solid var(--color-glass-border);
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, var(--color-card), var(--color-surface));
+    box-shadow: 0 0 3.75rem -0.625rem color-mix(in srgb, var(--color-accent) 50%, transparent);
+    translate: -50% -50%;
   }
 
   .core p {
@@ -252,24 +340,74 @@ const orbit = groups.flatMap((group, index) => {
   }
 
   .tool {
-    inset-block-start: var(--y);
-    inset-inline-start: var(--x);
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    z-index: var(--layer);
+    display: flex;
+    gap: 0.4375rem;
+    align-items: center;
     padding: 0.4375rem 0.6875rem;
-    border: var(--border-hairline) solid var(--color-glass-border);
+    border: var(--border-hairline) solid color-mix(in srgb, var(--orbit-color) 55%, transparent);
     border-radius: var(--radius-tag);
     background: var(--color-glass);
-    font-size: 0.75rem;
+    font-size: var(--text-label);
     font-weight: var(--weight-medium);
     white-space: nowrap;
+    opacity: var(--opacity);
+    translate: calc(var(--x) * 1cqi - 50%) calc(var(--y) * 1cqi - 50%);
+    scale: var(--scale);
     backdrop-filter: blur(var(--blur-glass));
+    transition:
+      border-color 0.25s,
+      filter 0.25s;
   }
 
-  .group-1 .tool {
-    font-size: var(--text-label);
+  .tool::before {
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
+    border-radius: 50%;
+    background: var(--orbit-color);
+    content: "";
   }
 
-  .group-2 .tool {
-    font-size: 0.7813rem;
+  .group[data-color="1"] .tool {
+    padding: 0.5rem 0.8125rem;
+    font-size: var(--text-mono-md);
+  }
+
+  .atom[data-active] ellipse,
+  .atom[data-active] path {
+    stroke: color-mix(in srgb, var(--orbit-color) 10%, transparent);
+  }
+
+  .atom[data-active="1"] ellipse[data-color="1"],
+  .atom[data-active="1"] path[data-color="1"],
+  .atom[data-active="2"] ellipse[data-color="2"],
+  .atom[data-active="2"] path[data-color="2"],
+  .atom[data-active="3"] ellipse[data-color="3"],
+  .atom[data-active="3"] path[data-color="3"],
+  .atom[data-active="4"] ellipse[data-color="4"],
+  .atom[data-active="4"] path[data-color="4"] {
+    stroke: var(--orbit-color);
+  }
+
+  .atom[data-active] .group .tool {
+    filter: opacity(0.25);
+  }
+
+  .atom[data-active="1"] .group[data-color="1"] .tool,
+  .atom[data-active="2"] .group[data-color="2"] .tool,
+  .atom[data-active="3"] .group[data-color="3"] .tool,
+  .atom[data-active="4"] .group[data-color="4"] .tool {
+    border-color: var(--orbit-color);
+    filter: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pause {
+      display: none;
+    }
   }
 
   @media (56em <= width < 75em) {
@@ -277,7 +415,7 @@ const orbit = groups.flatMap((group, index) => {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .orbit {
+    .atom {
       justify-self: center;
     }
   }
@@ -302,38 +440,15 @@ const orbit = groups.flatMap((group, index) => {
       margin-block-start: var(--space-5);
     }
 
-    .orbit {
+    .pause {
+      margin-block-start: var(--space-5);
+    }
+
+    .atom {
+      inline-size: 41.25rem;
       max-inline-size: none;
-      margin-block-start: var(--space-8);
-      aspect-ratio: 1 / 2;
-    }
-
-    .ring {
-      inline-size: calc(2 * var(--phone-radius));
-      block-size: calc(2 * var(--phone-radius));
-    }
-
-    .ring-number {
-      inset-block-start: calc(50% - var(--phone-radius));
-      padding: 0.0625rem 0.3125rem;
-      font-size: 0.6563rem;
-    }
-
-    .core {
-      inline-size: 18%;
-    }
-
-    .core p {
-      font-size: var(--text-mono-md);
-    }
-
-    .tool,
-    .group-1 .tool,
-    .group-2 .tool {
-      inset-block-start: var(--phone-y);
-      inset-inline-start: var(--phone-x);
-      padding: var(--space-1) 0.4375rem;
-      font-size: 0.625rem;
+      margin-block-start: var(--space-4);
+      margin-inline: calc((100% - 41.25rem) / 2);
     }
   }
 </style>
