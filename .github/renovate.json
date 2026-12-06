@@ -18,7 +18,15 @@
   "packageRules": [
     {
       "matchUpdateTypes": ["major"],
-      "dependencyDashboardApproval": true
+      "draftPR": true,
+      "addLabels": ["breaking"],
+      "commitMessageSuffix": "(breaking)",
+      "prBodyNotes": [
+        "## ⚠️ Breaking update: test by hand before merging",
+        "{{depName}} goes from {{currentVersion}} to {{newVersion}}, a major version. This PR stays a draft until it is tested by hand.",
+        "**What is breaking:** read the breaking changes in the release notes below, from {{currentVersion}} up to {{newVersion}}, and note each one that affects this site.",
+        "**Check before continuing:**\n\n- [ ] Every breaking change in the release notes is handled in this PR, or does not apply\n- [ ] `pnpm check` passes locally\n- [ ] The preview deploy opens in Dutch and English, light and dark, on desktop and mobile\n- [ ] Navigation, the language redirect on `/`, and the contact form still work\n- [ ] No new warnings in `pnpm build` or in the browser console\n\nWhen everything is checked, mark the PR ready for review."
+      ]
     },
     {
       "matchManagers": ["npm"],

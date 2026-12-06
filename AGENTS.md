@@ -109,7 +109,7 @@ When `main` moves (another PR merged), the branch must be updated before merging
 
 - Required checks: `PR title`, `Branch name` and `CI`. Fix failures; never skip or disable a check or test to get green.
 - Pin third-party GitHub Actions to a full commit SHA with the version in a comment, and give workflows least-privilege `permissions`.
-- Renovate opens grouped dependency update PRs into `acceptance` on Mondays, only for versions at least 48 hours old ([ADR 0020](docs/decisions/0020-dependency-updates.md)). Don't merge them; Levi does.
+- Renovate opens grouped dependency update PRs into `acceptance` on Mondays, only for versions at least 48 hours old. Breaking (major) updates open as draft PRs labelled `breaking`, with a manual test checklist ([ADR 0020](docs/decisions/0020-dependency-updates.md)). Don't merge them; Levi does.
 - `pnpm-workspace.yaml` sets `minimumReleaseAge: 2880`, so pnpm installs only versions at least 48 hours old. Never lower or bypass it.
 - When a ruleset or workflow job name changes, update `.github/rulesets/main.json` and the docs in the same PR.
 
