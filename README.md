@@ -61,6 +61,15 @@ Once, before the first deploy:
 4. Turn on **Protect with Cloudflare Access** for that Worker, scope **All traffic**, with an Allow policy for your email (rule **Emails**, or **Email domain** with only the domain). Other Workers on the account are not affected.
 5. In Cloudflare One, add the **One-time PIN** login method (Settings → Authentication), so you can sign in with a code sent by email.
 
-To run the Worker locally against the built site: `pnpm build && pnpm exec wrangler dev`.
+To run the Worker locally against the built site: `pnpm build && pnpm exec wrangler dev`. For the contact form, copy `.dev.vars.example` to `.dev.vars`; it holds Cloudflare's Turnstile test secret. `wrangler dev` does not send real email.
+
+### Contact form
+
+Once per Cloudflare account ([ADR 0004](docs/decisions/0004-contact-form.md)):
+
+1. **Email Routing** on the zone: turn it on and verify the destination address. Replace the SPF record with the one Cloudflare suggests; keep one SPF record only.
+2. **Email Service**: onboard `levibroeksma.com` as a sending domain and add the DNS records it asks for.
+3. **Turnstile**: create a widget for the hostnames `levibroeksma.com` and `levibroeksma.workers.dev`, mode **Managed**. Put the site key in `src/lib/turnstile.ts`.
+4. Add the Turnstile secret key as the secret `TURNSTILE_SECRET_KEY` to both Workers, `levibroeksma` and `levibroeksma-acceptance`.
 
 See [ADR 0009](docs/decisions/0009-git-workflow.md), [ADR 0010](docs/decisions/0010-ci-and-automation.md) and [ADR 0019](docs/decisions/0019-acceptance-branch-and-promotion.md).

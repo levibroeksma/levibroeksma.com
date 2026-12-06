@@ -27,7 +27,7 @@ Astro (static output, TypeScript strict), content collections with Zod schemas, 
 
 - TypeScript strict. No `any` without a comment explaining why.
 - Prefer Astro components. Use a Vue or React island only when client-side state is needed.
-- Ship as little client-side JavaScript as possible. Forms must work without JavaScript.
+- Ship as little client-side JavaScript as possible. Forms must work without JavaScript. The contact form is the one exception, because Turnstile needs JavaScript ([ADR 0004](docs/decisions/0004-contact-form.md)); without it, the form shows another way to reach Levi.
 - Design leads the code. Don't build components or add styling, colours, fonts or other design values that aren't in the agreed design system.
 - Use design tokens (`src/styles/tokens.css`) for colour, spacing, type, and similar values. Don't hard-code those values. Style components with scoped `<style>` blocks; no utility framework (see [ADR 0012](docs/decisions/0012-design-system-foundations.md)).
 - Sizes are relative to the visitor's font size: `rem` (and `em` in media queries), never `px` except for hairline border, outline and stroke widths. Stylelint enforces it (see [ADR 0017](docs/decisions/0016-relative-units.md)).

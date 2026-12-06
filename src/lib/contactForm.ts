@@ -1,13 +1,120 @@
+import { loadTurnstile, type TurnstileApi } from "@lib/turnstile";
+import type { ContactStatus } from "@worker/contact";
+
+/** Message to show for each result. `fallback` points to LinkedIn. */
+export type StatusMessage = "sending" | "sent" | "invalid" | "limited" | "retry" | "fallback";
+
+const tokenTimeout = 15000;
+
+/** Picks the message for a result. After a second failure in a row, point to LinkedIn. */
+export function messageFor(status: ContactStatus, failures: number): StatusMessage {
+  if (status === "sent" || status === "invalid" || status === "limited") return status;
+  return failures >= 2 ? "fallback" : "retry";
+}
+
+function isContactStatus(value: unknown): value is ContactStatus {
+  return (
+    value === "sent" ||
+    value === "invalid" ||
+    value === "blocked" ||
+    value === "limited" ||
+    value === "failed"
+  );
+}
+
 /**
- * Holds the contact form until its handler exists: the browser checks the fields,
- * then the note under the button shows the content of the `data-form-status-message` template.
+ * Connects the contact form to `POST /api/contact`. Turnstile loads when the visitor
+ * first touches the form. The note under the button shows the result.
  */
 export function initContactForm(form: HTMLFormElement): void {
   const status = form.querySelector<HTMLElement>("[data-form-status]");
-  const message = form.querySelector<HTMLTemplateElement>("template[data-form-status-message]");
-  if (!status || !message) return;
-  form.addEventListener("submit", (event) => {
+  const widget = form.querySelector<HTMLElement>("[data-turnstile]");
+  const submit = form.querySelector<HTMLButtonElement>("button[type=submit]");
+  if (!status || !widget || !submit) return;
+
+  let busy = false;
+  let token = "";
+  let failures = 0;
+  let widgetId: string | undefined;
+  let turnstile: TurnstileApi | undefined;
+  let waiting: ((value: string) => void) | undefined;
+
+  const show = (message: StatusMessage) => {
+    const template = form.querySelector<HTMLTemplateElement>(
+      `template[data-status-message="${message}"]`,
+    );
+    if (template) status.replaceChildren(template.content.cloneNode(true));
+  };
+
+  const settle = (value: string) => {
+    token = value;
+    waiting?.(value);
+    waiting = undefined;
+  };
+
+  const start = async () => {
+    if (turnstile) return;
+    try {
+      turnstile = await loadTurnstile();
+      widgetId = turnstile.render(widget, {
+        sitekey: widget.dataset["sitekey"] ?? "",
+        language: document.documentElement.lang,
+        appearance: "interaction-only",
+        callback: settle,
+        "expired-callback": () => settle(""),
+        "error-callback": () => settle(""),
+      });
+    } catch {
+      turnstile = undefined;
+      settle("");
+    }
+  };
+
+  const nextToken = (): Promise<string> => {
+    if (token) return Promise.resolve(token);
+    return new Promise((resolve) => {
+      waiting = resolve;
+      window.setTimeout(() => settle(""), tokenTimeout);
+    });
+  };
+
+  form.addEventListener("focusin", () => void start(), { once: true });
+
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    status.replaceChildren(message.content.cloneNode(true));
+    if (busy) return;
+    busy = true;
+    submit.setAttribute("aria-disabled", "true");
+    form.setAttribute("aria-busy", "true");
+    show("sending");
+    void start();
+
+    let result: ContactStatus = "failed";
+    const formToken = await nextToken();
+    if (formToken) {
+      const body = new FormData(form);
+      body.set("cf-turnstile-response", formToken);
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body,
+          headers: { Accept: "application/json" },
+        });
+        const data: unknown = await response.json();
+        const reported = (data as { status?: unknown } | null)?.status;
+        if (isContactStatus(reported)) result = reported;
+      } catch {
+        result = "failed";
+      }
+    }
+
+    token = "";
+    if (turnstile && widgetId) turnstile.reset(widgetId);
+    failures = result === "failed" || result === "blocked" ? failures + 1 : 0;
+    if (result === "sent") form.reset();
+    show(messageFor(result, failures));
+    busy = false;
+    submit.removeAttribute("aria-disabled");
+    form.removeAttribute("aria-busy");
   });
 }
