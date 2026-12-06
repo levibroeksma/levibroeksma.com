@@ -23,3 +23,4 @@ Each significant decision is recorded as a short ADR. To record a new one, copy 
 | [0017](0017-release-history-backfill.md)        | One-off renumbering of the release history                     | Accepted                    |
 | [0018](0018-private-preview-before-launch.md)   | Private preview on workers.dev before launch                   | Accepted, amended by 0019   |
 | [0019](0019-acceptance-branch-and-promotion.md) | Acceptance branch, and releases by promotion to main           | Accepted                    |
+| [0020](0020-domain-on-cloudflare.md)            | levibroeksma.com on Cloudflare, acceptance on acc.             | Accepted                    |

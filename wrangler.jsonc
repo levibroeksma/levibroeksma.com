@@ -10,4 +10,11 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/"],
   },
+  "env": {
+    "acceptance": {
+      "workers_dev": false,
+      "preview_urls": true,
+      "routes": [{ "pattern": "acc.levibroeksma.com", "custom_domain": true }],
+    },
+  },
 }
