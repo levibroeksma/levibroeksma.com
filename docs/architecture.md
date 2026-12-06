@@ -37,16 +37,17 @@
 
 Content lives in Astro **content collections**, with schemas defined in Zod. A wrong field fails the build.
 
-| Collection   | Phase | Contents                                                                                              |
-| ------------ | ----- | ----------------------------------------------------------------------------------------------------- |
-| `profile`    | 1     | Name, headline, summary, contact links                                                                |
-| `experience` | 1     | Jobs: role, company, period, highlights                                                               |
-| `education`  | 1     | Degrees, courses, certificates                                                                        |
-| `skills`     | 1     | Grouped skills                                                                                        |
-| `projects`   | 2     | Project cards now (`projects.json`); case studies with a Markdown body, images, links and stack later |
-| `posts`      | 3     | Optional blog                                                                                         |
+| Collection    | Phase | Contents                                                                                  |
+| ------------- | ----- | ----------------------------------------------------------------------------------------- |
+| `profile`     | 1     | Name, headline, summary, contact links                                                    |
+| `experience`  | 1     | Jobs: role, company, period, highlights                                                   |
+| `education`   | 1     | Degrees, courses, certificates                                                            |
+| `skills`      | 1     | Grouped skills                                                                            |
+| `projects`    | 2     | Project cards (`projects.json`); `caseStudy: true` links a card to its case study         |
+| `caseStudies` | 2     | Structured case study pages (`case-studies.json`), rendered at `/{locale}/projects/{id}/` |
+| `posts`       | 3     | Optional blog                                                                             |
 
-Each entry holds both languages. Short fields use `{ nl, en }` objects. Long-form Markdown, such as project case studies, uses one file per language (`<slug>.nl.md` and `<slug>.en.md`). The build fails if a translation is missing.
+Each entry holds both languages. Short fields use `{ nl, en }` objects. Case studies are structured JSON, because their layout is made of fixed blocks (stats, chapters, features, roadmap) rather than free prose. Long-form Markdown, such as blog posts, uses one file per language (`<slug>.nl.md` and `<slug>.en.md`). The build fails if a translation is missing.
 
 ### Internationalisation
 
