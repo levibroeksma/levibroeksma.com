@@ -2,7 +2,7 @@
 export const testSiteKey = "1x00000000000000000000AA";
 
 /** Site key of the levibroeksma.com Turnstile widget. Site keys are public. */
-export const siteKey = testSiteKey;
+export const siteKey = "0x4AAAAAAGjQiRnWJ-nTfZz4";
 
 export const turnstileScriptUrl =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
