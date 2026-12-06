@@ -1,0 +1,197 @@
+---
+import { caseStudyImage } from "@lib/caseStudyAssets";
+import AccentText from "./AccentText.astro";
+import Card from "./Card.astro";
+import type { FeatureGridProps as Props } from "./types";
+
+const { project, text, id } = Astro.props;
+const { features, screens } = text;
+const items = features.items.map((item) => {
+  const screen = screens[item.screen];
+  return { ...item, screen, Screen: screen ? caseStudyImage(project, screen.file) : undefined };
+});
+---
+
+<section id={id} class="features" aria-labelledby={`${id}-heading`}>
+  <span class="number" aria-hidden="true">
+    04
+  </span>
+  <p class="kicker">// {features.kicker}</p>
+  <h2 id={`${id}-heading`}>
+    <AccentText text={features.heading} />
+  </h2>
+  <ul class="grid">
+    {items.map(({ title, body, screen, Screen }, index) => (
+      <Card as="li" class="feature" active={index === 0}>
+        {Screen && screen && (
+          <div class="shot">
+            <Screen role="img" aria-label={screen.alt} preserveAspectRatio="xMidYMin slice" />
+          </div>
+        )}
+        <h3>
+          <AccentText text={title} />
+        </h3>
+        <p>{body}</p>
+      </Card>
+    ))}
+    <Card as="li" class="feature feature-wide">
+      <div>
+        <h3>
+          <AccentText text={features.modes.title} />
+        </h3>
+        <p>{features.modes.body}</p>
+      </div>
+      <ul class="tags">
+        {features.modes.tags.map((tag) => (
+          <li>{tag}</li>
+        ))}
+      </ul>
+    </Card>
+    <Card as="li" class="feature feature-plain">
+      <h3>
+        <AccentText text={features.extra.title} />
+      </h3>
+      <p>{features.extra.body}</p>
+    </Card>
+  </ul>
+</section>
+
+<style>
+  .features {
+    position: relative;
+    max-inline-size: var(--content-max);
+    margin-inline: auto;
+    padding: var(--space-16) var(--gutter);
+    box-sizing: content-box;
+    scroll-margin-block-start: 6rem;
+  }
+
+  .number {
+    position: absolute;
+    inset-block-start: 3rem;
+    inset-inline-end: calc(var(--gutter) - 0.06em);
+    z-index: -1;
+    color: var(--color-number);
+    font-family: var(--font-body);
+    font-size: var(--text-number);
+    font-weight: 800;
+    line-height: 0.8;
+  }
+
+  .kicker {
+    margin: 0 0 var(--space-4);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-md);
+  }
+
+  h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-heading);
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-display);
+    line-height: 1;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin: var(--space-10) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .grid :global(.feature) {
+    padding: var(--space-4) var(--space-4) var(--space-6);
+  }
+
+  .shot {
+    overflow: hidden;
+    block-size: 15rem;
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: var(--radius-icon);
+    background: var(--color-surface);
+  }
+
+  .shot :global(svg) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  h3 {
+    margin: var(--space-4) 0 var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--text-title);
+    font-weight: var(--weight-regular);
+    line-height: 1.1;
+  }
+
+  .grid p {
+    margin: 0;
+    color: var(--color-ink-muted);
+    line-height: var(--leading-body);
+  }
+
+  .grid :global(.feature-wide) {
+    display: grid;
+    grid-column: span 3;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: var(--space-6);
+    align-items: center;
+    padding: var(--space-6);
+  }
+
+  .grid :global(.feature-plain) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-6);
+  }
+
+  .grid :global(.feature-wide) h3,
+  .grid :global(.feature-plain) h3 {
+    margin-block-start: 0;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags li {
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: var(--radius-tag);
+    background: var(--color-glass);
+    color: var(--color-ink);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+  }
+
+  @media (width < 56em) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .grid :global(.feature-wide) {
+      grid-column: auto;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .shot {
+      block-size: 10rem;
+    }
+
+    .number {
+      inset-block-start: 3rem;
+      font-size: 6rem;
+    }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+import { caseStudyImage } from "@lib/caseStudyAssets";
+import { classNames } from "@lib/classNames";
+import type { PhoneFrameProps as Props } from "./types";
+
+const { project, file, alt, class: className, ...attrs } = Astro.props;
+const Screen = caseStudyImage(project, file);
+---
+
+<figure class={classNames("phone", className)} {...attrs}>
+  <div class="screen">
+    <Screen role="img" aria-label={alt} />
+  </div>
+</figure>
+
+<style>
+  .phone {
+    margin: 0;
+    aspect-ratio: 9 / 19.5;
+    padding: 0.5rem;
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: 2.25rem;
+    background: linear-gradient(160deg, var(--color-card), var(--color-surface));
+    box-shadow: 0 2rem 5rem -1.5rem color-mix(in srgb, var(--color-accent) 50%, transparent);
+  }
+
+  .screen {
+    overflow: hidden;
+    block-size: 100%;
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: 1.75rem;
+    background: var(--color-surface);
+  }
+
+  .screen :global(svg) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+</style>

@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
-import { useTranslations } from "@i18n";
+import { localizedPath, useTranslations } from "@i18n";
 import { formatRoleDate } from "@lib/dates";
 import AccentText from "./AccentText.astro";
 import Card from "./Card.astro";
@@ -29,6 +29,7 @@ const projects = entries
       summary: data.summary[locale],
       cover: data.cover,
       coverAlt: data.coverAlt[locale],
+      href: data.caseStudy ? localizedPath(locale, `/projects/${id}/`) : undefined,
     };
   })
   .sort((first, second) => second.sortKey.localeCompare(first.sortKey));
@@ -59,7 +60,15 @@ const projects = entries
               sizes="(width < 56em) 17rem, 22rem"
             />
             <div class="text">
-              <h3>{project.name}</h3>
+              <h3>
+                {project.href ? (
+                  <a class="project-link" href={project.href}>
+                    {project.name}
+                  </a>
+                ) : (
+                  project.name
+                )}
+              </h3>
               <p class="meta">{project.meta}</p>
               <p class="summary">{project.summary}</p>
             </div>
@@ -200,6 +209,27 @@ const projects = entries
     font-size: var(--text-title);
     font-weight: var(--weight-regular);
     line-height: 1.05;
+  }
+
+  .project-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .project-link::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    content: "";
+  }
+
+  .project-link:focus-visible {
+    outline: none;
+  }
+
+  .project-link:focus-visible::after {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
   }
 
   .meta {

@@ -1,0 +1,136 @@
+---
+import PhoneFrame from "./PhoneFrame.astro";
+import type { CaseStudyStatsProps as Props } from "./types";
+
+const { project, text, label } = Astro.props;
+const fan = [text.screens[0], text.screens[1], text.screens[2]].filter(
+  (screen) => screen !== undefined,
+);
+---
+
+<section class="stats" aria-label={label}>
+  <div class="fan">
+    {fan.map((screen) => (
+      <PhoneFrame class="fan-phone" project={project} file={screen.file} alt={screen.alt} />
+    ))}
+  </div>
+  <dl class="numbers">
+    {text.stats.map((stat) => (
+      <div class="number">
+        <dt>// {stat.label}</dt>
+        <dd>
+          {stat.value}
+          {stat.suffix && <i>{stat.suffix}</i>}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  .stats {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-12);
+    align-items: center;
+    max-inline-size: var(--content-max);
+    margin-inline: auto;
+    padding: var(--space-16) var(--gutter);
+    box-sizing: content-box;
+  }
+
+  .fan {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 2%;
+    padding-block: var(--space-8) var(--space-12);
+  }
+
+  .fan::before {
+    position: absolute;
+    inset: 10% 5%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--color-glow), transparent);
+    content: "";
+  }
+
+  .fan :global(.fan-phone) {
+    flex: none;
+    inline-size: min(30%, 12rem);
+  }
+
+  .fan :global(.fan-phone:nth-child(1)) {
+    rotate: -8deg;
+    translate: 0 2rem;
+  }
+
+  .fan :global(.fan-phone:nth-child(2)) {
+    z-index: 1;
+    inline-size: min(35%, 14rem);
+  }
+
+  .fan :global(.fan-phone:nth-child(3)) {
+    rotate: 8deg;
+    translate: 0 2rem;
+  }
+
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-12) var(--space-8);
+    margin: 0;
+  }
+
+  .number {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-2);
+  }
+
+  dd {
+    margin: 0;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+    letter-spacing: var(--tracking-display);
+    line-height: 0.9;
+  }
+
+  dd i {
+    color: var(--color-accent);
+  }
+
+  dt {
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-sm);
+  }
+
+  @media (width < 56em) {
+    .stats {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+
+    .fan {
+      gap: 0;
+      padding-block-end: var(--space-8);
+    }
+
+    .fan :global(.fan-phone) {
+      inline-size: 7rem;
+    }
+
+    .fan :global(.fan-phone:nth-child(2)) {
+      inline-size: 9rem;
+      margin-inline: -0.5rem;
+    }
+
+    .numbers {
+      gap: var(--space-8) var(--space-4);
+    }
+  }
+</style>

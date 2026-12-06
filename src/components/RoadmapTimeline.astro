@@ -1,0 +1,197 @@
+---
+import AccentText from "./AccentText.astro";
+import type { RoadmapTimelineProps as Props } from "./types";
+
+const { roadmap, id, number } = Astro.props;
+---
+
+<section id={id} class="roadmap" aria-labelledby={`${id}-heading`}>
+  <span class="number" aria-hidden="true">
+    {String(number).padStart(2, "0")}
+  </span>
+  <div class="text">
+    <p class="kicker">// {roadmap.kicker}</p>
+    <h2 id={`${id}-heading`}>
+      <AccentText text={roadmap.heading} />
+    </h2>
+    {roadmap.paragraphs.map((paragraph) => (
+      <p class="body">{paragraph}</p>
+    ))}
+  </div>
+  <ol class="steps">
+    {roadmap.steps.map((step) => (
+      <li class="step" aria-current={step.current ? "step" : undefined}>
+        <span class="dot" aria-hidden="true" />
+        <span class="status">// {step.status}</span>
+        <span class="title">{step.title}</span>
+        <span class="description">{step.body}</span>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .roadmap {
+    position: relative;
+    max-inline-size: var(--content-max);
+    margin-inline: auto;
+    padding: var(--space-16) var(--gutter);
+    box-sizing: content-box;
+    scroll-margin-block-start: 6rem;
+  }
+
+  .number {
+    position: absolute;
+    inset-block-start: 1.5rem;
+    inset-inline-end: calc(var(--gutter) - 0.06em);
+    z-index: -1;
+    color: var(--color-number);
+    font-family: var(--font-body);
+    font-size: var(--text-number);
+    font-weight: 800;
+    line-height: 0.8;
+  }
+
+  .text {
+    max-inline-size: 40rem;
+  }
+
+  .kicker {
+    margin: 0 0 var(--space-4);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-md);
+  }
+
+  h2 {
+    margin: 0 0 var(--space-6);
+    font-family: var(--font-display);
+    font-size: var(--text-heading);
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-display);
+    line-height: 1;
+  }
+
+  .body {
+    margin: 0 0 var(--space-4);
+    color: var(--color-ink-muted);
+    line-height: var(--leading-body);
+  }
+
+  .steps {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-8);
+    margin: var(--space-8) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .steps::before {
+    position: absolute;
+    inset-block-start: 0.4375rem;
+    inset-inline: 0;
+    block-size: 0.125rem;
+    background: linear-gradient(
+      90deg,
+      var(--color-accent) 0 18%,
+      var(--color-ring) 30% 85%,
+      transparent
+    );
+    content: "";
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    gap: var(--space-1);
+    padding-block-start: var(--space-8);
+  }
+
+  .dot {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 1rem;
+    block-size: 1rem;
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    background: var(--color-bg);
+  }
+
+  .step[aria-current] .dot {
+    background: var(--color-accent);
+    box-shadow: var(--glow-dot);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .status {
+    margin-block-end: var(--space-1);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-md);
+  }
+
+  .title {
+    color: var(--color-ink-muted);
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    line-height: 1.2;
+  }
+
+  .step[aria-current] .title {
+    color: var(--color-ink);
+  }
+
+  .description {
+    color: var(--color-ink-muted);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .step[aria-current] .dot {
+      animation: none;
+    }
+  }
+
+  @media (width < 56em) {
+    .steps {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+      padding-inline-start: var(--space-8);
+    }
+
+    .steps::before {
+      inset-block: 0;
+      inset-inline: 0.4375rem auto;
+      inline-size: 0.125rem;
+      block-size: auto;
+      background: linear-gradient(
+        var(--color-accent) 0 18%,
+        var(--color-ring) 30% 85%,
+        transparent
+      );
+    }
+
+    .step {
+      padding-block-start: 0;
+    }
+
+    .dot {
+      inset-inline-start: calc(-1 * var(--space-8));
+    }
+
+    .number {
+      inset-block-start: 3rem;
+      font-size: 6rem;
+    }
+  }
+</style>
