@@ -54,8 +54,9 @@ export function initContactForm(form: HTMLFormElement): void {
     waiting = undefined;
   };
 
-  const start = async () => {
-    if (turnstile) return;
+  let starting: Promise<void> | undefined;
+
+  const render = async () => {
     try {
       turnstile = await loadTurnstile();
       widgetId = turnstile.render(widget, {
@@ -72,8 +73,14 @@ export function initContactForm(form: HTMLFormElement): void {
       });
     } catch {
       turnstile = undefined;
+      starting = undefined;
       settle("");
     }
+  };
+
+  const start = () => {
+    starting ??= render();
+    return starting;
   };
 
   const nextToken = (): Promise<string> => {
