@@ -21,6 +21,7 @@ export const icons = {
   },
   "arrow-left": { body: '<path d="M21 12H3M3 12l8.5-8.5M3 12l8.5 8.5"/>' },
   "arrow-up": { body: '<path d="M12 20V4M12 4l6 6M12 4l-6 6"/>' },
+  "arrow-up-right": { body: '<path d="M6 18 18 6M8.5 6H18v9.5"/>' },
   "arrow-right": { body: '<path d="M3 12h18M21 12l-8.5-8.5M21 12l-8.5 8.5"/>' },
   pause: {
     body: '<path d="M6 18.4V5.6a.6.6 0 0 1 .6-.6h2.8a.6.6 0 0 1 .6.6v12.8a.6.6 0 0 1-.6.6H6.6a.6.6 0 0 1-.6-.6ZM14 18.4V5.6a.6.6 0 0 1 .6-.6h2.8a.6.6 0 0 1 .6.6v12.8a.6.6 0 0 1-.6.6h-2.8a.6.6 0 0 1-.6-.6Z"/>',

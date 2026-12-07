@@ -1,0 +1,286 @@
+---
+import { localizedPath, useTranslations } from "@i18n";
+import { newTabAttributes } from "@lib/externalLinks";
+import AccentText from "./AccentText.astro";
+import Button from "./Button.astro";
+import Dartboard from "./Dartboard.astro";
+import Icon from "./Icon.astro";
+import type { CaseStudyHeroProps as Props } from "./types";
+
+const { locale, name, repository, text, storyTarget } = Astro.props;
+const translate = useTranslations(locale);
+const [status, ...tags] = text.tags;
+const tagPositions = [
+  { x: "52%", y: "11rem", thread: "5rem" },
+  { x: "70%", y: "9rem", thread: "9rem" },
+  { x: "62%", y: "30rem", thread: "3rem" },
+  { x: "84%", y: "26rem", thread: "6rem" },
+];
+---
+
+<section class="hero" aria-labelledby="case-study-title">
+  <span class="glow" aria-hidden="true"></span>
+  <div class="text">
+    <p class="crumb">
+      <a href={`${localizedPath(locale)}#projects`}>{translate("caseStudy.breadcrumb")}</a>
+      <span aria-hidden="true">/</span>
+      <span class="crumb-current">{`${name.lead} ${name.accent}`.toLowerCase()}</span>
+    </p>
+    <h1 id="case-study-title">
+      <AccentText text={name} />
+    </h1>
+    <ul class="pills">
+      <li class="pill pill-status">{status}</li>
+      {tags.map((tag) => (
+        <li class="pill">{tag}</li>
+      ))}
+    </ul>
+    <p class="intro">{text.intro}</p>
+    <div class="actions">
+      <Button href={repository} {...newTabAttributes}>
+        {text.repositoryLabel}
+        <Icon name="github" />
+        <span class="visually-hidden">({translate("link.newTab")})</span>
+      </Button>
+      <Button href={`#${storyTarget}`} variant="glass">
+        {text.storyLabel}
+      </Button>
+    </div>
+  </div>
+  <div class="board">
+    <Dartboard />
+  </div>
+  <ul class="tags" aria-hidden="true">
+    {text.stats.map((stat, index) => {
+      const position = tagPositions[index];
+      return (
+        <li
+          class="tag"
+          style={`--tag-x: ${position?.x}; --tag-y: ${position?.y}; --tag-thread: ${position?.thread}`}
+        >
+          <b>
+            {stat.value}
+            {stat.suffix}
+          </b>
+          <span>// {stat.label}</span>
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-block-size: 46rem;
+    padding: 8rem var(--gutter) var(--space-12);
+    max-inline-size: calc(var(--content-max) + 2 * var(--gutter));
+    margin-inline: auto;
+  }
+
+  .glow {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: -14rem;
+    inline-size: 50rem;
+    block-size: 50rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--color-glow), transparent);
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+
+  .text {
+    position: relative;
+    z-index: 1;
+    max-inline-size: 38rem;
+  }
+
+  .crumb {
+    margin: 0 0 var(--space-6);
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-md);
+  }
+
+  .crumb a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .crumb a:hover {
+    color: var(--color-ink);
+  }
+
+  .crumb-current {
+    color: var(--color-accent);
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-tight);
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-6) 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-glass);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-sm);
+    line-height: 1;
+    backdrop-filter: blur(var(--blur-glass));
+  }
+
+  .pill-status {
+    color: var(--color-accent);
+  }
+
+  .pill-status::before {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: var(--glow-dot);
+    content: "";
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .intro {
+    max-inline-size: 36rem;
+    margin: 0;
+    color: var(--color-ink-muted);
+    font-size: var(--text-lead);
+    line-height: var(--leading-body);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-8);
+  }
+
+  .board {
+    position: absolute;
+    inset-block-start: 56%;
+    inset-inline-end: -12rem;
+    inline-size: 46rem;
+    translate: 0 -50%;
+  }
+
+  .tags {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tag {
+    position: absolute;
+    inset-block-start: var(--tag-y);
+    inset-inline-start: var(--tag-x);
+    z-index: 1;
+    display: grid;
+    padding: 0.625rem 0.875rem;
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: var(--radius-tag);
+    background: var(--color-glass);
+    text-align: center;
+    backdrop-filter: blur(var(--blur-glass));
+  }
+
+  .tag::before {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 50%;
+    inline-size: var(--border-hairline);
+    block-size: var(--tag-thread);
+    background: var(--color-thread);
+    content: "";
+  }
+
+  .tag::after {
+    position: absolute;
+    inset-block-start: calc(100% + var(--tag-thread));
+    inset-inline-start: calc(50% - 0.25rem);
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: var(--glow-dot);
+    content: "";
+  }
+
+  .tag b {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: var(--weight-regular);
+    line-height: 1;
+  }
+
+  .tag span {
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-sm);
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pill-status::before {
+      animation: none;
+    }
+  }
+
+  @media (width < 56em) {
+    .hero {
+      flex-direction: column;
+      align-items: stretch;
+      min-block-size: 0;
+      padding-block-start: 7rem;
+      overflow: hidden;
+    }
+
+    .board {
+      position: relative;
+      inset: auto;
+      inline-size: 130%;
+      margin: var(--space-8) -15% 0;
+      translate: none;
+    }
+
+    .glow {
+      inset-block: auto 0;
+      inset-inline-end: -10rem;
+      translate: none;
+    }
+
+    .tags {
+      display: none;
+    }
+  }
+</style>

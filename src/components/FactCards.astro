@@ -1,0 +1,52 @@
+---
+import Card from "./Card.astro";
+import type { FactCardsProps as Props } from "./types";
+
+const { facts } = Astro.props;
+---
+
+<dl class="facts">
+  {facts.map((fact, index) => (
+    <Card class="fact" active={index === 0}>
+      <dt>// {fact.label}</dt>
+      <dd>{fact.value}</dd>
+    </Card>
+  ))}
+</dl>
+
+<style>
+  .facts {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin: 0;
+  }
+
+  .facts :global(.fact) {
+    min-block-size: 8.5rem;
+    padding: var(--space-6);
+  }
+
+  dt {
+    margin-block-end: var(--space-3);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-md);
+  }
+
+  dd {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: var(--text-lead);
+    line-height: 1.4;
+  }
+
+  @media (width < 56em) {
+    .facts :global(.fact) {
+      min-block-size: 0;
+      padding: var(--space-4);
+    }
+  }
+</style>

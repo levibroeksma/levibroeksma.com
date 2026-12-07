@@ -16,6 +16,7 @@
 }
 
 html {
+  scroll-padding-block-start: var(--header-offset);
   touch-action: manipulation;
 }
 
