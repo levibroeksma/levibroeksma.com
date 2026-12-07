@@ -75,6 +75,24 @@ const projects = entries
           </Card>
         </li>
       ))}
+      <li class="slide">
+        <Card as="article" class="project soon">
+          <div class="cover cover-soon" aria-hidden="true"></div>
+          <div class="text">
+            <h3>
+              <AccentText
+                text={{
+                  lead: translate("projects.soonLead"),
+                  accent: translate("projects.soonAccent"),
+                  trail: translate("projects.soonTrail"),
+                }}
+              />
+            </h3>
+            <p class="meta">{translate("projects.soonMeta")}</p>
+            <p class="summary">{translate("projects.soonBody")}</p>
+          </div>
+        </Card>
+      </li>
     </ul>
     <div class="controls" hidden data-carousel-controls>
       <button
@@ -197,6 +215,22 @@ const projects = entries
       color-mix(in srgb, var(--color-card) 70%, var(--color-bg)),
       var(--color-bg)
     );
+  }
+
+  .cover-soon {
+    border-style: dashed;
+    border-color: var(--color-ring);
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent 0 1.5rem,
+        color-mix(in srgb, var(--color-ring) 45%, transparent) 1.5rem calc(1.5rem + var(--border-hairline))
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 1.5rem,
+        color-mix(in srgb, var(--color-ring) 45%, transparent) 1.5rem calc(1.5rem + var(--border-hairline))
+      );
   }
 
   .text {
