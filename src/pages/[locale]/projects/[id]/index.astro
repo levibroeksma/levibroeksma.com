@@ -1,0 +1,77 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
+import CaseStudyChapter from "@components/CaseStudyChapter.astro";
+import CaseStudyDiagram from "@components/CaseStudyDiagram.astro";
+import CaseStudyHero from "@components/CaseStudyHero.astro";
+import CaseStudyStats from "@components/CaseStudyStats.astro";
+import FactCards from "@components/FactCards.astro";
+import FeatureGrid from "@components/FeatureGrid.astro";
+import NextProjectCard from "@components/NextProjectCard.astro";
+import RoadmapTimeline from "@components/RoadmapTimeline.astro";
+import StackLayers from "@components/StackLayers.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { localizedPath, locales, useTranslations, type Locale } from "@i18n";
+
+export const getStaticPaths = (async () => {
+  const caseStudies = await getCollection("caseStudies");
+  return locales.flatMap((locale) =>
+    caseStudies.map((caseStudy) => ({
+      params: { locale, id: caseStudy.id },
+      props: { caseStudy },
+    })),
+  );
+}) satisfies GetStaticPaths;
+
+const { caseStudy } = Astro.props;
+const locale = Astro.params.locale as Locale;
+const translate = useTranslations(locale);
+const { id, data } = caseStudy;
+const text = data[locale];
+const [problem, architecture, ai] = text.chapters;
+const name = `${data.name.lead} ${data.name.accent}`;
+---
+
+<BaseLayout
+  locale={locale}
+  title={name}
+  description={text.intro}
+  path={`/projects/${id}/`}
+  overlayHeader
+>
+  <CaseStudyHero
+    locale={locale}
+    name={data.name}
+    repository={data.repository}
+    text={text}
+    storyTarget={problem?.id ?? "content"}
+  />
+  <CaseStudyStats project={id} text={text} label={translate("caseStudy.statsLabel")} />
+  {problem && (
+    <CaseStudyChapter {...problem} number={1} numberPlacement="bottom">
+      <FactCards facts={text.facts} />
+    </CaseStudyChapter>
+  )}
+  {architecture && (
+    <CaseStudyChapter {...architecture} number={2} reverse>
+      {architecture.diagram && <CaseStudyDiagram project={id} diagram={architecture.diagram} />}
+    </CaseStudyChapter>
+  )}
+  {ai && (
+    <CaseStudyChapter {...ai} number={3}>
+      {ai.diagram && <CaseStudyDiagram project={id} diagram={ai.diagram} />}
+    </CaseStudyChapter>
+  )}
+  <FeatureGrid id={translate("caseStudy.featuresId")} project={id} text={text} />
+  <CaseStudyChapter
+    id={translate("caseStudy.stackId")}
+    number={5}
+    kicker={text.stack.kicker}
+    heading={text.stack.heading}
+    paragraphs={text.stack.paragraphs}
+  >
+    <StackLayers layers={text.stack.layers} />
+  </CaseStudyChapter>
+  <RoadmapTimeline id={translate("caseStudy.roadmapId")} number={6} roadmap={text.roadmap} />
+  <NextProjectCard next={text.next} href={`${localizedPath(locale)}#projects`} />
+</BaseLayout>

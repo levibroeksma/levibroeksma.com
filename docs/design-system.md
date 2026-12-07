@@ -10,6 +10,7 @@ The design system grows component by component. Each part starts as an approved 
 - **Source:** the "Full bleed, text right" contact section, approved by Levi on 2026-12-04 (private mockup artifact, desktop and phone in both themes), using Levi's coffee photo.
 - **Source:** the "Three-way pill" theme toggle, approved by Levi on 2026-12-04 (private mockup artifact, desktop header and phone menu in both themes).
 - **Source:** the "Cropped signature" footer and the solid "in" LinkedIn icon, approved by Levi on 2026-12-04 (private mockup artifact, desktop and phone in both themes).
+- **Source:** the **case study page** "E · Custom", composed by Levi on 2026-12-06 from parts of four directions (private preview artifact "Case study page: design directions", desktop and phone in both themes). It is the template for every project page; Dart Analytics is the first.
 - **Source:** the whole homepage assembled as **homepage design v1**, approved by Levi on 2026-12-04 for desktop and phone in both themes (private preview artifact). It refines the parts above where they meet on one page; where this document and an earlier part differ, homepage v1 wins.
 - **Code:** tokens in [`src/styles/tokens.css`](../src/styles/tokens.css), globals in [`src/styles/global.css`](../src/styles/global.css). Components use scoped `<style>` blocks built on these tokens.
 - **Status:** tokens, fonts, the page shell (skip link, `<main>`) and the `Section` wrapper are built. The other components below are specified and built in page order.
@@ -131,6 +132,7 @@ Display type uses `--tracking-display` (`-0.02em`). Navigation links are lowerca
 - Control sizes: `--size-control-lg` (3rem: carousel buttons, form fields), `--size-control` (2.875rem: follow rail buttons), `--size-control-sm` (2.625rem: footer social buttons).
 - Spacing scale on a 0.25rem base: `--space-1` (0.25rem) to `--space-16` (4rem).
 - `--gutter`: page side padding, 1.25rem on phones to 4rem on wide screens. `--content-max`: 80rem.
+- `--header-offset`: 6rem, the space the sticky header takes at the top of the viewport. In-page links land below it (`scroll-padding-block-start` on `html`), and sticky content starts below it.
 - Radius: `--radius-tag` (0.625rem) for tags, `--radius-icon` (0.875rem) for square icon buttons, `--radius-sheet` (1.25rem) for sheets and cards, `--radius-field` (0.75rem) for form fields, `--radius-card-glass` (1.625rem) for the footer's glass card on phones, `--radius-pill` for pills and buttons.
 
 ## Effects
@@ -155,6 +157,7 @@ Specified from the approved design. Built one by one in later PRs, each with its
 ### SiteHeader (desktop)
 
 - Open bar with no background, on top of the hero; padding `--space-8` vertical, `--gutter` horizontal.
+- Sticky on every screen size: it stays at the top of the viewport when the page scrolls. When the page is scrolled, the bar gets a glass layer (`--color-glass`, `--blur-glass` and a `--color-glass-border` hairline at the bottom) so its content stays readable over the page, and on pages where it lies over the hero its vertical padding shrinks to `--space-4` (`--space-3` below 56em). Both changes fade in over 0.2s. At the top of the page it is the open bar again.
 - Left: logo "Levi." in `--font-display` italic, 1.875rem, a link to the homepage.
 - Centre: page links in `--font-mono` `--text-label`, lowercase, `--color-ink-muted`, 2.25rem apart; the current page in `--color-ink` with `aria-current="page"`. No dot or underline. Only pages that exist are linked: "cv" and "projecten" are added when those pages are built.
 - Right: LanguageSwitch, ThemeToggle, then a glass pill "Neem contact op" / "Get in touch".
@@ -297,6 +300,25 @@ Specified from the approved design. Built one by one in later PRs, each with its
 - Glow: a radial gradient on the footer's `::before`, centred 2.5rem below the bottom edge, so it fades out before the top edge and leaves no seam.
 - Build: `SiteFooter.astro` is part of `BaseLayout`, so every page has it. The page links come from `navigationLinks()`, the same list as the header, so "cv" and "projecten" appear when those pages exist. The column titles are decorative (`aria-hidden`); the `<nav>` and the social list have their own labels. The footer holds two LanguageSwitches, one per layout, and only one is shown. The back-to-top link points to `#top` on `<body>`. The copyright year is the build year.
 
+### Case study page ("E · Custom")
+
+The page for one project, at `/{locale}/projects/{id}/`. Sections run in this order, with the shared header and footer around them. All copy and every screenshot and diagram are placeholders until Levi replaces them.
+
+- **CaseStudyHero ("The board"):** about 46rem tall, text left (max 38rem), a large project visual on the right that bleeds about 12rem off the right edge, with a `--color-glow` behind it. Text: breadcrumb in mono (`projecten / {name}`, name in accent), the name as `<h1>` in `--font-display` at `--text-hero` with an italic accent word, a row of glass pills (status with a pulsing accent dot, context, start date), a lead paragraph (`--text-lead`, muted, max 36rem), and two Buttons: solid "Bekijk op GitHub" with the GitHub icon (opens in a new tab) and glass "Lees het verhaal" to the first chapter. Over the visual hang four glass stat tags on threads with an accent dot, like the hero's StackTags (value in `--font-display` 2rem, label in mono). Phone: the visual sits below the text at 130% width and the hanging tags are hidden.
+- **Dartboard visual (Dart Analytics):** a dartboard drawn in hairlines (`--color-glass-border`): rings, 20 segment lines, and the treble and double 20 filled in `--color-accent`. Decorative (`aria-hidden`).
+- **StatsChapter:** three phone frames fanned on the left (outer ones rotated ±8° and lowered 2rem, middle one larger and in front, `--color-glow` beneath), and the four stats in a 2 × 2 grid on the right: value in `--font-display` (clamp 3.5–5.5rem, an accent suffix such as the "+" of "501+" in italic accent) and a mono label (`// spelvormen`). Phone: phones first, smaller and overlapping; stats below in two columns.
+- **PhoneFrame:** a rounded frame (2.25rem radius, 0.5rem padding, card gradient, glass border, accent shadow below) around a screenshot with a 1.75rem radius. Width set by the parent. The screenshot has alt text in both languages.
+- **Chapter:** a two-column row (text and visual, equal widths, 4rem gap) with a faint cropped number (`01`, Outfit 800 at `--text-number`, `--color-number`) behind it. Text: mono accent kicker, `<h2>` at `--text-heading` with an italic accent phrase, paragraphs, optional pull quote (display font, 2px accent bar on the left) and an optional list with ringed accent bullets. Chapters alternate sides: the visual is on the right for odd chapters and on the left for even ones. Phone: one column, text first.
+  - **01, the problem:** the visual is FactCards: four Cards in a 2 × 2 grid (role, period, status, stack), the first highlighted; mono accent label and the value in `--text-lead` ink. The cropped number sits bottom left, under the text.
+  - **02 and 03:** a diagram in a glass frame with a mono caption below (architecture; the guardrail loop).
+- **FeatureGrid (04, "Elke pijl telt"):** heading row (kicker and `<h2>`, cropped `04` on the right), then a 4-column grid: four equal feature Cards (screenshot crop of 15rem on top, `<h3>` in display 1.875rem with an accent word, one muted line), then a wide card over three columns (title, one line and the game modes as tags) and one card beside it. No empty cells. Phone: one column.
+- **StackLayers (05):** Chapter with four glass Cards stacked as tilted layers (`rotateX(14deg)`, each shifted 1.5rem to the right of the one above, the second highlighted): mono accent layer name, tools in `--font-display` 1.375rem and one muted line. Phone: shifts of 0.5rem, label above the tools.
+- **RoadmapTimeline (06):** text over the full width, then a horizontal 2px line with four steps. Each step: a 1rem ringed dot on the line (the current step filled, glowing and pulsing), a mono accent status (`// nu`, `// volgende`, `// later`, `// ooit`), a title in `--font-display` 1.375rem (later steps muted) and one line. The line is accent up to the current step, then `--color-ring`, fading out at the end. Phone: the line runs vertically on the left.
+- **NextProjectCard:** a full-width Card link at the end: mono kicker "// volgend project", a title with an accent word, and a glass "Alle projecten" pill with the arrow-up-right icon. Until a next project or the projects page exists, it points to the projects section on the homepage.
+- Motion: the status dot and the current roadmap step pulse; both stop under `prefers-reduced-motion`.
+- Semantics: one `<h1>` in the hero; each chapter is a `<section>` with an `<h2>` and `aria-labelledby`; stats and facts are description lists; the roadmap is an ordered list; decorative numbers, glows and the board are `aria-hidden`.
+- Build: content comes from the `caseStudies` collection (`src/content/case-studies.json`), one entry per project with all text in `nl` and `en`. Screenshots and diagrams are SVG placeholders in `src/assets/case-studies/{id}/`, rendered inline so they follow the theme; real screenshots replace them later.
+
 ## Accessibility
 
 - Contrast as above; checked by axe in e2e tests for every page in both languages.
@@ -307,4 +329,4 @@ Specified from the approved design. Built one by one in later PRs, each with its
 ## Not designed yet
 
 - Motion: no animations or transitions are designed yet.
-- The CV page and the project pages.
+- The CV page and the projects overview page.

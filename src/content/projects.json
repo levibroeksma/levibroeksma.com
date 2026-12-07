@@ -1,8 +1,37 @@
 [
   {
+    "id": "dart-analytics",
+    "name": {
+      "nl": "Dart Analytics",
+      "en": "Dart Analytics"
+    },
+    "context": {
+      "nl": "Eigen project",
+      "en": "Own project"
+    },
+    "start": "2026-07",
+    "summary": {
+      "nl": "Mijn eigen darts-app: elke pijl vastgelegd, van trainingsschema tot heatmap.",
+      "en": "My own darts app: every dart recorded, from training schedule to heatmap."
+    },
+    "cover": "../assets/projects/dart-analytics.svg",
+    "coverAlt": {
+      "nl": "Schets van een dartbord met een heatmap van worpen.",
+      "en": "Sketch of a dartboard with a heatmap of throws."
+    },
+    "featured": true,
+    "caseStudy": true
+  },
+  {
     "id": "pollux",
-    "name": { "nl": "Pollux", "en": "Pollux" },
-    "context": { "nl": "Co-one", "en": "Co-one" },
+    "name": {
+      "nl": "Pollux",
+      "en": "Pollux"
+    },
+    "context": {
+      "nl": "Co-one",
+      "en": "Co-one"
+    },
     "start": "2026-08",
     "summary": {
       "nl": "SaaS-platform voor zakelijk netwerkbeheer: van topologie tot apparaatbeheer.",
@@ -17,8 +46,14 @@
   },
   {
     "id": "infra-dashboards",
-    "name": { "nl": "Infra-dashboards", "en": "Infra dashboards" },
-    "context": { "nl": "MAPtm", "en": "MAPtm" },
+    "name": {
+      "nl": "Infra-dashboards",
+      "en": "Infra dashboards"
+    },
+    "context": {
+      "nl": "MAPtm",
+      "en": "MAPtm"
+    },
     "start": "2021-08",
     "end": "2026-08",
     "summary": {
@@ -34,8 +69,14 @@
   },
   {
     "id": "levibroeksma-com",
-    "name": { "nl": "levibroeksma.com", "en": "levibroeksma.com" },
-    "context": { "nl": "Eigen project", "en": "Own project" },
+    "name": {
+      "nl": "levibroeksma.com",
+      "en": "levibroeksma.com"
+    },
+    "context": {
+      "nl": "Eigen project",
+      "en": "Own project"
+    },
     "start": "2026",
     "end": "2026",
     "summary": {
@@ -51,8 +92,14 @@
   },
   {
     "id": "webshops",
-    "name": { "nl": "Webshops", "en": "Web shops" },
-    "context": { "nl": "CM specialist", "en": "CM specialist" },
+    "name": {
+      "nl": "Webshops",
+      "en": "Web shops"
+    },
+    "context": {
+      "nl": "CM specialist",
+      "en": "CM specialist"
+    },
     "start": "2018",
     "end": "2020",
     "summary": {

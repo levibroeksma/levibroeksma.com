@@ -37,16 +37,17 @@
 
 Content lives in Astro **content collections**, with schemas defined in Zod. A wrong field fails the build.
 
-| Collection   | Phase | Contents                                                                                              |
-| ------------ | ----- | ----------------------------------------------------------------------------------------------------- |
-| `profile`    | 1     | Name, headline, summary, contact links                                                                |
-| `experience` | 1     | Jobs: role, company, period, highlights                                                               |
-| `education`  | 1     | Degrees, courses, certificates                                                                        |
-| `skills`     | 1     | Grouped skills                                                                                        |
-| `projects`   | 2     | Project cards now (`projects.json`); case studies with a Markdown body, images, links and stack later |
-| `posts`      | 3     | Optional blog                                                                                         |
+| Collection    | Phase | Contents                                                                                  |
+| ------------- | ----- | ----------------------------------------------------------------------------------------- |
+| `profile`     | 1     | Name, headline, summary, contact links                                                    |
+| `experience`  | 1     | Jobs: role, company, period, highlights                                                   |
+| `education`   | 1     | Degrees, courses, certificates                                                            |
+| `skills`      | 1     | Grouped skills                                                                            |
+| `projects`    | 2     | Project cards (`projects.json`); `caseStudy: true` links a card to its case study         |
+| `caseStudies` | 2     | Structured case study pages (`case-studies.json`), rendered at `/{locale}/projects/{id}/` |
+| `posts`       | 3     | Optional blog                                                                             |
 
-Each entry holds both languages. Short fields use `{ nl, en }` objects. Long-form Markdown, such as project case studies, uses one file per language (`<slug>.nl.md` and `<slug>.en.md`). The build fails if a translation is missing.
+Each entry holds both languages. Short fields use `{ nl, en }` objects. Case studies are structured JSON, because their layout is made of fixed blocks (stats, chapters, features, roadmap) rather than free prose. Long-form Markdown, such as blog posts, uses one file per language (`<slug>.nl.md` and `<slug>.en.md`). The build fails if a translation is missing.
 
 ### Internationalisation
 
@@ -67,21 +68,21 @@ See [ADR 0003](decisions/0003-i18n-routing.md).
 
 ### Worker
 
-A single Cloudflare Worker with static assets. `run_worker_first` is limited to `/` (and `/api/*` once the contact API exists), so every other request is served straight from the asset store without running code.
+A single Cloudflare Worker with static assets. `run_worker_first` is limited to `/` and `/api/*`, so every other request is served straight from the asset store without running code.
 
 Routes:
 
-| Route               | Behaviour                                                                               |
-| ------------------- | --------------------------------------------------------------------------------------- |
-| `GET /`             | Language redirect (see above)                                                           |
-| `POST /api/contact` | Validate input, verify the Turnstile token, send the email, return JSON (not built yet) |
-| everything else     | Static assets, with a custom 404 page                                                   |
+| Route               | Behaviour                                                               |
+| ------------------- | ----------------------------------------------------------------------- |
+| `GET /`             | Language redirect (see above)                                           |
+| `POST /api/contact` | Validate input, verify the Turnstile token, send the email, return JSON |
+| everything else     | Static assets, with a custom 404 page                                   |
 
 ### Contact form
 
-- A progressively enhanced HTML form. It works without JavaScript through a normal POST and redirect, and is enhanced with fetch for inline feedback.
-- Spam protection: Cloudflare Turnstile, plus a honeypot field and server-side validation.
-- Delivery: Cloudflare Email Routing's `send_email` binding, sending to Levi's verified destination address. The visitor's address goes in `Reply-To`.
+- An HTML form that posts with fetch and shows the result inline. Turnstile needs JavaScript, so without it the form shows a LinkedIn link instead, and a plain POST redirects back to the form.
+- Spam protection: Cloudflare Turnstile (loaded on first focus, `interaction-only`), a honeypot field, server-side validation, and a rate limit of 3 posts per minute per IP.
+- Delivery: Cloudflare Email Service's `send_email` binding, from `contact@levibroeksma.com` to Levi's verified destination address. The visitor's address goes in `Reply-To`.
 - No form data is stored.
 
 See [ADR 0004](decisions/0004-contact-form.md).
@@ -151,7 +152,7 @@ Not linked yet. The domain is linked in the 1.0.0 release ([ADR 0018](decisions/
 │   │   ├── 404.astro
 │   │   └── [locale]/      # Every page, generated for nl and en
 │   └── styles/            # tokens.css and global.css
-├── worker/                # Cloudflare Worker (language redirect; contact API later)
+├── worker/                # Cloudflare Worker (language redirect, contact API)
 ├── scripts/               # Build scripts, such as the CV PDF
 ├── tests/
 │   ├── unit/              # Vitest

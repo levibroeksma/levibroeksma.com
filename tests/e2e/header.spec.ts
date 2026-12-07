@@ -66,6 +66,43 @@ test.describe("site header", () => {
   });
 });
 
+test.describe("sticky header", () => {
+  for (const viewport of [
+    { width: 1280, height: 800 },
+    { width: 390, height: 844 },
+  ]) {
+    for (const path of ["/en/", "/en/projects/dart-analytics/"]) {
+      test(`stays at the top of ${path} at ${viewport.width}px`, async ({ page }) => {
+        await page.setViewportSize(viewport);
+        await page.goto(path);
+        const header = page.locator(".site-header");
+        await expect(header).not.toHaveAttribute("data-scrolled");
+        await page.mouse.wheel(0, 1500);
+        await expect(header).toHaveAttribute("data-scrolled", "");
+        await expect
+          .poll(() => header.evaluate((element) => element.getBoundingClientRect().top))
+          .toBe(0);
+        await expect(header).toBeInViewport();
+      });
+    }
+
+    test(`lands the contact link below the header at ${viewport.width}px`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto("/en/#contact");
+      await expect(page.locator(".site-header")).toHaveAttribute("data-scrolled", "");
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () =>
+              (document.querySelector("#contact")?.getBoundingClientRect().top ?? 0) -
+              (document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0),
+          ),
+        )
+        .toBeGreaterThanOrEqual(0);
+    });
+  }
+});
+
 test.describe("mobile menu", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 

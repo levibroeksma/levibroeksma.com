@@ -1,0 +1,88 @@
+---
+import AccentText from "./AccentText.astro";
+import Icon from "./Icon.astro";
+import type { NextProjectCardProps as Props } from "./types";
+
+const { next, href } = Astro.props;
+---
+
+<div class="wrap">
+  <a class="next" href={href}>
+    <span>
+      <span class="kicker">// {next.kicker}</span>
+      <span class="title">
+        <AccentText text={next.title} />
+      </span>
+    </span>
+    <span class="pill">
+      {next.button}
+      <Icon name="arrow-up-right" />
+    </span>
+  </a>
+</div>
+
+<style>
+  .wrap {
+    max-inline-size: var(--content-max);
+    margin-inline: auto;
+    padding: var(--space-16) var(--gutter) var(--section-gap-about);
+    box-sizing: content-box;
+  }
+
+  .next {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-8);
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: var(--radius-sheet);
+    background: linear-gradient(160deg, var(--color-card), var(--color-surface));
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .next:hover {
+    border-color: var(--color-card-border-active);
+    box-shadow: var(--shadow-card-active);
+  }
+
+  .kicker {
+    display: block;
+    margin-block-end: var(--space-2);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-md);
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-size: var(--text-card-title);
+    line-height: 1.1;
+  }
+
+  .pill {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0.875rem var(--space-6);
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-glass);
+    font-size: var(--text-button);
+    font-weight: var(--weight-semibold);
+    backdrop-filter: blur(var(--blur-glass));
+  }
+
+  @media (width < 56em) {
+    .next {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: var(--space-6);
+    }
+  }
+</style>

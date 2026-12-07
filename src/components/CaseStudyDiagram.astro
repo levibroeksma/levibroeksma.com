@@ -1,0 +1,41 @@
+---
+import { caseStudyImage } from "@lib/caseStudyAssets";
+import type { CaseStudyDiagramProps as Props } from "./types";
+
+const { project, diagram } = Astro.props;
+const Diagram = caseStudyImage(project, diagram.file);
+---
+
+<figure class="diagram">
+  <div class="frame">
+    <Diagram role="img" aria-label={diagram.alt} />
+  </div>
+  <figcaption>// {diagram.caption}</figcaption>
+</figure>
+
+<style>
+  .diagram {
+    margin: 0;
+  }
+
+  .frame {
+    padding: var(--space-4);
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: var(--radius-icon);
+    background: var(--color-surface);
+  }
+
+  .frame :global(svg) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: 26rem;
+  }
+
+  figcaption {
+    margin-block-start: var(--space-3);
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-sm);
+  }
+</style>

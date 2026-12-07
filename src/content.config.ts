@@ -74,7 +74,70 @@ const projects = defineCollection({
       cover: image(),
       coverAlt: localized,
       featured: z.boolean(),
+      caseStudy: z.boolean().optional(),
     }),
 });
 
-export const collections = { profile, about, cv, stack, projects };
+const caseStudyText = z.object({
+  tags: z.array(z.string()).min(1),
+  intro: z.string(),
+  repositoryLabel: z.string(),
+  storyLabel: z.string(),
+  stats: z
+    .array(z.object({ value: z.string(), suffix: z.string().optional(), label: z.string() }))
+    .length(4),
+  facts: z.array(z.object({ label: z.string(), value: z.string() })).length(4),
+  chapters: z
+    .array(
+      z.object({
+        id: z.string(),
+        kicker: z.string(),
+        heading: accentPhrase,
+        paragraphs: z.array(z.string()).min(1),
+        quote: z.string().optional(),
+        points: z.array(z.string()).optional(),
+        diagram: z.object({ file: z.string(), alt: z.string(), caption: z.string() }).optional(),
+      }),
+    )
+    .length(3),
+  screens: z.array(z.object({ file: z.string(), alt: z.string() })).length(4),
+  features: z.object({
+    kicker: z.string(),
+    heading: accentPhrase,
+    items: z
+      .array(z.object({ title: accentPhrase, body: z.string(), screen: z.number().int().min(0) }))
+      .length(4),
+    modes: z.object({ title: accentPhrase, body: z.string(), tags: z.array(z.string()).min(1) }),
+    extra: z.object({ title: accentPhrase, body: z.string() }),
+  }),
+  stack: z.object({
+    kicker: z.string(),
+    heading: accentPhrase,
+    paragraphs: z.array(z.string()).min(1),
+    layers: z.array(z.object({ name: z.string(), tools: z.string(), role: z.string() })).length(4),
+  }),
+  roadmap: z.object({
+    kicker: z.string(),
+    heading: accentPhrase,
+    paragraphs: z.array(z.string()).min(1),
+    steps: z
+      .array(
+        z.object({ status: z.string(), title: z.string(), body: z.string(), current: z.boolean() }),
+      )
+      .min(2),
+  }),
+  next: z.object({ kicker: z.string(), title: accentPhrase, button: z.string() }),
+});
+
+const caseStudies = defineCollection({
+  loader: file("src/content/case-studies.json"),
+  schema: z.object({
+    name: accentPhrase,
+    repository: z.url(),
+    visual: z.enum(["dartboard"]),
+    nl: caseStudyText,
+    en: caseStudyText,
+  }),
+});
+
+export const collections = { profile, about, cv, stack, projects, caseStudies };

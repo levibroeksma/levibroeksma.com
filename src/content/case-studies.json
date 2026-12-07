@@ -1,0 +1,541 @@
+[
+  {
+    "id": "dart-analytics",
+    "name": {
+      "lead": "Dart",
+      "accent": "Analytics"
+    },
+    "repository": "https://github.com/levibroeksma/dart-analytics",
+    "visual": "dartboard",
+    "nl": {
+      "tags": ["lopend", "eigen project", "sinds juli 2026"],
+      "intro": "Mijn eigen darts-app: elke pijl vastgelegd, van trainingsschema tot heatmap. Gebouwd voor mezelf, maar vanaf dag één klaar om te groeien naar meer spelers.",
+      "repositoryLabel": "Bekijk op GitHub",
+      "storyLabel": "Lees het verhaal",
+      "stats": [
+        {
+          "value": "18",
+          "label": "spelvormen"
+        },
+        {
+          "value": "15",
+          "label": "DartBot-niveaus"
+        },
+        {
+          "value": "501",
+          "suffix": "+",
+          "label": "vastgelegde beslissingen"
+        },
+        {
+          "value": "12",
+          "label": "eigen agent-skills"
+        }
+      ],
+      "facts": [
+        {
+          "label": "rol",
+          "value": "Ontwerp en bouw, solo"
+        },
+        {
+          "label": "periode",
+          "value": "Juli 2026 – nu"
+        },
+        {
+          "label": "status",
+          "value": "Lopend, in ontwikkeling"
+        },
+        {
+          "label": "stack",
+          "value": "Astro · TypeScript · Alpine · Postgres · Workers"
+        }
+      ],
+      "chapters": [
+        {
+          "id": "probleem",
+          "kicker": "het probleem",
+          "heading": {
+            "lead": "Waarom ik het",
+            "accent": "zelf",
+            "trail": " bouwde"
+          },
+          "paragraphs": [
+            "Ik wilde weten waar mijn pijlen echt landen, en trainen met schema's die ik zelf samenstel. De bekende teller-apps zetten gedetailleerde statistieken achter een betaalmuur en laten je geen eigen trainingsroutines maken.",
+            "Dus bouwde ik het zelf, met mijn eigen data in eigen hand."
+          ]
+        },
+        {
+          "id": "architectuur",
+          "kicker": "architectuur eerst",
+          "heading": {
+            "lead": "Eerst",
+            "accent": "ontwerpen",
+            "trail": ", dan bouwen"
+          },
+          "paragraphs": [
+            "Elke wijziging wordt eerst in de documentatie ontworpen. De docs zijn de bron van waarheid; code volgt."
+          ],
+          "quote": "Leg vast wat er gebeurde, leid af wat het betekent.",
+          "points": [
+            "Elke pijl is een feit. Statistieken worden afgeleid, dus altijd opnieuw af te spelen en te herberekenen.",
+            "501+ beslissingen vastgelegd, elk met de reden erbij.",
+            "CI met kwaliteitspoorten op elke PR, en migraties die eerst op een wegwerpkopie van productie worden gerepeteerd."
+          ],
+          "diagram": {
+            "file": "architecture",
+            "alt": "Schema: de app stuurt elke pijl via een Cloudflare Worker naar Postgres; statistieken worden uit die feiten afgeleid en kunnen opnieuw berekend worden.",
+            "caption": "feiten erin, statistiek eruit"
+          }
+        },
+        {
+          "id": "ai",
+          "kicker": "bouwen met ai",
+          "heading": {
+            "lead": "Snel bouwen,",
+            "accent": "binnen",
+            "trail": " de lijntjes"
+          },
+          "paragraphs": [
+            "Dit is mijn eerste project met Claude Code. Ik gebruikte het bewust om te leren hoe je met AI bouwt zonder in te leveren op kwaliteit."
+          ],
+          "points": [
+            "12 eigen skills en 6 hooks sturen de agent, van een edit-gate tot een hergebruik-check.",
+            "33 controlescripts en pre-push poorten vangen fouten voordat ze landen.",
+            "Na een sessie zet een retro elke fout om in een nieuwe check, zodat hij niet twee keer gebeurt."
+          ],
+          "diagram": {
+            "file": "guardrail-loop",
+            "alt": "Schema van een lus: sessie, gates, retro en een nieuwe check, rond 12 skills en 6 hooks.",
+            "caption": "de lus die zichzelf verbetert"
+          }
+        }
+      ],
+      "screens": [
+        {
+          "file": "heatmap",
+          "alt": "Statistiekscherm met een heatmap van worpen op het dartbord."
+        },
+        {
+          "file": "play",
+          "alt": "Speelscherm van een leg tegen de DartBot, met de stand en het dartbord."
+        },
+        {
+          "file": "dartbot",
+          "alt": "Keuze van het DartBot-niveau, met het verwachte gemiddelde en uitgooipercentage."
+        },
+        {
+          "file": "training",
+          "alt": "Trainingsschema voor dinsdag met vier oefeningen en hun voortgang."
+        }
+      ],
+      "features": {
+        "kicker": "wat het doet",
+        "heading": {
+          "lead": "Elke pijl",
+          "accent": "telt"
+        },
+        "items": [
+          {
+            "title": {
+              "lead": "Statistiek per",
+              "accent": "spel"
+            },
+            "body": "Heatmap, misrichting, uitgooipaden en scoreverloop per spel.",
+            "screen": 0
+          },
+          {
+            "title": {
+              "lead": "DartBot",
+              "accent": ""
+            },
+            "body": "Een tegenstander met 15 niveaus, gekalibreerd op echte worpen.",
+            "screen": 2
+          },
+          {
+            "title": {
+              "lead": "Eigen",
+              "accent": "training"
+            },
+            "body": "Routines en weekschema's die je zelf samenstelt.",
+            "screen": 3
+          },
+          {
+            "title": {
+              "lead": "Elke sessie",
+              "accent": "terug"
+            },
+            "body": "Een replay van elke sessie, pijl voor pijl.",
+            "screen": 1
+          }
+        ],
+        "modes": {
+          "title": {
+            "lead": "18",
+            "accent": "spelvormen"
+          },
+          "body": "Van wedstrijdspellen tot trainingsspellen, solo of tegen gasten.",
+          "tags": [
+            "501",
+            "121",
+            "Cricket",
+            "Killer",
+            "Shanghai",
+            "Bob's 27",
+            "Around the Clock",
+            "Baseball",
+            "Mickey Mouse",
+            "+9"
+          ]
+        },
+        "extra": {
+          "title": {
+            "lead": "Altijd bij de",
+            "accent": "hand"
+          },
+          "body": "Installeerbaar als app op je telefoon."
+        }
+      },
+      "stack": {
+        "kicker": "stack",
+        "heading": {
+          "lead": "Eén codebase,",
+          "accent": "van",
+          "trail": " database tot scherm"
+        },
+        "paragraphs": [
+          "Eén TypeScript-codebase van database tot scherm, serverless gehost zodat het bij weinig verkeer bijna niets kost."
+        ],
+        "layers": [
+          {
+            "name": "client",
+            "tools": "Astro · Alpine.js · PWA",
+            "role": "het scherm, installeerbaar als app"
+          },
+          {
+            "name": "edge",
+            "tools": "Cloudflare Workers",
+            "role": "API, auth en validatie"
+          },
+          {
+            "name": "data",
+            "tools": "PostgreSQL op Neon · Drizzle",
+            "role": "feiten, afgeleide views"
+          },
+          {
+            "name": "kwaliteit",
+            "tools": "TypeScript · Vitest · CI",
+            "role": "van type tot gate"
+          }
+        ]
+      },
+      "roadmap": {
+        "kicker": "wat volgt",
+        "heading": {
+          "lead": "Nog lang",
+          "accent": "niet",
+          "trail": " klaar"
+        },
+        "paragraphs": [
+          "Dart Analytics is lopend en gebouwd om te groeien naar meer gebruikers. Dit staat op de planning."
+        ],
+        "steps": [
+          {
+            "status": "nu",
+            "title": "Vrienden aan boord",
+            "body": "Gasten en vrienden in elk spel, met eigen statistieken.",
+            "current": true
+          },
+          {
+            "status": "volgende",
+            "title": "Trends over tijd",
+            "body": "Een overzicht van je niveau per week en per maand.",
+            "current": false
+          },
+          {
+            "status": "later",
+            "title": "Badges en mijlpalen",
+            "body": "Je eerste 180, je beste leg, je favoriete dubbel.",
+            "current": false
+          },
+          {
+            "status": "ooit",
+            "title": "Routines delen",
+            "body": "Een eigen trainingsroutine delen met een vriend.",
+            "current": false
+          }
+        ]
+      },
+      "next": {
+        "kicker": "volgend project",
+        "title": {
+          "lead": "Meer projecten",
+          "accent": "volgen"
+        },
+        "button": "Alle projecten"
+      }
+    },
+    "en": {
+      "tags": ["ongoing", "own project", "since July 2026"],
+      "intro": "My own darts app: every dart recorded, from training schedule to heatmap. Built for myself, but ready from day one to grow to more players.",
+      "repositoryLabel": "View on GitHub",
+      "storyLabel": "Read the story",
+      "stats": [
+        {
+          "value": "18",
+          "label": "game modes"
+        },
+        {
+          "value": "15",
+          "label": "DartBot levels"
+        },
+        {
+          "value": "501",
+          "suffix": "+",
+          "label": "recorded decisions"
+        },
+        {
+          "value": "12",
+          "label": "custom agent skills"
+        }
+      ],
+      "facts": [
+        {
+          "label": "role",
+          "value": "Design and build, solo"
+        },
+        {
+          "label": "period",
+          "value": "July 2026 – now"
+        },
+        {
+          "label": "status",
+          "value": "Ongoing, in development"
+        },
+        {
+          "label": "stack",
+          "value": "Astro · TypeScript · Alpine · Postgres · Workers"
+        }
+      ],
+      "chapters": [
+        {
+          "id": "problem",
+          "kicker": "the problem",
+          "heading": {
+            "lead": "Why I built it",
+            "accent": "myself"
+          },
+          "paragraphs": [
+            "I wanted to know where my darts really land, and to train with schedules I put together myself. The popular counter apps put detailed statistics behind a paywall and don't let you build your own training routines.",
+            "So I built it myself, with my own data in my own hands."
+          ]
+        },
+        {
+          "id": "architecture",
+          "kicker": "architecture first",
+          "heading": {
+            "lead": "Design",
+            "accent": "first",
+            "trail": ", then build"
+          },
+          "paragraphs": [
+            "Every change is designed in the docs first. The docs are the source of truth; code follows."
+          ],
+          "quote": "Store what happened, derive what it means.",
+          "points": [
+            "Every dart is a fact. Statistics are derived, so they can always be replayed and recomputed.",
+            "501+ decisions recorded, each with the reason why.",
+            "CI with quality gates on every PR, and migrations rehearsed on a throwaway copy of production first."
+          ],
+          "diagram": {
+            "file": "architecture",
+            "alt": "Diagram: the app sends every dart through a Cloudflare Worker to Postgres; statistics are derived from those facts and can be recomputed.",
+            "caption": "facts in, statistics out"
+          }
+        },
+        {
+          "id": "ai",
+          "kicker": "building with ai",
+          "heading": {
+            "lead": "Building fast,",
+            "accent": "inside",
+            "trail": " the lines"
+          },
+          "paragraphs": [
+            "This is my first project with Claude Code. I used it on purpose to learn how to build with AI without giving up on quality."
+          ],
+          "points": [
+            "12 custom skills and 6 hooks steer the agent, from an edit gate to a reuse check.",
+            "33 check scripts and pre-push gates catch mistakes before they land.",
+            "After a session, a retro turns every mistake into a new check, so it doesn't happen twice."
+          ],
+          "diagram": {
+            "file": "guardrail-loop",
+            "alt": "Diagram of a loop: session, gates, retro and a new check, around 12 skills and 6 hooks.",
+            "caption": "the loop that improves itself"
+          }
+        }
+      ],
+      "screens": [
+        {
+          "file": "heatmap",
+          "alt": "Statistics screen with a heatmap of throws on the dartboard."
+        },
+        {
+          "file": "play",
+          "alt": "Play screen of a leg against the DartBot, with the score and the dartboard."
+        },
+        {
+          "file": "dartbot",
+          "alt": "DartBot level picker, with the expected average and checkout rate."
+        },
+        {
+          "file": "training",
+          "alt": "Training schedule for Tuesday with four exercises and their progress."
+        }
+      ],
+      "features": {
+        "kicker": "what it does",
+        "heading": {
+          "lead": "Every dart",
+          "accent": "counts"
+        },
+        "items": [
+          {
+            "title": {
+              "lead": "Statistics per",
+              "accent": "game"
+            },
+            "body": "Heatmap, miss direction, checkout paths and scoring trend per game.",
+            "screen": 0
+          },
+          {
+            "title": {
+              "lead": "DartBot",
+              "accent": ""
+            },
+            "body": "An opponent with 15 levels, calibrated on real throws.",
+            "screen": 2
+          },
+          {
+            "title": {
+              "lead": "Your own",
+              "accent": "training"
+            },
+            "body": "Routines and weekly schedules you put together yourself.",
+            "screen": 3
+          },
+          {
+            "title": {
+              "lead": "Every session",
+              "accent": "back"
+            },
+            "body": "A replay of every session, dart by dart.",
+            "screen": 1
+          }
+        ],
+        "modes": {
+          "title": {
+            "lead": "18",
+            "accent": "game modes"
+          },
+          "body": "From match games to training games, solo or against guests.",
+          "tags": [
+            "501",
+            "121",
+            "Cricket",
+            "Killer",
+            "Shanghai",
+            "Bob's 27",
+            "Around the Clock",
+            "Baseball",
+            "Mickey Mouse",
+            "+9"
+          ]
+        },
+        "extra": {
+          "title": {
+            "lead": "Always at",
+            "accent": "hand"
+          },
+          "body": "Installable as an app on your phone."
+        }
+      },
+      "stack": {
+        "kicker": "stack",
+        "heading": {
+          "lead": "One codebase,",
+          "accent": "from",
+          "trail": " database to screen"
+        },
+        "paragraphs": [
+          "One TypeScript codebase from database to screen, hosted serverless so it costs next to nothing at low traffic."
+        ],
+        "layers": [
+          {
+            "name": "client",
+            "tools": "Astro · Alpine.js · PWA",
+            "role": "the screen, installable as an app"
+          },
+          {
+            "name": "edge",
+            "tools": "Cloudflare Workers",
+            "role": "API, auth and validation"
+          },
+          {
+            "name": "data",
+            "tools": "PostgreSQL on Neon · Drizzle",
+            "role": "facts, derived views"
+          },
+          {
+            "name": "quality",
+            "tools": "TypeScript · Vitest · CI",
+            "role": "from type to gate"
+          }
+        ]
+      },
+      "roadmap": {
+        "kicker": "what's next",
+        "heading": {
+          "lead": "Far from",
+          "accent": "done"
+        },
+        "paragraphs": [
+          "Dart Analytics is ongoing and built to grow to more users. This is on the roadmap."
+        ],
+        "steps": [
+          {
+            "status": "now",
+            "title": "Friends on board",
+            "body": "Guests and friends in every game, with their own statistics.",
+            "current": true
+          },
+          {
+            "status": "next",
+            "title": "Trends over time",
+            "body": "An overview of your level per week and per month.",
+            "current": false
+          },
+          {
+            "status": "later",
+            "title": "Badges and milestones",
+            "body": "Your first 180, your best leg, your favourite double.",
+            "current": false
+          },
+          {
+            "status": "someday",
+            "title": "Sharing routines",
+            "body": "Share your own training routine with a friend.",
+            "current": false
+          }
+        ]
+      },
+      "next": {
+        "kicker": "next project",
+        "title": {
+          "lead": "More projects",
+          "accent": "coming"
+        },
+        "button": "All projects"
+      }
+    }
+  }
+]

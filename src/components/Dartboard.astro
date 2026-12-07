@@ -1,0 +1,56 @@
+---
+const radius = 300;
+const centre = 320;
+const ringScales = [1, 0.62, 0.58, 0.38, 0.34, 0.1, 0.05];
+const point = (scale: number, degrees: number) => {
+  const angle = (degrees * Math.PI) / 180;
+  return {
+    x: (centre + radius * scale * Math.cos(angle)).toFixed(1),
+    y: (centre + radius * scale * Math.sin(angle)).toFixed(1),
+  };
+};
+const segments = Array.from({ length: 20 }, (_, index) => {
+  const degrees = index * 18 + 9;
+  return { from: point(0.1, degrees), to: point(1, degrees) };
+});
+const band = (inner: number, outer: number) => {
+  const startInner = point(inner, -99);
+  const endInner = point(inner, -81);
+  const startOuter = point(outer, -99);
+  const endOuter = point(outer, -81);
+  const innerRadius = (radius * inner).toFixed(1);
+  const outerRadius = (radius * outer).toFixed(1);
+  return `M${startInner.x} ${startInner.y} A${innerRadius} ${innerRadius} 0 0 1 ${endInner.x} ${endInner.y} L${endOuter.x} ${endOuter.y} A${outerRadius} ${outerRadius} 0 0 0 ${startOuter.x} ${startOuter.y}Z`;
+};
+---
+
+<svg class="dartboard" viewBox="0 0 640 640" aria-hidden="true">
+  {ringScales.map((scale) => (
+    <circle cx={centre} cy={centre} r={radius * scale} />
+  ))}
+  {segments.map(({ from, to }) => (
+    <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} />
+  ))}
+  <path class="hit" d={band(0.58, 0.62)} />
+  <path class="hit" d={band(0.95, 1)} />
+</svg>
+
+<style>
+  .dartboard {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  circle,
+  line {
+    fill: none;
+    stroke: var(--color-glass-border);
+    stroke-width: 1;
+  }
+
+  .hit {
+    fill: var(--color-accent);
+    opacity: 0.85;
+  }
+</style>
