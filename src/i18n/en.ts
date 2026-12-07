@@ -24,7 +24,8 @@ const en: UiStrings = {
   "experience.kicker": "// experience",
   "experience.headingLead": "From web shops to",
   "experience.headingAccent": "network management",
-  "experience.intro": "From design to full stack. The full overview is in my CV.",
+  "experience.intro":
+    "Three employers, one common thread: designing and building things people actually use. The full story is in my CV.",
   "experience.now": "now",
   "stack.kicker": "// stack",
   "stack.core": "full",

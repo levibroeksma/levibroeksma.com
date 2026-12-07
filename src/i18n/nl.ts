@@ -26,7 +26,8 @@ const nl = {
   "experience.kicker": "// ervaring",
   "experience.headingLead": "Van webshops tot",
   "experience.headingAccent": "netwerkbeheer",
-  "experience.intro": "Van ontwerp naar full stack. Het volledige overzicht staat in mijn cv.",
+  "experience.intro":
+    "Drie werkgevers, één rode draad: ontwerpen en bouwen wat mensen echt gebruiken. Het volledige overzicht staat in mijn cv.",
   "experience.now": "nu",
   "stack.kicker": "// stack",
   "stack.core": "full",
