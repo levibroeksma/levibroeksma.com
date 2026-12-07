@@ -4,6 +4,8 @@ import { getEntry } from "astro:content";
 import { useTranslations } from "@i18n";
 import coffee from "@assets/coffee.webp";
 import { newTabAttributes } from "@lib/externalLinks";
+import { siteKey, testSiteKey } from "@lib/turnstile";
+import { contactPath, limits } from "@worker/contact";
 import AccentText from "./AccentText.astro";
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
@@ -14,6 +16,7 @@ const translate = useTranslations(locale);
 const profile = await getEntry("profile", locale);
 if (!profile) throw new Error(`Missing profile content for ${locale}`);
 const { links } = profile.data;
+const turnstileSiteKey = import.meta.env.DEV ? testSiteKey : siteKey;
 ---
 
 <section id="contact" class="contact" aria-labelledby="contact-heading">
@@ -43,21 +46,49 @@ const { links } = profile.data;
         />
       </h2>
       <p class="intro">{translate("contact.intro")}</p>
-      <form class="form" method="post" data-contact-form>
+      <form class="form" method="post" action={contactPath} data-contact-form>
+        <input type="hidden" name="locale" value={locale} />
         <div class="row">
           <label class="field">
             <span class="label">{translate("contact.name")}</span>
-            <input class="input" name="name" type="text" autocomplete="name" required />
+            <input
+              class="input"
+              name="name"
+              type="text"
+              autocomplete="name"
+              maxlength={limits.name}
+              required
+            />
           </label>
           <label class="field">
             <span class="label">{translate("contact.email")}</span>
-            <input class="input" name="email" type="email" autocomplete="email" required />
+            <input
+              class="input"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength={limits.email}
+              required
+            />
           </label>
         </div>
         <label class="field">
           <span class="label">{translate("contact.message")}</span>
-          <textarea class="input textarea" name="message" rows="4" required></textarea>
+          <textarea
+            class="input textarea"
+            name="message"
+            rows="4"
+            maxlength={limits.message}
+            required
+          ></textarea>
         </label>
+        <div class="visually-hidden" aria-hidden="true">
+          <label>
+            {translate("contact.honeypot")}
+            <input name="website" type="text" tabindex="-1" autocomplete="off" />
+          </label>
+        </div>
+        <div class="turnstile" data-turnstile data-sitekey={turnstileSiteKey}></div>
         <Button class="submit" type="submit">
           {translate("contact.submit")}
           <Icon name="coffee-cup" />
@@ -65,12 +96,24 @@ const { links } = profile.data;
         <p class="note" role="status" data-form-status>
           {translate("contact.note")}
         </p>
-        <template data-form-status-message>
-          {translate("contact.notConnectedLead")}{" "}
+        <noscript>
+          <p class="note">
+            {translate("contact.noScriptLead")}{" "}
+            <a href={links.linkedin} {...newTabAttributes}>
+              LinkedIn<span class="visually-hidden"> ({translate("link.newTab")})</span>
+            </a>
+            {translate("contact.noScriptTrail")}
+          </p>
+        </noscript>
+        {(["sending", "verify", "sent", "invalid", "limited", "retry"] as const).map((message) => (
+          <template data-status-message={message}>{translate(`contact.${message}`)}</template>
+        ))}
+        <template data-status-message="fallback">
+          {translate("contact.failedLead")}{" "}
           <a href={links.linkedin} {...newTabAttributes}>
             LinkedIn<span class="visually-hidden"> ({translate("link.newTab")})</span>
           </a>
-          {translate("contact.notConnectedTrail")}
+          {translate("contact.failedTrail")}
         </template>
       </form>
     </div>
@@ -211,6 +254,10 @@ const { links } = profile.data;
     block-size: 7rem;
     padding-block: var(--space-3);
     resize: vertical;
+  }
+
+  .turnstile:empty {
+    display: none;
   }
 
   .form :global(.submit) {
