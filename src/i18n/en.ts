@@ -53,7 +53,7 @@ const en: UiStrings = {
   "contact.headingLead": "There is always time for",
   "contact.headingAccent": "coffee",
   "contact.intro":
-    "No vacancy needed. Tell me who you are or what you are working on, and we will plan a coffee to get to know each other.",
+    "No vacancy needed. Tell me who you are or what you're working on, and we'll plan a coffee and an introduction.",
   "contact.photoAlt": "Two blue coffee cups on a wooden table, the left one still a pencil sketch.",
   "contact.name": "name",
   "contact.email": "email",
