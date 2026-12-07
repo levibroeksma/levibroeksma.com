@@ -14,10 +14,10 @@
       "nl": "Van een casual game tot gedetailleerde dart tracking. In-depth statistiek en progressie tracking. Hier komen twee van mijn passies samen.",
       "en": "From a casual game to detailed dart tracking. In-depth statistics and progress tracking. This is where two of my passions come together."
     },
-    "cover": "../assets/projects/dart-analytics.svg",
+    "cover": "../assets/projects/dart-analytics.webp",
     "coverAlt": {
-      "nl": "Schets van een dartbord met een heatmap van worpen.",
-      "en": "Sketch of a dartboard with a heatmap of throws."
+      "nl": "Twee schermen uit Dart Analytics: het overzicht van spellen en de instellingen voor een potje 501.",
+      "en": "Two screens from Dart Analytics: the list of games and the setup for a game of 501."
     },
     "featured": true,
     "caseStudy": true
