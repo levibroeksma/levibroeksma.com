@@ -6,21 +6,21 @@
         "company": "Co-one",
         "title": "Full Stack Engineer",
         "start": "2026-08",
-        "summary": "Ik bouw mee aan Pollux, een SaaS-platform voor zakelijk netwerkbeheer."
+        "summary": "Ik bouw mee aan Pollux, een SaaS-platform waarmee bedrijven hun netwerk beheren."
       },
       {
         "company": "MAPtm",
         "title": "Full Stack Engineer",
         "start": "2021-08",
         "end": "2026-08",
-        "summary": "Tools en dashboards ontwerpen en bouwen voor de infrasector."
+        "summary": "Tools en dashboards voor de infrasector, van onderzoeksprojecten tot tooling die dagelijks wordt ingezet voor operationeel verkeersmanagement, op gemeentelijke tot landelijke schaal."
       },
       {
         "company": "CM specialist",
         "title": "Webdesigner & Frontend Developer",
         "start": "2018",
         "end": "2020",
-        "summary": "Websites en webshops ontwerpen en bouwen."
+        "summary": "Websites en webshops ontworpen en gebouwd in het eigen CMS van CM specialist."
       }
     ]
   },
@@ -31,21 +31,21 @@
         "company": "Co-one",
         "title": "Full Stack Engineer",
         "start": "2026-08",
-        "summary": "I help build Pollux, a SaaS platform for business network management."
+        "summary": "I help build Pollux, a SaaS platform that lets companies manage their networks."
       },
       {
         "company": "MAPtm",
         "title": "Full Stack Engineer",
         "start": "2021-08",
         "end": "2026-08",
-        "summary": "Designing and building tools and dashboards for the infrastructure sector."
+        "summary": "Tools and dashboards for the infrastructure sector, from research projects to tooling used every day for operational traffic management, at municipal to national scale."
       },
       {
         "company": "CM specialist",
         "title": "Web Designer & Frontend Developer",
         "start": "2018",
         "end": "2020",
-        "summary": "Designing and building websites and web shops."
+        "summary": "Designed and built websites and web shops in CM specialist's in-house CMS."
       }
     ]
   }

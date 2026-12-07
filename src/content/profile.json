@@ -8,7 +8,7 @@
       "linkedin": "https://www.linkedin.com/in/levibroeksma/",
       "github": "https://github.com/levibroeksma"
     },
-    "intro": "Ruim {years} jaar ervaring, begonnen in webdesign. Ik bouw websites en webapps van ontwerp tot database.",
+    "intro": "Ontwerper van huis uit, engineer uit overtuiging. Al ruim {years} jaar bouw ik het hele ding, van Django tot de pixel, zonder bochten af te snijden.",
     "heroTags": ["TypeScript", "Python", "PostgreSQL", "Django", "Vue & React", "Astro"]
   },
   {
@@ -20,7 +20,7 @@
       "linkedin": "https://www.linkedin.com/in/levibroeksma/",
       "github": "https://github.com/levibroeksma"
     },
-    "intro": "Over {years} years of experience, starting in web design. I build websites and web apps from design to database.",
+    "intro": "Designer by trade, engineer by conviction. For over {years} years I've built the whole thing, Django to the pixel, without cutting corners.",
     "heroTags": ["TypeScript", "Python", "PostgreSQL", "Django", "Vue & React", "Astro"]
   }
 ]

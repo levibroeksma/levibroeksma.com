@@ -13,9 +13,9 @@ test.describe("about section", () => {
     const cards = page.locator("#about ol > li");
     await expect(cards).toHaveCount(3);
     await expect(cards.locator("h3")).toHaveText([
+      "First, listen",
       "Design and code",
-      "Database to pixel",
-      "Always time for coffee",
+      "Code worth inheriting",
     ]);
     await expect(cards.first()).toHaveAttribute("data-active", "");
   });

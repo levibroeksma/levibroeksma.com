@@ -11,7 +11,12 @@ test.describe("stack section", () => {
     await page.goto("/nl/");
     const groups = page.locator("#stack .groups > li");
     await expect(groups.locator("h3")).toHaveText(["data & cloud", "backend", "frontend", "tools"]);
-    await expect(groups.first().locator("li")).toHaveText(["AWS", "MySQL", "MongoDB"]);
+    await expect(groups.first().locator("li")).toHaveText([
+      "AWS",
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+    ]);
     await expect(groups.last().locator("li")).toHaveCount(13);
   });
 

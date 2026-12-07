@@ -2,15 +2,15 @@
   {
     "id": "nl",
     "heading": {
-      "lead": "Van database",
-      "accent": "tot pixel",
+      "lead": "Een hamer maakt nog geen",
+      "accent": "timmerman",
       "trail": "."
     },
-    "intro": "Waar ik dagelijks mee bouw, van de query tot de interface en alles eromheen.",
+    "intro": "Een framework leer je in een week, begrijpen waarom iets werkt kost jaren. Dit is het gereedschap waarmee ik in die jaren heb gewerkt, het ene intensiever dan het andere.",
     "groups": [
       {
         "name": "data & cloud",
-        "tools": ["AWS", "MySQL", "MongoDB"]
+        "tools": ["AWS", "PostgreSQL", "MySQL", "MongoDB"]
       },
       {
         "name": "backend",
@@ -43,15 +43,15 @@
   {
     "id": "en",
     "heading": {
-      "lead": "From database",
-      "accent": "to pixel",
+      "lead": "Owning a hammer doesn't make you",
+      "accent": "a carpenter",
       "trail": "."
     },
-    "intro": "What I build with every day, from the query to the interface and everything around it.",
+    "intro": "You can learn a framework in a week. Understanding why things work takes years. These are the tools I've worked with in those years, some more intensively than others.",
     "groups": [
       {
         "name": "data & cloud",
-        "tools": ["AWS", "MySQL", "MongoDB"]
+        "tools": ["AWS", "PostgreSQL", "MySQL", "MongoDB"]
       },
       {
         "name": "backend",

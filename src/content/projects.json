@@ -11,106 +11,15 @@
     },
     "start": "2026-07",
     "summary": {
-      "nl": "Mijn eigen darts-app: elke pijl vastgelegd, van trainingsschema tot heatmap.",
-      "en": "My own darts app: every dart recorded, from training schedule to heatmap."
+      "nl": "Van een casual game tot gedetailleerde dart tracking. In-depth statistiek en progressie tracking. Hier komen twee van mijn passies samen.",
+      "en": "From a casual game to detailed dart tracking. In-depth statistics and progress tracking. This is where two of my passions come together."
     },
-    "cover": "../assets/projects/dart-analytics.svg",
+    "cover": "../assets/projects/dart-analytics.webp",
     "coverAlt": {
-      "nl": "Schets van een dartbord met een heatmap van worpen.",
-      "en": "Sketch of a dartboard with a heatmap of throws."
+      "nl": "Twee schermen uit Dart Analytics: het overzicht van spellen en de instellingen voor een potje 501.",
+      "en": "Two screens from Dart Analytics: the list of games and the setup for a game of 501."
     },
     "featured": true,
     "caseStudy": true
-  },
-  {
-    "id": "pollux",
-    "name": {
-      "nl": "Pollux",
-      "en": "Pollux"
-    },
-    "context": {
-      "nl": "Co-one",
-      "en": "Co-one"
-    },
-    "start": "2026-08",
-    "summary": {
-      "nl": "SaaS-platform voor zakelijk netwerkbeheer: van topologie tot apparaatbeheer.",
-      "en": "SaaS platform for business network management, from topology to device management."
-    },
-    "cover": "../assets/projects/pollux.svg",
-    "coverAlt": {
-      "nl": "Schets van een netwerkkaart met een zijbalk.",
-      "en": "Sketch of a network map with a sidebar."
-    },
-    "featured": true
-  },
-  {
-    "id": "infra-dashboards",
-    "name": {
-      "nl": "Infra-dashboards",
-      "en": "Infra dashboards"
-    },
-    "context": {
-      "nl": "MAPtm",
-      "en": "MAPtm"
-    },
-    "start": "2021-08",
-    "end": "2026-08",
-    "summary": {
-      "nl": "Tools en dashboards die projecten in de infrasector inzichtelijk maken.",
-      "en": "Tools and dashboards that give insight into infrastructure projects."
-    },
-    "cover": "../assets/projects/infra-dashboards.svg",
-    "coverAlt": {
-      "nl": "Schets van een dashboard met tegels en een staafdiagram.",
-      "en": "Sketch of a dashboard with tiles and a bar chart."
-    },
-    "featured": true
-  },
-  {
-    "id": "levibroeksma-com",
-    "name": {
-      "nl": "levibroeksma.com",
-      "en": "levibroeksma.com"
-    },
-    "context": {
-      "nl": "Eigen project",
-      "en": "Own project"
-    },
-    "start": "2026",
-    "end": "2026",
-    "summary": {
-      "nl": "Deze site: ontworpen en gebouwd met Astro, van design system tot code.",
-      "en": "This site: designed and built with Astro, from design system to code."
-    },
-    "cover": "../assets/projects/levibroeksma-com.svg",
-    "coverAlt": {
-      "nl": "Schets van de homepage van deze site.",
-      "en": "Sketch of the homepage of this site."
-    },
-    "featured": true
-  },
-  {
-    "id": "webshops",
-    "name": {
-      "nl": "Webshops",
-      "en": "Web shops"
-    },
-    "context": {
-      "nl": "CM specialist",
-      "en": "CM specialist"
-    },
-    "start": "2018",
-    "end": "2020",
-    "summary": {
-      "nl": "Websites en webshops voor mkb-klanten, ontwerp en frontend.",
-      "en": "Websites and web shops for small businesses, design and frontend."
-    },
-    "cover": "../assets/projects/webshops.svg",
-    "coverAlt": {
-      "nl": "Schets van een webshop met een raster van producten.",
-      "en": "Sketch of a web shop with a grid of products."
-    },
-    "featured": true
   }
 ]

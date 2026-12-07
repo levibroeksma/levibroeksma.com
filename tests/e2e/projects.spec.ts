@@ -4,27 +4,24 @@ test.describe("projects section", () => {
   test("lists the featured projects, newest first and highlighted", async ({ page }) => {
     await page.goto("/en/");
     const cards = page.locator("#projects .rail > li > article");
-    await expect(cards.locator("h3")).toHaveText([
-      "Pollux",
-      "Dart Analytics",
-      "levibroeksma.com",
-      "Infra dashboards",
-      "Web shops",
-    ]);
+    await expect(cards.locator("h3")).toHaveText(["Dart Analytics", /^More on the way\s*\.$/]);
     await expect(cards.first()).toHaveAttribute("data-active", "");
-    await expect(cards.first().locator(".meta")).toHaveText("Co-one · 2026 – now");
-    await expect(cards.nth(1).locator(".meta")).toHaveText("Own project · 2026 – now");
-    await expect(cards.nth(1).getByRole("link", { name: "Dart Analytics" })).toHaveAttribute(
+    await expect(cards.first().locator(".meta")).toHaveText("Own project · 2026 – now");
+    await expect(cards.first().getByRole("link", { name: "Dart Analytics" })).toHaveAttribute(
       "href",
       "/en/projects/dart-analytics/",
     );
+    await expect(cards.nth(1).locator(".meta")).toHaveText("coming soon");
     await expect(page.locator("#projects .rail")).toHaveAccessibleName("Projects");
   });
 
-  for (const viewport of [
-    { width: 1280, height: 900 },
-    { width: 390, height: 844 },
-  ]) {
+  test("hides the controls when every card fits", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/nl/");
+    await expect(page.locator("#projects [data-carousel-controls]")).toBeHidden();
+  });
+
+  for (const viewport of [{ width: 390, height: 844 }]) {
     test(`the buttons and arrow keys move one card at ${viewport.width}px`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.setViewportSize(viewport);
@@ -40,7 +37,8 @@ test.describe("projects section", () => {
 
       await expect(previous).toHaveAttribute("aria-disabled", "true");
       await next.click();
-      await expect.poll(scrollLeft).toBeCloseTo(step, 0);
+      const range = await rail.evaluate((element) => element.scrollWidth - element.clientWidth);
+      await expect.poll(scrollLeft).toBeCloseTo(Math.min(step, range), 0);
       await expect(previous).toHaveAttribute("aria-disabled", "false");
 
       await rail.focus();

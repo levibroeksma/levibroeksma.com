@@ -2,46 +2,68 @@
   {
     "id": "nl",
     "statements": [
-      { "lead": "Begonnen met pixels, gebleven voor", "accent": "de database", "trail": "." },
-      { "lead": "Van schets tot server,", "accent": "in één hand", "trail": "." },
-      { "lead": "Ontwerpen, bouwen en", "accent": "blijven verbeteren", "trail": "." }
+      {
+        "lead": "Van idee tot iets dat",
+        "accent": "écht werkt",
+        "trail": "."
+      }
     ],
-    "intro": "Ik ontwerp sinds 2016, bouw frontends sinds 2018 en werk sinds 2021 full stack. Nu maak ik websites en webapps van eerste schets tot database, met oog voor wat de gebruiker ziet en wat eronder draait.",
+    "intro": "In 2016 begon ik met webdesign, vanaf 2018 bouwde ik frontends en sinds 2021 werk ik full stack. Wat me drijft is een idee tot leven brengen: uitzoeken wat de klant echt wil, dat vertalen naar een ontwerp en bouwen tot iets dat er goed uitziet, stevig staat en onderhoudbaar blijft. Buiten werk gooi ik darts, teken ik, kook ik en sta ik op de tennisbaan.",
     "cards": [
       {
-        "title": { "lead": "Ontwerp en", "accent": "code" },
-        "body": "Ik ontwerp wat ik bouw, dus er gaat niets verloren tussen schets en scherm."
+        "title": {
+          "lead": "Eerst",
+          "accent": "luisteren"
+        },
+        "body": "Voordat er een pixel staat, wil ik weten wat je echt nodig hebt. Daar begint goede software."
       },
       {
-        "title": { "lead": "Van database", "accent": "tot pixel" },
-        "body": "Django, DRF en Chalice op AWS achter, Vue, React of Astro aan de voorkant."
+        "title": {
+          "lead": "Ontwerp en",
+          "accent": "code"
+        },
+        "body": "Ik ontwerp wat ik bouw en bouw wat ik ontwerp, dus er gaat niets verloren tussen schets en productie."
       },
       {
-        "title": { "lead": "Altijd tijd voor", "accent": "koffie" },
-        "body": "Niet op zoek, wel nieuwsgierig. Een kennismaking past er altijd tussen."
+        "title": {
+          "lead": "Code om te",
+          "accent": "erven"
+        },
+        "body": "Consistent, getest en leesbaar. Software waar de volgende engineer blij van wordt, ook als dat ikzelf ben."
       }
     ]
   },
   {
     "id": "en",
     "statements": [
-      { "lead": "Started with pixels, stayed for", "accent": "the database", "trail": "." },
-      { "lead": "From sketch to server,", "accent": "in one pair of hands", "trail": "." },
-      { "lead": "Designing, building and", "accent": "always improving", "trail": "." }
+      {
+        "lead": "From idea to something that",
+        "accent": "actually works",
+        "trail": "."
+      }
     ],
-    "intro": "I have designed since 2016, built frontends since 2018 and worked full stack since 2021. Now I make websites and web apps from first sketch to database, with an eye for what users see and what runs underneath.",
+    "intro": "I started with web design in 2016, started building frontends in 2018 and have worked full stack since 2021. What drives me is bringing an idea to life: finding out what the client really wants, turning that into a design, and building something that looks good, holds up and stays easy to maintain. Away from the screen I play darts and tennis, draw and cook.",
     "cards": [
       {
-        "title": { "lead": "Design and", "accent": "code" },
-        "body": "I design what I build, so nothing gets lost between sketch and screen."
+        "title": {
+          "lead": "First,",
+          "accent": "listen"
+        },
+        "body": "Before the first pixel, I want to know what you actually need. That's where good software starts."
       },
       {
-        "title": { "lead": "Database", "accent": "to pixel" },
-        "body": "Django, DRF and Chalice on AWS at the back, Vue, React or Astro at the front."
+        "title": {
+          "lead": "Design and",
+          "accent": "code"
+        },
+        "body": "I design what I build and build what I design, so nothing gets lost between sketch and production."
       },
       {
-        "title": { "lead": "Always time for", "accent": "coffee" },
-        "body": "Not looking, but curious. There is always time to get acquainted."
+        "title": {
+          "lead": "Code worth",
+          "accent": "inheriting"
+        },
+        "body": "Consistent, tested and readable. Software the next engineer is glad to find, even if that's me."
       }
     ]
   }

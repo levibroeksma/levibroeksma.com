@@ -77,6 +77,7 @@ export function initCarousel(root: HTMLElement): void {
     next.setAttribute("aria-disabled", String(state.atEnd));
     progress.style.setProperty("--progress", String(state.progress));
     progress.style.setProperty("--visible", String(state.visible));
+    controls.hidden = state.visible >= 1;
   };
 
   previous.addEventListener("click", () => move(-1));
@@ -94,7 +95,6 @@ export function initCarousel(root: HTMLElement): void {
   rail.addEventListener("scrollend", release);
   rail.addEventListener("scroll", update, { passive: true });
   new ResizeObserver(update).observe(rail);
-  controls.hidden = false;
   root.toggleAttribute("data-carousel-ready", true);
   update();
 }
