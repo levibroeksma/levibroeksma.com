@@ -130,7 +130,7 @@
         {
           "file": "dartbot",
           "alt": "Keuze van het DartBot-niveau, met het verwachte gemiddelde en uitgooipercentage.",
-          "focus": 40
+          "focus": 100
         },
         {
           "file": "training",
@@ -140,7 +140,7 @@
         {
           "file": "replay",
           "alt": "Replay van een scoretraining: het gemiddelde, de pijlen op het bord en beurt 1 van 10.",
-          "focus": 20
+          "focus": 30
         }
       ],
       "features": {
@@ -411,7 +411,7 @@
         {
           "file": "dartbot",
           "alt": "DartBot level picker, with the expected average and checkout rate.",
-          "focus": 40
+          "focus": 100
         },
         {
           "file": "training",
@@ -421,7 +421,7 @@
         {
           "file": "replay",
           "alt": "Replay of a score training: the average, the darts on the board and turn 1 of 10.",
-          "focus": 20
+          "focus": 30
         }
       ],
       "features": {

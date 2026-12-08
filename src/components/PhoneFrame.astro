@@ -9,35 +9,80 @@ const screenshot = caseStudyScreenshot(project, file);
 ---
 
 <figure class={classNames("phone", className)} {...attrs}>
-  <div class="screen">
-    <Image src={screenshot} alt={alt} widths={[330, 660]} sizes="14rem" />
+  <div class="device">
+    <div class="screen">
+      <Image src={screenshot} alt={alt} widths={[330, 660]} sizes="14rem" />
+    </div>
+    <span class="island" aria-hidden="true"></span>
   </div>
 </figure>
 
 <style>
   .phone {
+    container-type: inline-size;
     margin: 0;
-    aspect-ratio: 9 / 19.5;
-    padding: 0.5rem;
-    border: var(--border-hairline) solid var(--color-glass-border);
-    border-radius: 2.25rem;
-    background: linear-gradient(160deg, var(--color-card), var(--color-surface));
-    box-shadow: 0 2rem 5rem -1.5rem color-mix(in srgb, var(--color-accent) 50%, transparent);
+  }
+
+  .device {
+    position: relative;
+    padding: 3.2cqi;
+    border-radius: 16cqi;
+    background: linear-gradient(
+      145deg,
+      var(--color-device-edge),
+      var(--color-device-frame) 35% 65%,
+      var(--color-device-edge)
+    );
+    box-shadow:
+      inset 0 0 0 0.5cqi var(--color-device-edge),
+      inset 0 0 0 1.6cqi var(--color-device-bezel),
+      0 2rem 5rem -1.5rem color-mix(in srgb, var(--color-accent) 50%, transparent);
+  }
+
+  .device::before,
+  .device::after {
+    position: absolute;
+    inline-size: 1.2cqi;
+    border-radius: 0.6cqi;
+    background: var(--color-device-frame);
+    content: "";
+  }
+
+  .device::before {
+    inset-block-start: 26%;
+    inset-inline-end: -0.9cqi;
+    block-size: 16%;
+  }
+
+  .device::after {
+    inset-block-start: 22%;
+    inset-inline-start: -0.9cqi;
+    block-size: 11%;
   }
 
   .screen {
     overflow: hidden;
-    block-size: 100%;
-    border: var(--border-hairline) solid var(--color-glass-border);
-    border-radius: 1.75rem;
-    background: var(--color-surface);
+    aspect-ratio: 1320 / 2868;
+    border-radius: 13cqi;
+    background: var(--color-device-screen);
   }
 
   .screen img {
     display: block;
     inline-size: 100%;
     block-size: 100%;
-    object-fit: cover;
-    object-position: top;
+    object-fit: contain;
+    object-position: bottom;
+  }
+
+  .island {
+    position: absolute;
+    inset-block-start: 4.6cqi;
+    inset-inline-start: 50%;
+    inline-size: 29cqi;
+    block-size: 8.4cqi;
+    border-radius: var(--radius-pill);
+    background: var(--color-device-screen);
+    translate: -50% 0;
   }
 </style>
