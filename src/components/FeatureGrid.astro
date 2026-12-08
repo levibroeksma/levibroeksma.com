@@ -1,15 +1,12 @@
 ---
-import { caseStudyImage } from "@lib/caseStudyAssets";
 import AccentText from "./AccentText.astro";
 import Card from "./Card.astro";
+import PhoneFrame from "./PhoneFrame.astro";
 import type { FeatureGridProps as Props } from "./types";
 
 const { project, text, id } = Astro.props;
 const { features, screens } = text;
-const items = features.items.map((item) => {
-  const screen = screens[item.screen];
-  return { ...item, screen, Screen: screen ? caseStudyImage(project, screen.file) : undefined };
-});
+const items = features.items.map((item) => ({ ...item, screen: screens[item.screen] }));
 ---
 
 <section id={id} class="features" aria-labelledby={`${id}-heading`}>
@@ -21,11 +18,18 @@ const items = features.items.map((item) => {
     <AccentText text={features.heading} />
   </h2>
   <ul class="grid">
-    {items.map(({ title, body, screen, Screen }, index) => (
+    {items.map(({ title, body, screen }, index) => (
       <Card as="li" class="feature" active={index === 0}>
-        {Screen && screen && (
-          <div class="shot">
-            <Screen role="img" aria-label={screen.alt} preserveAspectRatio="xMidYMin slice" />
+        {screen && (
+          <div class="shot" style={`--focus: ${(screen.focus ?? 0) / 100}`}>
+            <div class="shot-fade">
+              <PhoneFrame
+                class="shot-phone"
+                project={project}
+                file={screen.file}
+                alt={screen.alt}
+              />
+            </div>
           </div>
         )}
         <h3>
@@ -107,17 +111,42 @@ const items = features.items.map((item) => {
   }
 
   .shot {
+    --phone-width: 11rem;
+    --phone-height: calc(var(--phone-width) * 2.098);
+    --window: 16rem;
+    --inset: var(--space-6);
+
+    position: relative;
     overflow: hidden;
-    block-size: 15rem;
+    block-size: var(--window);
     border: var(--border-hairline) solid var(--color-glass-border);
     border-radius: var(--radius-icon);
-    background: var(--color-surface);
+    background:
+      radial-gradient(closest-side, var(--color-glow), transparent) center / 100% 120% no-repeat,
+      var(--color-surface);
   }
 
-  .shot :global(svg) {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
+  .shot-fade {
+    position: absolute;
+    inset: 0;
+    mask-image: linear-gradient(
+      transparent,
+      var(--mask-opaque) var(--inset),
+      var(--mask-opaque) calc(100% - var(--inset)),
+      transparent
+    );
+  }
+
+  .shot :global(.shot-phone) {
+    position: absolute;
+    inset-block-start: clamp(
+      calc(var(--window) - var(--phone-height) - var(--inset)),
+      calc(var(--window) / 2 - var(--phone-height) * var(--focus)),
+      var(--inset)
+    );
+    inset-inline-start: 50%;
+    inline-size: var(--phone-width);
+    translate: -50% 0;
   }
 
   h3 {
@@ -185,7 +214,8 @@ const items = features.items.map((item) => {
     }
 
     .shot {
-      block-size: 10rem;
+      --window: 18rem;
+      --phone-width: 12rem;
     }
 
     .number {

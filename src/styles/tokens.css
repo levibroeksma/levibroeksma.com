@@ -28,6 +28,11 @@
   --color-accent: light-dark(#2658f0, #4d7cff);
   --color-accent-fill: light-dark(#2658f0, #3d6af0);
   --color-on-accent: #fff;
+  --color-dartboard: #00a6f4;
+  --color-device-frame: #2b2d33;
+  --color-device-edge: #5b5f68;
+  --color-device-bezel: #0a0a0c;
+  --color-device-screen: #000;
   --color-glass: light-dark(rgb(255 255 255 / 55%), rgb(30 52 120 / 38%));
   --color-glass-border: light-dark(rgb(38 88 240 / 22%), rgb(130 165 255 / 28%));
   --color-thread: light-dark(rgb(38 88 240 / 35%), rgb(120 155 255 / 50%));

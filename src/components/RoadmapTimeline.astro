@@ -120,9 +120,19 @@ const { roadmap, id, number } = Astro.props;
   }
 
   .step[aria-current] .dot {
+    z-index: 1;
     background: var(--color-accent);
     box-shadow: var(--glow-dot);
-    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .step[aria-current] .dot::after {
+    position: absolute;
+    inset: -0.125rem;
+    z-index: -1;
+    border-radius: 50%;
+    background: var(--color-accent);
+    content: "";
+    animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
   }
 
   .status {
@@ -149,15 +159,17 @@ const { roadmap, id, number } = Astro.props;
     line-height: 1.45;
   }
 
-  @keyframes pulse {
-    50% {
-      opacity: 0.35;
+  @keyframes ping {
+    75%,
+    100% {
+      opacity: 0;
+      scale: 2.4;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .step[aria-current] .dot {
-      animation: none;
+    .step[aria-current] .dot::after {
+      display: none;
     }
   }
 

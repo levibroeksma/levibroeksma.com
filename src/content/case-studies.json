@@ -111,20 +111,36 @@
       ],
       "screens": [
         {
-          "file": "heatmap",
-          "alt": "Statistiekscherm met een heatmap van worpen op het dartbord."
+          "file": "games",
+          "alt": "Overzicht van de spelvormen, zoals 501, 121, Cricket en Tactics, met hun labels."
         },
         {
-          "file": "play",
-          "alt": "Speelscherm van een leg tegen de DartBot, met de stand en het dartbord."
+          "file": "match",
+          "alt": "Speelscherm van een leg 501 tegen de DartBot, met de stand, het gemiddelde en het dartbord."
+        },
+        {
+          "file": "profile",
+          "alt": "Profielscherm met spelerinstellingen, zoals pijlen, gewicht en werphand, en de app-modus."
+        },
+        {
+          "file": "home",
+          "alt": "Startscherm met een heatmap van waar de pijlen de afgelopen 30 dagen landden.",
+          "focus": 100
         },
         {
           "file": "dartbot",
-          "alt": "Keuze van het DartBot-niveau, met het verwachte gemiddelde en uitgooipercentage."
+          "alt": "Keuze van het DartBot-niveau, met het verwachte gemiddelde en uitgooipercentage.",
+          "focus": 100
         },
         {
           "file": "training",
-          "alt": "Trainingsschema voor dinsdag met vier oefeningen en hun voortgang."
+          "alt": "Trainingsschema voor maandag met zes oefeningen en hun duur, klaar om te starten.",
+          "focus": 45
+        },
+        {
+          "file": "replay",
+          "alt": "Replay van een scoretraining: het gemiddelde, de pijlen op het bord en beurt 1 van 10.",
+          "focus": 30
         }
       ],
       "features": {
@@ -140,7 +156,7 @@
               "accent": "spel"
             },
             "body": "Heatmap, misrichting, uitgooipaden en scoreverloop per spel.",
-            "screen": 0
+            "screen": 3
           },
           {
             "title": {
@@ -148,7 +164,7 @@
               "accent": ""
             },
             "body": "Een tegenstander met 15 niveaus, gekalibreerd op echte worpen.",
-            "screen": 2
+            "screen": 4
           },
           {
             "title": {
@@ -156,7 +172,7 @@
               "accent": "training"
             },
             "body": "Routines en weekschema's die je zelf samenstelt.",
-            "screen": 3
+            "screen": 5
           },
           {
             "title": {
@@ -164,7 +180,7 @@
               "accent": "terug"
             },
             "body": "Een replay van elke sessie, pijl voor pijl.",
-            "screen": 1
+            "screen": 6
           }
         ],
         "modes": {
@@ -376,20 +392,36 @@
       ],
       "screens": [
         {
-          "file": "heatmap",
-          "alt": "Statistics screen with a heatmap of throws on the dartboard."
+          "file": "games",
+          "alt": "Overview of the game modes, such as 501, 121, Cricket and Tactics, with their labels."
         },
         {
-          "file": "play",
-          "alt": "Play screen of a leg against the DartBot, with the score and the dartboard."
+          "file": "match",
+          "alt": "Play screen of a leg of 501 against the DartBot, with the score, the average and the dartboard."
+        },
+        {
+          "file": "profile",
+          "alt": "Profile screen with player settings, such as darts, weight and throwing hand, and the app mode."
+        },
+        {
+          "file": "home",
+          "alt": "Home screen with a heatmap of where the darts landed in the last 30 days.",
+          "focus": 100
         },
         {
           "file": "dartbot",
-          "alt": "DartBot level picker, with the expected average and checkout rate."
+          "alt": "DartBot level picker, with the expected average and checkout rate.",
+          "focus": 100
         },
         {
           "file": "training",
-          "alt": "Training schedule for Tuesday with four exercises and their progress."
+          "alt": "Training schedule for Monday with six exercises and their duration, ready to start.",
+          "focus": 45
+        },
+        {
+          "file": "replay",
+          "alt": "Replay of a score training: the average, the darts on the board and turn 1 of 10.",
+          "focus": 30
         }
       ],
       "features": {
@@ -405,7 +437,7 @@
               "accent": "game"
             },
             "body": "Heatmap, miss direction, checkout paths and scoring trend per game.",
-            "screen": 0
+            "screen": 3
           },
           {
             "title": {
@@ -413,7 +445,7 @@
               "accent": ""
             },
             "body": "An opponent with 15 levels, calibrated on real throws.",
-            "screen": 2
+            "screen": 4
           },
           {
             "title": {
@@ -421,7 +453,7 @@
               "accent": "training"
             },
             "body": "Routines and weekly schedules you put together yourself.",
-            "screen": 3
+            "screen": 5
           },
           {
             "title": {
@@ -429,7 +461,7 @@
               "accent": "back"
             },
             "body": "A replay of every session, dart by dart.",
-            "screen": 1
+            "screen": 6
           }
         ],
         "modes": {

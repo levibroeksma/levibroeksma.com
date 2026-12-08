@@ -1,4 +1,5 @@
 ---
+import Dartboard from "./Dartboard.astro";
 import PhoneFrame from "./PhoneFrame.astro";
 import type { CaseStudyStatsProps as Props } from "./types";
 
@@ -13,6 +14,9 @@ const fan = [text.screens[0], text.screens[1], text.screens[2]].filter(
     {fan.map((screen) => (
       <PhoneFrame class="fan-phone" project={project} file={screen.file} alt={screen.alt} />
     ))}
+    <div class="fan-board">
+      <Dartboard />
+    </div>
   </div>
   <dl class="numbers">
     {text.stats.map((stat) => (
@@ -55,6 +59,16 @@ const fan = [text.screens[0], text.screens[1], text.screens[2]].filter(
     border-radius: 50%;
     background: radial-gradient(closest-side, var(--color-glow), transparent);
     content: "";
+  }
+
+  .fan-board {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    z-index: -1;
+    inline-size: 125%;
+    translate: -50% -50%;
+    pointer-events: none;
   }
 
   .fan :global(.fan-phone) {
