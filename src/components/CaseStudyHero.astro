@@ -21,7 +21,7 @@ const percent = (offset: number) => `${(50 + (offset / (2 * boardHalf)) * 100).t
 const callouts = [
   { target: target(18, 102), wide: { x: -110, y: -165 }, compact: { x: -15, y: -175 } },
   { target: target(15, 120), wide: { x: -105, y: 125 }, compact: { x: -20, y: 150 } },
-  { target: target("bull"), wide: { x: -125, y: 25 }, compact: { x: -40, y: 70 } },
+  { target: target("bull"), wide: { x: -55, y: 45 }, compact: { x: -40, y: 70 } },
   { target: target(12, 135), wide: { x: -140, y: -75 }, compact: { x: -95, y: -140 } },
 ];
 const layouts = ["wide", "compact"] as const;
@@ -66,11 +66,8 @@ const layouts = ["wide", "compact"] as const;
       >
         {callouts.map((callout) => (
           <g>
-            <line
-              x1={callout[layout].x}
-              y1={callout[layout].y}
-              x2={callout.target.x}
-              y2={callout.target.y}
+            <polyline
+              points={`${callout[layout].x},${callout[layout].y} ${callout.target.x},${callout[layout].y} ${callout.target.x},${callout.target.y}`}
             />
             <circle cx={callout.target.x} cy={callout.target.y} r="3" />
           </g>
@@ -235,9 +232,11 @@ const layouts = ["wide", "compact"] as const;
     display: none;
   }
 
-  .callouts line {
+  .callouts polyline {
+    fill: none;
     stroke: var(--color-thread);
     stroke-width: 1;
+    stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
   }
 
