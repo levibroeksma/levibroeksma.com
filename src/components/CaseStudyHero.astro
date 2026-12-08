@@ -1,5 +1,6 @@
 ---
 import { localizedPath, useTranslations } from "@i18n";
+import { classNames } from "@lib/classNames";
 import { newTabAttributes } from "@lib/externalLinks";
 import AccentText from "./AccentText.astro";
 import Button from "./Button.astro";
@@ -10,11 +11,20 @@ import type { CaseStudyHeroProps as Props } from "./types";
 const { locale, name, repository, text, storyTarget } = Astro.props;
 const translate = useTranslations(locale);
 const [status, ...tags] = text.tags;
+const boardOrder = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
+const boardSize = 440;
+const anchor = (segment: number | "bull", radius: number) => {
+  const degrees = segment === "bull" ? 0 : boardOrder.indexOf(segment) * 18;
+  const angle = (degrees * Math.PI) / 180;
+  const distance = segment === "bull" ? 0 : radius;
+  const percent = (offset: number) => `${(50 + (offset / boardSize) * 100).toFixed(2)}%`;
+  return { x: percent(distance * Math.sin(angle)), y: percent(-distance * Math.cos(angle)) };
+};
 const tagPositions = [
-  { x: "52%", y: "11rem", thread: "5rem" },
-  { x: "70%", y: "9rem", thread: "9rem" },
-  { x: "62%", y: "30rem", thread: "3rem" },
-  { x: "84%", y: "26rem", thread: "6rem" },
+  { ...anchor(18, 102), thread: "3rem", below: false },
+  { ...anchor(15, 70), thread: "3rem", below: true },
+  { ...anchor("bull", 0), thread: "2rem", below: false },
+  { ...anchor(12, 135), thread: "3rem", below: false },
 ];
 ---
 
@@ -49,24 +59,24 @@ const tagPositions = [
   </div>
   <div class="board">
     <Dartboard />
+    <ul class="tags" aria-hidden="true">
+      {text.stats.map((stat, index) => {
+        const position = tagPositions[index];
+        return (
+          <li
+            class={classNames("tag", position?.below && "tag-below")}
+            style={`--tag-x: ${position?.x}; --tag-y: ${position?.y}; --tag-thread: ${position?.thread}`}
+          >
+            <b>
+              {stat.value}
+              {stat.suffix}
+            </b>
+            <span>// {stat.label}</span>
+          </li>
+        );
+      })}
+    </ul>
   </div>
-  <ul class="tags" aria-hidden="true">
-    {text.stats.map((stat, index) => {
-      const position = tagPositions[index];
-      return (
-        <li
-          class="tag"
-          style={`--tag-x: ${position?.x}; --tag-y: ${position?.y}; --tag-thread: ${position?.thread}`}
-        >
-          <b>
-            {stat.value}
-            {stat.suffix}
-          </b>
-          <span>// {stat.label}</span>
-        </li>
-      );
-    })}
-  </ul>
 </section>
 
 <style>
@@ -205,7 +215,13 @@ const tagPositions = [
     border-radius: var(--radius-tag);
     background: var(--color-glass);
     text-align: center;
+    white-space: nowrap;
+    translate: -50% calc(-100% - var(--tag-thread));
     backdrop-filter: blur(var(--blur-glass));
+  }
+
+  .tag-below {
+    translate: -50% var(--tag-thread);
   }
 
   .tag::before {
@@ -220,7 +236,7 @@ const tagPositions = [
 
   .tag::after {
     position: absolute;
-    inset-block-start: calc(100% + var(--tag-thread));
+    inset-block-start: calc(100% + var(--tag-thread) - 0.25rem);
     inset-inline-start: calc(50% - 0.25rem);
     inline-size: 0.5rem;
     block-size: 0.5rem;
@@ -228,6 +244,14 @@ const tagPositions = [
     background: var(--color-accent);
     box-shadow: var(--glow-dot);
     content: "";
+  }
+
+  .tag-below::before {
+    inset-block: auto 100%;
+  }
+
+  .tag-below::after {
+    inset-block: auto calc(100% + var(--tag-thread) - 0.25rem);
   }
 
   .tag b {
