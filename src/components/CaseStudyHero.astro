@@ -1,6 +1,5 @@
 ---
 import { localizedPath, useTranslations } from "@i18n";
-import { classNames } from "@lib/classNames";
 import { newTabAttributes } from "@lib/externalLinks";
 import AccentText from "./AccentText.astro";
 import Button from "./Button.astro";
@@ -12,20 +11,20 @@ const { locale, name, repository, text, storyTarget } = Astro.props;
 const translate = useTranslations(locale);
 const [status, ...tags] = text.tags;
 const boardOrder = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
-const boardSize = 440;
-const anchor = (segment: number | "bull", radius: number) => {
-  const degrees = segment === "bull" ? 0 : boardOrder.indexOf(segment) * 18;
-  const angle = (degrees * Math.PI) / 180;
-  const distance = segment === "bull" ? 0 : radius;
-  const percent = (offset: number) => `${(50 + (offset / boardSize) * 100).toFixed(2)}%`;
-  return { x: percent(distance * Math.sin(angle)), y: percent(-distance * Math.cos(angle)) };
+const boardHalf = 220;
+const target = (segment: number | "bull", radius = 0) => {
+  if (segment === "bull") return { x: 0, y: 0 };
+  const angle = (boardOrder.indexOf(segment) * 18 * Math.PI) / 180;
+  return { x: radius * Math.sin(angle), y: -radius * Math.cos(angle) };
 };
-const tagPositions = [
-  { ...anchor(18, 102), thread: "3rem", below: false },
-  { ...anchor(15, 70), thread: "3rem", below: true },
-  { ...anchor("bull", 0), thread: "2rem", below: false },
-  { ...anchor(12, 135), thread: "3rem", below: false },
+const percent = (offset: number) => `${(50 + (offset / (2 * boardHalf)) * 100).toFixed(2)}%`;
+const callouts = [
+  { target: target(18, 102), wide: { x: -110, y: -165 }, compact: { x: -15, y: -175 } },
+  { target: target(15, 120), wide: { x: -105, y: 125 }, compact: { x: -20, y: 150 } },
+  { target: target("bull"), wide: { x: -125, y: 25 }, compact: { x: -40, y: 70 } },
+  { target: target(12, 135), wide: { x: -140, y: -75 }, compact: { x: -95, y: -140 } },
 ];
+const layouts = ["wide", "compact"] as const;
 ---
 
 <section class="hero" aria-labelledby="case-study-title">
@@ -59,13 +58,34 @@ const tagPositions = [
   </div>
   <div class="board">
     <Dartboard />
+    {layouts.map((layout) => (
+      <svg
+        class={`callouts callouts-${layout}`}
+        viewBox={`${-boardHalf} ${-boardHalf} ${2 * boardHalf} ${2 * boardHalf}`}
+        aria-hidden="true"
+      >
+        {callouts.map((callout) => (
+          <g>
+            <line
+              x1={callout[layout].x}
+              y1={callout[layout].y}
+              x2={callout.target.x}
+              y2={callout.target.y}
+            />
+            <circle cx={callout.target.x} cy={callout.target.y} r="3" />
+          </g>
+        ))}
+      </svg>
+    ))}
     <ul class="tags" aria-hidden="true">
       {text.stats.map((stat, index) => {
-        const position = tagPositions[index];
+        const callout = callouts[index];
+        const wide = callout?.wide ?? { x: 0, y: 0 };
+        const compact = callout?.compact ?? wide;
         return (
           <li
-            class={classNames("tag", position?.below && "tag-below")}
-            style={`--tag-x: ${position?.x}; --tag-y: ${position?.y}; --tag-thread: ${position?.thread}`}
+            class="tag"
+            style={`--tag-x: ${percent(wide.x)}; --tag-y: ${percent(wide.y)}; --tag-x-compact: ${percent(compact.x)}; --tag-y-compact: ${percent(compact.y)}`}
           >
             <b>
               {stat.value}
@@ -204,6 +224,28 @@ const tagPositions = [
     list-style: none;
   }
 
+  .callouts {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .callouts-compact {
+    display: none;
+  }
+
+  .callouts line {
+    stroke: var(--color-thread);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .callouts circle {
+    fill: var(--color-accent);
+    filter: drop-shadow(var(--glow-dot));
+  }
+
   .tag {
     position: absolute;
     inset-block-start: var(--tag-y);
@@ -216,42 +258,8 @@ const tagPositions = [
     background: var(--color-glass);
     text-align: center;
     white-space: nowrap;
-    translate: -50% calc(-100% - var(--tag-thread));
+    translate: -100% -50%;
     backdrop-filter: blur(var(--blur-glass));
-  }
-
-  .tag-below {
-    translate: -50% var(--tag-thread);
-  }
-
-  .tag::before {
-    position: absolute;
-    inset-block-start: 100%;
-    inset-inline-start: 50%;
-    inline-size: var(--border-hairline);
-    block-size: var(--tag-thread);
-    background: var(--color-thread);
-    content: "";
-  }
-
-  .tag::after {
-    position: absolute;
-    inset-block-start: calc(100% + var(--tag-thread) - 0.25rem);
-    inset-inline-start: calc(50% - 0.25rem);
-    inline-size: 0.5rem;
-    block-size: 0.5rem;
-    border-radius: 50%;
-    background: var(--color-accent);
-    box-shadow: var(--glow-dot);
-    content: "";
-  }
-
-  .tag-below::before {
-    inset-block: auto 100%;
-  }
-
-  .tag-below::after {
-    inset-block: auto calc(100% + var(--tag-thread) - 0.25rem);
   }
 
   .tag b {
@@ -280,6 +288,21 @@ const tagPositions = [
     }
   }
 
+  @media (width < 80em) {
+    .callouts-wide {
+      display: none;
+    }
+
+    .callouts-compact {
+      display: block;
+    }
+
+    .tag {
+      inset-block-start: var(--tag-y-compact);
+      inset-inline-start: var(--tag-x-compact);
+    }
+  }
+
   @media (width < 56em) {
     .hero {
       flex-direction: column;
@@ -303,7 +326,8 @@ const tagPositions = [
       translate: none;
     }
 
-    .tags {
+    .tags,
+    .callouts {
       display: none;
     }
   }
