@@ -312,22 +312,13 @@ const layouts = ["wide", "compact"] as const;
     }
 
     .board {
-      position: relative;
-      inset: auto;
-      inline-size: 130%;
-      margin: var(--space-8) -15% 0;
-      translate: none;
+      display: none;
     }
 
     .glow {
       inset-block: auto 0;
       inset-inline-end: -10rem;
       translate: none;
-    }
-
-    .tags,
-    .callouts {
-      display: none;
     }
   }
 </style>
