@@ -1,38 +1,45 @@
 ---
-const radius = 300;
-const centre = 320;
-const ringScales = [1, 0.62, 0.58, 0.38, 0.34, 0.1, 0.05];
-const point = (scale: number, degrees: number) => {
-  const angle = (degrees * Math.PI) / 180;
-  return {
-    x: (centre + radius * scale * Math.cos(angle)).toFixed(1),
-    y: (centre + radius * scale * Math.sin(angle)).toFixed(1),
-  };
+const segmentAngle = 18;
+const radii = { bull: 6.35, outerBull: 15.9, treble: 97, trebleOuter: 107, double: 162, edge: 170 };
+const point = (radius: number, degrees: number) => {
+  const angle = ((degrees - 90) * Math.PI) / 180;
+  return `${(radius * Math.cos(angle)).toFixed(3)},${(radius * Math.sin(angle)).toFixed(3)}`;
 };
+const band = (inner: number, outer: number, start: number, end: number) =>
+  `M${point(outer, start)}A${outer},${outer},0,0,1,${point(outer, end)}` +
+  `L${point(inner, end)}A${inner},${inner},0,0,0,${point(inner, start)}Z`;
 const segments = Array.from({ length: 20 }, (_, index) => {
-  const degrees = index * 18 + 9;
-  return { from: point(0.1, degrees), to: point(1, degrees) };
+  const start = index * segmentAngle - segmentAngle / 2;
+  const end = start + segmentAngle;
+  const even = index % 2 === 0;
+  return {
+    singles: [
+      band(radii.trebleOuter, radii.double, start, end),
+      band(radii.outerBull, radii.treble, start, end),
+    ],
+    rings: [
+      band(radii.treble, radii.trebleOuter, start, end),
+      band(radii.double, radii.edge, start, end),
+    ],
+    singleClass: even ? "single" : "single-tint",
+    ringClass: even ? "ring" : "ring-plain",
+  };
 });
-const band = (inner: number, outer: number) => {
-  const startInner = point(inner, -99);
-  const endInner = point(inner, -81);
-  const startOuter = point(outer, -99);
-  const endOuter = point(outer, -81);
-  const innerRadius = (radius * inner).toFixed(1);
-  const outerRadius = (radius * outer).toFixed(1);
-  return `M${startInner.x} ${startInner.y} A${innerRadius} ${innerRadius} 0 0 1 ${endInner.x} ${endInner.y} L${endOuter.x} ${endOuter.y} A${outerRadius} ${outerRadius} 0 0 0 ${startOuter.x} ${startOuter.y}Z`;
-};
 ---
 
-<svg class="dartboard" viewBox="0 0 640 640" aria-hidden="true">
-  {ringScales.map((scale) => (
-    <circle cx={centre} cy={centre} r={radius * scale} />
+<svg class="dartboard" viewBox="-220 -220 440 440" aria-hidden="true">
+  {segments.map(({ singles, rings, singleClass, ringClass }) => (
+    <g>
+      {singles.map((path) => (
+        <path class={singleClass} d={path} />
+      ))}
+      {rings.map((path) => (
+        <path class={ringClass} d={path} />
+      ))}
+    </g>
   ))}
-  {segments.map(({ from, to }) => (
-    <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} />
-  ))}
-  <path class="hit" d={band(0.58, 0.62)} />
-  <path class="hit" d={band(0.95, 1)} />
+  <circle class="ring-plain" r={radii.outerBull} />
+  <circle class="ring" r={radii.bull} />
 </svg>
 
 <style>
@@ -42,15 +49,22 @@ const band = (inner: number, outer: number) => {
     block-size: auto;
   }
 
-  circle,
-  line {
-    fill: none;
-    stroke: var(--color-glass-border);
-    stroke-width: 1;
+  .single {
+    fill: var(--color-ink);
+    fill-opacity: 0.05;
   }
 
-  .hit {
-    fill: var(--color-accent);
-    opacity: 0.85;
+  .single-tint {
+    fill: var(--color-dartboard);
+    fill-opacity: 0.35;
+  }
+
+  .ring {
+    fill: var(--color-dartboard);
+  }
+
+  .ring-plain {
+    fill: var(--color-ink);
+    fill-opacity: 0.1;
   }
 </style>

@@ -100,7 +100,15 @@ const caseStudyText = z.object({
       }),
     )
     .length(3),
-  screens: z.array(z.object({ file: z.string(), alt: z.string() })).length(4),
+  screens: z
+    .array(
+      z.object({
+        file: z.string(),
+        alt: z.string(),
+        focus: z.number().min(0).max(100).optional(),
+      }),
+    )
+    .min(3),
   features: z.object({
     kicker: z.string(),
     heading: accentPhrase,

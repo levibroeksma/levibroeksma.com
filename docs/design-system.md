@@ -43,29 +43,30 @@ Stylelint blocks `px` everywhere else. Pixel widths in this document (such as 39
 
 All colours are tokens. Values are `light / dark`.
 
-| Token                        | Light                 | Dark                   | Use                                         |
-| ---------------------------- | --------------------- | ---------------------- | ------------------------------------------- |
-| `--color-bg`                 | `#eef2f9`             | `#050a18`              | Page background, outer edges                |
-| `--color-surface`            | `#e2e9f6`             | `#081129`              | Card gradient end, glow base                |
-| `--color-ink`                | `#0b1530`             | `#eaf0ff`              | Headings and primary text                   |
-| `--color-ink-muted`          | `#4f5c7a`             | `#93a1c4`              | Body copy, inactive links, labels           |
-| `--color-accent`             | `#2658f0`             | `#4d7cff`              | Accent text, italic name, active state      |
-| `--color-accent-fill`        | `#2658f0`             | `#3d6af0`              | Solid button and icon-button fill           |
-| `--color-on-accent`          | `#fff`                | `#fff`                 | Text on `--color-accent-fill`               |
-| `--color-glass`              | white 55%             | `rgb(30 52 120)` 38%   | Glass surfaces (pills, tags)                |
-| `--color-glass-border`       | `#2658f0` 22%         | `rgb(130 165 255)` 28% | Glass outlines, outlined numbers            |
-| `--color-thread`             | `#2658f0` 35%         | `rgb(120 155 255)` 50% | Threads that tags and buttons hang on       |
-| `--color-glow`               | accent 30% in surface | accent 30% in surface  | Centre of the radial glow                   |
-| `--color-card`               | `#d6e0f2`             | `#0c1838`              | Top of a card's gradient (to surface)       |
-| `--color-card-border-active` | accent 55%            | accent 55%             | Border of the highlighted card              |
-| `--color-number`             | accent 13%            | accent 13%             | Faint cropped numbers                       |
-| `--color-number-active`      | accent 30%            | accent 30%             | Cropped number in the highlighted card      |
-| `--color-ring`               | accent 20%            | accent 20%             | Circle line shared by stacked cards         |
-| `--color-orbit-1`            | `#08728a`             | `#3fc3dc`              | Atom orbit 01 (data and cloud), cyan        |
-| `--color-orbit-2`            | accent                | accent                 | Atom orbit 02 (backend), blue               |
-| `--color-orbit-3`            | `#7140d9`             | `#a27dff`              | Atom orbit 03 (frontend), violet            |
-| `--color-orbit-4`            | `#b8358f`             | `#e07bc4`              | Atom orbit 04 (tools), pink                 |
-| `--color-ink-subtle`         | muted 75% in bg       | muted 75% in bg        | Inactive phone menu links (large text only) |
+| Token                        | Light                 | Dark                   | Use                                                                     |
+| ---------------------------- | --------------------- | ---------------------- | ----------------------------------------------------------------------- |
+| `--color-bg`                 | `#eef2f9`             | `#050a18`              | Page background, outer edges                                            |
+| `--color-surface`            | `#e2e9f6`             | `#081129`              | Card gradient end, glow base                                            |
+| `--color-ink`                | `#0b1530`             | `#eaf0ff`              | Headings and primary text                                               |
+| `--color-ink-muted`          | `#4f5c7a`             | `#93a1c4`              | Body copy, inactive links, labels                                       |
+| `--color-accent`             | `#2658f0`             | `#4d7cff`              | Accent text, italic name, active state                                  |
+| `--color-accent-fill`        | `#2658f0`             | `#3d6af0`              | Solid button and icon-button fill                                       |
+| `--color-on-accent`          | `#fff`                | `#fff`                 | Text on `--color-accent-fill`                                           |
+| `--color-dartboard`          | `#00a6f4`             | `#00a6f4`              | The Dart Analytics app's sky blue, for its board in the case study hero |
+| `--color-glass`              | white 55%             | `rgb(30 52 120)` 38%   | Glass surfaces (pills, tags)                                            |
+| `--color-glass-border`       | `#2658f0` 22%         | `rgb(130 165 255)` 28% | Glass outlines, outlined numbers                                        |
+| `--color-thread`             | `#2658f0` 35%         | `rgb(120 155 255)` 50% | Threads that tags and buttons hang on                                   |
+| `--color-glow`               | accent 30% in surface | accent 30% in surface  | Centre of the radial glow                                               |
+| `--color-card`               | `#d6e0f2`             | `#0c1838`              | Top of a card's gradient (to surface)                                   |
+| `--color-card-border-active` | accent 55%            | accent 55%             | Border of the highlighted card                                          |
+| `--color-number`             | accent 13%            | accent 13%             | Faint cropped numbers                                                   |
+| `--color-number-active`      | accent 30%            | accent 30%             | Cropped number in the highlighted card                                  |
+| `--color-ring`               | accent 20%            | accent 20%             | Circle line shared by stacked cards                                     |
+| `--color-orbit-1`            | `#08728a`             | `#3fc3dc`              | Atom orbit 01 (data and cloud), cyan                                    |
+| `--color-orbit-2`            | accent                | accent                 | Atom orbit 02 (backend), blue                                           |
+| `--color-orbit-3`            | `#7140d9`             | `#a27dff`              | Atom orbit 03 (frontend), violet                                        |
+| `--color-orbit-4`            | `#b8358f`             | `#e07bc4`              | Atom orbit 04 (tools), pink                                             |
+| `--color-ink-subtle`         | muted 75% in bg       | muted 75% in bg        | Inactive phone menu links (large text only)                             |
 
 ### Contrast (WCAG 2.2 AA)
 
@@ -302,10 +303,10 @@ Specified from the approved design. Built one by one in later PRs, each with its
 
 ### Case study page ("E · Custom")
 
-The page for one project, at `/{locale}/projects/{id}/`. Sections run in this order, with the shared header and footer around them. All copy and every screenshot and diagram are placeholders until Levi replaces them.
+The page for one project, at `/{locale}/projects/{id}/`. Sections run in this order, with the shared header and footer around them. All copy and both diagrams are placeholders until Levi replaces them. The screenshots are real.
 
 - **CaseStudyHero ("The board"):** about 46rem tall, text left (max 38rem), a large project visual on the right that bleeds about 12rem off the right edge, with a `--color-glow` behind it. Text: breadcrumb in mono (`projecten / {name}`, name in accent), the name as `<h1>` in `--font-display` at `--text-hero` with an italic accent word, a row of glass pills (status with a pulsing accent dot, context, start date), a lead paragraph (`--text-lead`, muted, max 36rem), and two Buttons: solid "Bekijk op GitHub" with the GitHub icon (opens in a new tab) and glass "Lees het verhaal" to the first chapter. Over the visual hang four glass stat tags on threads with an accent dot, like the hero's StackTags (value in `--font-display` 2rem, label in mono). Phone: the visual sits below the text at 130% width and the hanging tags are hidden.
-- **Dartboard visual (Dart Analytics):** a dartboard drawn in hairlines (`--color-glass-border`): rings, 20 segment lines, and the treble and double 20 filled in `--color-accent`. Decorative (`aria-hidden`).
+- **Dartboard visual (Dart Analytics):** the app's own backdrop board. The treble and double rings and the bull alternate between `--color-dartboard` (the app's sky blue) and `--color-ink` at 10%; the singles alternate between `--color-ink` at 5% and `--color-dartboard` at 35%, starting with the 20 at the top. Decorative (`aria-hidden`).
 - **StatsChapter:** three phone frames fanned on the left (outer ones rotated ±8° and lowered 2rem, middle one larger and in front, `--color-glow` beneath), and the four stats in a 2 × 2 grid on the right: value in `--font-display` (clamp 3.5–5.5rem, an accent suffix such as the "+" of "501+" in italic accent) and a mono label (`// spelvormen`). Phone: phones first, smaller and overlapping; stats below in two columns.
 - **PhoneFrame:** a rounded frame (2.25rem radius, 0.5rem padding, card gradient, glass border, accent shadow below) around a screenshot with a 1.75rem radius. Width set by the parent. The screenshot has alt text in both languages.
 - **Chapter:** a two-column row (text and visual, equal widths, 4rem gap) with a faint cropped number (`01`, Outfit 800 at `--text-number`, `--color-number`) behind it. Text: mono accent kicker, `<h2>` at `--text-heading` with an italic accent phrase, paragraphs, optional pull quote (display font, 2px accent bar on the left) and an optional list with ringed accent bullets. Chapters alternate sides: the visual is on the right for odd chapters and on the left for even ones. Phone: one column, text first.
@@ -315,9 +316,9 @@ The page for one project, at `/{locale}/projects/{id}/`. Sections run in this or
 - **StackLayers (05):** Chapter with four glass Cards stacked as tilted layers (`rotateX(14deg)`, each shifted 1.5rem to the right of the one above, the second highlighted): mono accent layer name, tools in `--font-display` 1.375rem and one muted line. Phone: shifts of 0.5rem, label above the tools.
 - **RoadmapTimeline (06):** text over the full width, then a horizontal 2px line with four steps. Each step: a 1rem ringed dot on the line (the current step filled, glowing and pulsing), a mono accent status (`// nu`, `// volgende`, `// later`, `// ooit`), a title in `--font-display` 1.375rem (later steps muted) and one line. The line is accent up to the current step, then `--color-ring`, fading out at the end. Phone: the line runs vertically on the left.
 - **NextProjectCard:** a full-width Card link at the end: mono kicker "// volgend project", a title with an accent word, and a glass "Alle projecten" pill with the arrow-up-right icon. Until a next project or the projects page exists, it points to the projects section on the homepage.
-- Motion: the status dot and the current roadmap step pulse; both stop under `prefers-reduced-motion`.
+- Motion: the status dot pulses. The current roadmap step is a solid accent dot with a ping: a copy of the dot that grows and fades behind it, so the line never shows through the dot. Both stop under `prefers-reduced-motion`.
 - Semantics: one `<h1>` in the hero; each chapter is a `<section>` with an `<h2>` and `aria-labelledby`; stats and facts are description lists; the roadmap is an ordered list; decorative numbers, glows and the board are `aria-hidden`.
-- Build: content comes from the `caseStudies` collection (`src/content/case-studies.json`), one entry per project with all text in `nl` and `en`. Screenshots and diagrams are SVG placeholders in `src/assets/case-studies/{id}/`, rendered inline so they follow the theme; real screenshots replace them later.
+- Build: content comes from the `caseStudies` collection (`src/content/case-studies.json`), one entry per project with all text in `nl` and `en`. Screenshots are WebP files in `src/assets/case-studies/{id}/`, rendered with the `Image` component of `astro:assets`. The first three `screens` fill the phone fan; each feature card points to a screen by index, and an optional `focus` (0–100) sets the vertical crop. Diagrams are SVG placeholders in the same folder, rendered inline so they follow the theme.
 
 ## Accessibility
 

@@ -1,15 +1,16 @@
 ---
-import { caseStudyImage } from "@lib/caseStudyAssets";
+import { Image } from "astro:assets";
+import { caseStudyScreenshot } from "@lib/caseStudyAssets";
 import { classNames } from "@lib/classNames";
 import type { PhoneFrameProps as Props } from "./types";
 
 const { project, file, alt, class: className, ...attrs } = Astro.props;
-const Screen = caseStudyImage(project, file);
+const screenshot = caseStudyScreenshot(project, file);
 ---
 
 <figure class={classNames("phone", className)} {...attrs}>
   <div class="screen">
-    <Screen role="img" aria-label={alt} />
+    <Image src={screenshot} alt={alt} widths={[330, 660]} sizes="14rem" />
   </div>
 </figure>
 
@@ -32,9 +33,11 @@ const Screen = caseStudyImage(project, file);
     background: var(--color-surface);
   }
 
-  .screen :global(svg) {
+  .screen img {
     display: block;
     inline-size: 100%;
     block-size: 100%;
+    object-fit: cover;
+    object-position: top;
   }
 </style>

@@ -1,5 +1,6 @@
 ---
-import { caseStudyImage } from "@lib/caseStudyAssets";
+import { Image } from "astro:assets";
+import { caseStudyScreenshot } from "@lib/caseStudyAssets";
 import AccentText from "./AccentText.astro";
 import Card from "./Card.astro";
 import type { FeatureGridProps as Props } from "./types";
@@ -8,7 +9,7 @@ const { project, text, id } = Astro.props;
 const { features, screens } = text;
 const items = features.items.map((item) => {
   const screen = screens[item.screen];
-  return { ...item, screen, Screen: screen ? caseStudyImage(project, screen.file) : undefined };
+  return { ...item, screen, image: screen ? caseStudyScreenshot(project, screen.file) : undefined };
 });
 ---
 
@@ -21,11 +22,17 @@ const items = features.items.map((item) => {
     <AccentText text={features.heading} />
   </h2>
   <ul class="grid">
-    {items.map(({ title, body, screen, Screen }, index) => (
+    {items.map(({ title, body, screen, image }, index) => (
       <Card as="li" class="feature" active={index === 0}>
-        {Screen && screen && (
+        {image && screen && (
           <div class="shot">
-            <Screen role="img" aria-label={screen.alt} preserveAspectRatio="xMidYMin slice" />
+            <Image
+              src={image}
+              alt={screen.alt}
+              widths={[330, 660]}
+              sizes="(width < 56em) 100vw, 18rem"
+              style={`object-position: 50% ${screen.focus ?? 0}%`}
+            />
           </div>
         )}
         <h3>
@@ -114,10 +121,11 @@ const items = features.items.map((item) => {
     background: var(--color-surface);
   }
 
-  .shot :global(svg) {
+  .shot img {
     display: block;
     inline-size: 100%;
     block-size: 100%;
+    object-fit: cover;
   }
 
   h3 {
