@@ -28,6 +28,7 @@ const segments = Array.from({ length: 20 }, (_, index) => {
 ---
 
 <svg class="dartboard" viewBox="-220 -220 440 440" aria-hidden="true">
+  <circle class="base" r={radii.edge} />
   {segments.map(({ singles, rings, singleClass, ringClass }) => (
     <g>
       {singles.map((path) => (
@@ -45,8 +46,13 @@ const segments = Array.from({ length: 20 }, (_, index) => {
 <style>
   .dartboard {
     display: block;
+    color-scheme: dark;
     inline-size: 100%;
     block-size: auto;
+  }
+
+  .base {
+    fill: var(--color-bg);
   }
 
   .single {
