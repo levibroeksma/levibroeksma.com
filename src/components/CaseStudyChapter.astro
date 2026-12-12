@@ -13,33 +13,45 @@ const {
   points,
   reverse = false,
   numberPlacement = "top",
+  layout = "split",
 } = Astro.props;
 const headingId = `${id}-heading`;
 ---
 
 <section
   id={id}
-  class={classNames("chapter", reverse && "chapter-reverse", `chapter-number-${numberPlacement}`)}
+  class={classNames(
+    "chapter",
+    reverse && "chapter-reverse",
+    layout === "stacked" && "chapter-stacked",
+    `chapter-number-${numberPlacement}`,
+  )}
   aria-labelledby={headingId}
 >
   <span class="number" aria-hidden="true">
     {String(number).padStart(2, "0")}
   </span>
   <div class="text">
-    <p class="kicker">// {kicker}</p>
-    <h2 id={headingId}>
-      <AccentText text={heading} />
-    </h2>
-    {paragraphs.map((paragraph) => (
-      <p class="body">{paragraph}</p>
-    ))}
-    {quote && <blockquote class="quote">{quote}</blockquote>}
-    {points && (
-      <ul class="points">
-        {points.map((point) => (
-          <li>{point}</li>
-        ))}
-      </ul>
+    <div class="intro">
+      <p class="kicker">// {kicker}</p>
+      <h2 id={headingId}>
+        <AccentText text={heading} />
+      </h2>
+      {paragraphs.map((paragraph) => (
+        <p class="body">{paragraph}</p>
+      ))}
+    </div>
+    {(quote || points) && (
+      <div class="details">
+        {quote && <blockquote class="quote">{quote}</blockquote>}
+        {points && (
+          <ul class="points">
+            {points.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        )}
+      </div>
     )}
   </div>
   <div class="visual">
@@ -148,6 +160,25 @@ const headingId = `${id}-heading`;
     content: "";
   }
 
+  .chapter-stacked {
+    align-items: start;
+  }
+
+  .chapter-stacked .text {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: start;
+  }
+
+  .chapter-stacked .quote {
+    margin-block-start: 0;
+  }
+
+  .chapter-stacked .visual {
+    grid-column: 1 / -1;
+  }
+
   @media (width < 56em) {
     .chapter {
       grid-template-columns: minmax(0, 1fr);
@@ -161,6 +192,14 @@ const headingId = `${id}-heading`;
 
     .chapter-reverse .text {
       order: 0;
+    }
+
+    .chapter-stacked .text {
+      display: block;
+    }
+
+    .chapter-stacked .quote {
+      margin-block-start: var(--space-8);
     }
 
     .number,

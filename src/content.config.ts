@@ -97,6 +97,24 @@ const caseStudyText = z.object({
         quote: z.string().optional(),
         points: z.array(z.string()).optional(),
         diagram: z.object({ file: z.string(), alt: z.string(), caption: z.string() }).optional(),
+        pipeline: z
+          .object({
+            steps: z
+              .array(
+                z.object({
+                  name: z.string(),
+                  detail: z.string(),
+                  label: z.string(),
+                  stored: z.boolean().optional(),
+                }),
+              )
+              .min(2),
+            replay: z.string(),
+            alt: z.string(),
+            caption: z.string(),
+            footnote: z.string(),
+          })
+          .optional(),
       }),
     )
     .length(3),

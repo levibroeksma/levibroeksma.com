@@ -256,6 +256,7 @@ export interface CaseStudyStatsProps {
  * @property points - Optional list of points.
  * @property reverse - True to put the visual on the left.
  * @property numberPlacement - `top` on the visual side, `bottom` under the text.
+ * @property layout - `split` puts text and visual side by side. `stacked` splits the text in two columns and puts the visual below it at full width.
  */
 export interface CaseStudyChapterProps {
   id: string;
@@ -267,6 +268,7 @@ export interface CaseStudyChapterProps {
   points?: string[] | undefined;
   reverse?: boolean;
   numberPlacement?: "top" | "bottom";
+  layout?: "split" | "stacked";
 }
 
 /**
@@ -285,6 +287,14 @@ export interface FactCardsProps {
 export interface CaseStudyDiagramProps {
   project: string;
   diagram: NonNullable<CaseStudyText["chapters"][number]["diagram"]>;
+}
+
+/**
+ * Props of the CaseStudyPipeline component.
+ * @property pipeline - Steps, replay label, alt text, caption and footnote.
+ */
+export interface CaseStudyPipelineProps {
+  pipeline: NonNullable<CaseStudyText["chapters"][number]["pipeline"]>;
 }
 
 /**
