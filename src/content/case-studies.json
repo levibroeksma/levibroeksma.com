@@ -80,10 +80,22 @@
             "501+ beslissingen vastgelegd, elk met de reden erbij.",
             "CI met kwaliteitspoorten op elke PR, en migraties die eerst op een wegwerpkopie van productie worden gerepeteerd."
           ],
-          "diagram": {
-            "file": "architecture",
+          "pipeline": {
+            "steps": [
+              { "name": "PWA", "detail": "Astro · Alpine", "label": "invoer" },
+              { "name": "Worker", "detail": "API · auth", "label": "edge" },
+              {
+                "name": "Feiten",
+                "detail": "elke pijl",
+                "label": "opslag in Postgres",
+                "stored": true
+              },
+              { "name": "Statistiek", "detail": "afgeleid", "label": "inzicht", "stored": true }
+            ],
+            "replay": "replay · herberekenen",
             "alt": "Schema: de app stuurt elke pijl via een Cloudflare Worker naar Postgres; statistieken worden uit die feiten afgeleid en kunnen opnieuw berekend worden.",
-            "caption": "feiten erin, statistiek eruit"
+            "caption": "feiten erin, statistiek eruit",
+            "footnote": "Cloudflare Workers · Postgres op Neon"
           }
         },
         {
@@ -361,10 +373,22 @@
             "501+ decisions recorded, each with the reason why.",
             "CI with quality gates on every PR, and migrations rehearsed on a throwaway copy of production first."
           ],
-          "diagram": {
-            "file": "architecture",
+          "pipeline": {
+            "steps": [
+              { "name": "PWA", "detail": "Astro · Alpine", "label": "input" },
+              { "name": "Worker", "detail": "API · auth", "label": "edge" },
+              {
+                "name": "Facts",
+                "detail": "every dart",
+                "label": "stored in Postgres",
+                "stored": true
+              },
+              { "name": "Statistics", "detail": "derived", "label": "insight", "stored": true }
+            ],
+            "replay": "replay · recompute",
             "alt": "Diagram: the app sends every dart through a Cloudflare Worker to Postgres; statistics are derived from those facts and can be recomputed.",
-            "caption": "facts in, statistics out"
+            "caption": "facts in, statistics out",
+            "footnote": "Cloudflare Workers · Postgres on Neon"
           }
         },
         {

@@ -1,0 +1,298 @@
+---
+import { classNames } from "@lib/classNames";
+import type { CaseStudyPipelineProps as Props } from "./types";
+
+const { pipeline } = Astro.props;
+const { steps } = pipeline;
+const firstStored = steps.findIndex((step) => step.stored);
+const storedCount = steps.filter((step) => step.stored).length;
+---
+
+<figure
+  class="pipeline"
+  style={`--steps: ${steps.length}; --stored-start: ${firstStored + 1}; --stored-count: ${storedCount}`}
+>
+  <div class="diagram">
+    <p class="visually-hidden">{pipeline.alt}</p>
+    {storedCount > 1 && (
+      <>
+        <p class="replay" aria-hidden="true">
+          {pipeline.replay}
+        </p>
+        <span class="arc" aria-hidden="true" />
+      </>
+    )}
+    <ol class={classNames("steps", firstStored >= 0 && "steps-stored")} aria-hidden="true">
+      {steps.map((step, index) => (
+        <li
+          class={classNames("step", index === firstStored && "step-active")}
+          style={`--index: ${index + 1}`}
+        >
+          <span class="node">
+            <span class="name">{step.name}</span>
+            <span class="detail">{step.detail}</span>
+          </span>
+          <span class="label">
+            {String(index + 1).padStart(2, "0")} · {step.label}
+          </span>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <figcaption>
+    <span>// {pipeline.caption}</span>
+    <span class="footnote">{pipeline.footnote}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .pipeline {
+    --pipeline-gap: var(--space-16);
+    --arrow-head: 0.5rem;
+
+    margin: 0;
+    border-block-start: var(--border-hairline) solid var(--color-glass-border);
+  }
+
+  .diagram {
+    display: grid;
+    grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+    column-gap: var(--pipeline-gap);
+    padding-block: var(--space-8) var(--space-10);
+  }
+
+  .replay {
+    grid-row: 1;
+    grid-column: var(--stored-start) / -1;
+    margin: 0 0 var(--space-4);
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-sm);
+    text-align: center;
+  }
+
+  .arc {
+    position: relative;
+    grid-row: 2;
+    grid-column: var(--stored-start) / -1;
+    justify-self: center;
+    inline-size: calc(50% + var(--pipeline-gap) / 2);
+    block-size: var(--space-12);
+    border: 2px dashed var(--color-accent);
+    border-block-end: 0;
+  }
+
+  .arc::after {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: calc(var(--arrow-head) / -2 - var(--border-hairline));
+    inline-size: var(--arrow-head);
+    block-size: var(--arrow-head);
+    background: var(--color-accent);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    content: "";
+  }
+
+  .steps {
+    display: grid;
+    grid-row: 3;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .steps-stored::before {
+    z-index: -1;
+    grid-row: 1;
+    grid-column: var(--stored-start) / span var(--stored-count);
+    margin: calc(var(--space-6) * -1);
+    margin-block-end: calc(var(--space-3) * -1);
+    border: var(--border-hairline) dashed var(--color-ring);
+    border-radius: var(--radius-card-glass);
+    background: var(--color-surface);
+    content: "";
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    grid-row: 1;
+    grid-column: var(--index);
+    gap: var(--space-3);
+    text-align: center;
+  }
+
+  .node {
+    position: relative;
+    display: grid;
+    gap: var(--space-1);
+    place-content: center;
+    min-block-size: 6.5rem;
+    padding: var(--space-4);
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: var(--radius-sheet);
+    background: var(--color-glass);
+    backdrop-filter: blur(var(--blur-glass));
+  }
+
+  .step-active .node {
+    border-color: var(--color-card-border-active);
+    box-shadow: var(--shadow-card-active);
+  }
+
+  .step:not(:last-child) .node::after {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 100%;
+    inline-size: calc(var(--pipeline-gap) - var(--arrow-head));
+    border-block-start: 2px solid var(--color-accent);
+    translate: 0 -50%;
+    content: "";
+  }
+
+  .step + .step .node::before {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 100%;
+    inline-size: var(--arrow-head);
+    block-size: var(--arrow-head);
+    background: var(--color-accent);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    translate: 0 -50%;
+    content: "";
+  }
+
+  .name {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: var(--text-title);
+    line-height: 1.1;
+  }
+
+  .detail,
+  .label,
+  figcaption {
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-sm);
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    justify-content: space-between;
+    padding-block: var(--space-4);
+    border-block-start: var(--border-hairline) solid var(--color-glass-border);
+    font-size: var(--text-mono-md);
+  }
+
+  .footnote {
+    font-size: var(--text-mono-sm);
+  }
+
+  @media (width < 56em) {
+    .diagram {
+      display: flex;
+      flex-direction: column;
+      padding-block: var(--space-6);
+    }
+
+    .arc {
+      display: none;
+    }
+
+    .steps {
+      grid-template-columns: var(--space-6) minmax(0, 1fr) var(--space-12);
+      grid-auto-rows: 4.75rem;
+      gap: var(--space-2) var(--space-4);
+    }
+
+    .steps-stored::before {
+      grid-row: var(--stored-start) / span var(--stored-count);
+      grid-column: 1 / -1;
+      margin: calc(var(--space-2) * -1);
+      margin-inline-start: calc(var(--space-3) * -1);
+    }
+
+    .steps-stored::after {
+      grid-row: var(--stored-start) / span var(--stored-count);
+      grid-column: 3;
+      align-self: center;
+      block-size: calc(50% + var(--space-2) / 2);
+      border: 2px dashed var(--color-accent);
+      border-inline-start: 0;
+      content: "";
+    }
+
+    .step {
+      grid-row: var(--index);
+      grid-column: 1 / 3;
+      grid-template-columns: subgrid;
+      gap: 0;
+      align-content: center;
+      text-align: start;
+    }
+
+    .node {
+      display: contents;
+    }
+
+    .name,
+    .detail {
+      grid-column: 2;
+    }
+
+    .name::before {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: calc(var(--space-6) / 2);
+      inline-size: var(--space-3);
+      block-size: var(--space-3);
+      border: 2px solid var(--color-accent);
+      border-radius: 50%;
+      background: var(--color-bg);
+      translate: -50% -50%;
+      content: "";
+    }
+
+    .step-active .name::before {
+      background: var(--color-accent);
+    }
+
+    .step:not(:last-child)::after {
+      position: absolute;
+      inset-block: calc(50% + var(--space-2)) calc(-50% - var(--space-1));
+      inset-inline-start: calc(var(--space-6) / 2);
+      border-inline-start: 2px solid var(--color-accent);
+      translate: calc(var(--border-hairline) * -1) 0;
+      content: "";
+    }
+
+    .step:last-child::before {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: calc(100% + var(--space-4));
+      inline-size: var(--arrow-head);
+      block-size: var(--arrow-head);
+      background: var(--color-accent);
+      clip-path: polygon(100% 0, 100% 100%, 0 50%);
+      translate: -50% -50%;
+      content: "";
+    }
+
+    .step:not(:last-child) .node::after,
+    .step + .step .node::before,
+    .label {
+      display: none;
+    }
+
+    .replay {
+      order: 1;
+      margin: var(--space-4) 0 0;
+      text-align: end;
+    }
+  }
+</style>

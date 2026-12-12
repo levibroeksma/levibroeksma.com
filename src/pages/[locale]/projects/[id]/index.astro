@@ -4,6 +4,7 @@ import { getCollection } from "astro:content";
 import CaseStudyChapter from "@components/CaseStudyChapter.astro";
 import CaseStudyDiagram from "@components/CaseStudyDiagram.astro";
 import CaseStudyHero from "@components/CaseStudyHero.astro";
+import CaseStudyPipeline from "@components/CaseStudyPipeline.astro";
 import CaseStudyStats from "@components/CaseStudyStats.astro";
 import FactCards from "@components/FactCards.astro";
 import FeatureGrid from "@components/FeatureGrid.astro";
@@ -53,8 +54,8 @@ const name = `${data.name.lead} ${data.name.accent}`;
     </CaseStudyChapter>
   )}
   {architecture && (
-    <CaseStudyChapter {...architecture} number={2} reverse>
-      {architecture.diagram && <CaseStudyDiagram project={id} diagram={architecture.diagram} />}
+    <CaseStudyChapter {...architecture} number={2} layout="stacked">
+      {architecture.pipeline && <CaseStudyPipeline pipeline={architecture.pipeline} />}
     </CaseStudyChapter>
   )}
   {ai && (
