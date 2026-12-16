@@ -25,3 +25,4 @@ Each significant decision is recorded as a short ADR. To record a new one, copy 
 | [0019](0019-acceptance-branch-and-promotion.md) | Acceptance branch, and releases by promotion to main           | Accepted                    |
 | [0020](0020-dependency-updates.md)              | Dependency updates with Renovate and a 48-hour release age     | Accepted                    |
 | [0021](0021-domain-on-cloudflare.md)            | levibroeksma.com on Cloudflare, acceptance on acc.             | Accepted                    |
+| [0022](0022-live-project-data.md)               | Live project data from GitHub at build time                    | Accepted                    |

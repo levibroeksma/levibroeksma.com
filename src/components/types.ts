@@ -2,6 +2,7 @@ import type { HTMLAttributes } from "astro/types";
 import type { CollectionEntry } from "astro:content";
 import type { Locale } from "@i18n";
 import type { ProfileLinks } from "@lib/externalLinks";
+import type { Release } from "@lib/liveData";
 import type { NavigationLink } from "@lib/navigation";
 import type { IconName } from "./icons";
 
@@ -212,6 +213,7 @@ export type CaseStudyText = CollectionEntry<"caseStudies">["data"]["nl"];
  * @property repository - URL of the source code.
  * @property text - Case study text in the page language.
  * @property storyTarget - Id of the first chapter, for the "read the story" link.
+ * @property release - Latest release of the repository, if GitHub could be reached at build time.
  */
 export interface CaseStudyHeroProps {
   locale: Locale;
@@ -219,6 +221,7 @@ export interface CaseStudyHeroProps {
   repository: string;
   text: CaseStudyText;
   storyTarget: string;
+  release?: Release | undefined;
 }
 
 /**
@@ -238,11 +241,13 @@ export interface PhoneFrameProps extends HTMLAttributes<"figure"> {
  * @property project - Case study id, for the image folder.
  * @property text - Case study text in the page language.
  * @property label - Accessible name of the section.
+ * @property liveSource - Note under the numbers when some of them are live: its text, link label, new-tab note and the repository URL.
  */
 export interface CaseStudyStatsProps {
   project: string;
   text: CaseStudyText;
   label: string;
+  liveSource?: { text: string; sourceLabel: string; newTab: string; href: string } | undefined;
 }
 
 /**

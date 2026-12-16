@@ -15,6 +15,21 @@ test.describe("projects section", () => {
     await expect(page.locator("#projects .rail")).toHaveAccessibleName("Projects");
   });
 
+  test("makes the whole card one link to the case study", async ({ page }) => {
+    await page.goto("/nl/");
+    const card = page.locator("#projects .rail > li > article").first();
+    await expect(card.getByRole("link")).toHaveCount(1);
+    await expect(card.locator(".facts li")).toHaveCount(2);
+  });
+
+  test("links the case study to the latest release notes", async ({ page }) => {
+    await page.goto("/en/projects/dart-analytics/");
+    await expect(page.getByRole("link", { name: /view the changelog/ })).toHaveAttribute(
+      "href",
+      "https://github.com/levibroeksma/dart-analytics/releases/latest",
+    );
+  });
+
   test("hides the controls when every card fits", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/nl/");

@@ -13,6 +13,8 @@ import RoadmapTimeline from "@components/RoadmapTimeline.astro";
 import StackLayers from "@components/StackLayers.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { localizedPath, locales, useTranslations, type Locale } from "@i18n";
+import { formatDay } from "@lib/dates";
+import { applyLiveNumbers, latestRelease, readLiveMetrics } from "@lib/liveData";
 
 export const getStaticPaths = (async () => {
   const caseStudies = await getCollection("caseStudies");
@@ -28,7 +30,17 @@ const { caseStudy } = Astro.props;
 const locale = Astro.params.locale as Locale;
 const translate = useTranslations(locale);
 const { id, data } = caseStudy;
-const text = data[locale];
+const release = await latestRelease(data.repository);
+const live = applyLiveNumbers(data[locale], await readLiveMetrics(data[locale], data.repository));
+const text = live.text;
+const liveSource = live.live
+  ? {
+      text: translate("caseStudy.liveSource").replace("{date}", formatDay(locale, new Date())),
+      sourceLabel: translate("caseStudy.source"),
+      newTab: translate("link.newTab"),
+      href: data.repository,
+    }
+  : undefined;
 const [problem, architecture, ai] = text.chapters;
 const name = `${data.name.lead} ${data.name.accent}`;
 ---
@@ -46,8 +58,14 @@ const name = `${data.name.lead} ${data.name.accent}`;
     repository={data.repository}
     text={text}
     storyTarget={problem?.id ?? "content"}
+    release={release}
   />
-  <CaseStudyStats project={id} text={text} label={translate("caseStudy.statsLabel")} />
+  <CaseStudyStats
+    project={id}
+    text={text}
+    label={translate("caseStudy.statsLabel")}
+    liveSource={liveSource}
+  />
   {problem && (
     <CaseStudyChapter {...problem} number={1} numberPlacement="bottom">
       <FactCards facts={text.facts} />

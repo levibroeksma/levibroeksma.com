@@ -112,6 +112,8 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Check (typecheck, lint, format, tests, build, links, end-to-end)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: pnpm check
 
       - name: Upload Playwright report
