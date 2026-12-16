@@ -21,3 +21,15 @@ export function formatRoleDate(locale: Locale, value: string): RoleDate {
     .replace(/\.$/, "");
   return { label: `${monthName} ${year}`, datetime: value, year: Number(year) };
 }
+
+/** Formats an ISO 8601 time as day, short month and year in the page language, such as `16 dec 2026`. */
+export function formatDay(locale: Locale, value: string | Date): string {
+  return new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Europe/Amsterdam",
+  })
+    .format(new Date(value))
+    .replace(".", "");
+}

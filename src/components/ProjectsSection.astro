@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import { localizedPath, useTranslations } from "@i18n";
 import { formatRoleDate } from "@lib/dates";
+import { applyLiveNumbers, latestRelease, readLiveMetrics } from "@lib/liveData";
 import AccentText from "./AccentText.astro";
 import Card from "./Card.astro";
 import Icon from "./Icon.astro";
@@ -11,8 +12,25 @@ import type { ProjectsSectionProps as Props } from "./types";
 const { locale } = Astro.props;
 const translate = useTranslations(locale);
 const entries = await getCollection("projects", (entry) => entry.data.featured);
+const caseStudies = await getCollection("caseStudies");
+const liveDetails = new Map(
+  await Promise.all(
+    caseStudies.map(async (caseStudy) => {
+      const text = caseStudy.data[locale];
+      const [release, metrics] = await Promise.all([
+        latestRelease(caseStudy.data.repository),
+        readLiveMetrics(text, caseStudy.data.repository),
+      ]);
+      const facts = applyLiveNumbers(text, metrics)
+        .text.stats.slice(0, 2)
+        .map((stat) => `${stat.value}${stat.suffix ?? ""} ${stat.label}`);
+      return [caseStudy.id, { version: release?.version, facts }] as const;
+    }),
+  ),
+);
 const projects = entries
   .map(({ id, data }) => {
+    const details = data.caseStudy ? liveDetails.get(id) : undefined;
     const start = formatRoleDate(locale, data.start).year;
     const end = data.end ? formatRoleDate(locale, data.end).year : undefined;
     const years =
@@ -30,6 +48,8 @@ const projects = entries
       cover: data.cover,
       coverAlt: data.coverAlt[locale],
       href: data.caseStudy ? localizedPath(locale, `/projects/${id}/`) : undefined,
+      version: details?.version,
+      facts: details?.facts ?? [],
     };
   })
   .sort((first, second) => second.sortKey.localeCompare(first.sortKey));
@@ -59,6 +79,12 @@ const projects = entries
               widths={[380, 760]}
               sizes="(width < 56em) 17rem, 22rem"
             />
+            {project.version && (
+              <p class="version">
+                <span class="visually-hidden">{translate("caseStudy.versionLabel")}</span>
+                {project.version}
+              </p>
+            )}
             <div class="text">
               <h3>
                 {project.href ? (
@@ -72,6 +98,13 @@ const projects = entries
               <p class="meta">{project.meta}</p>
               <p class="summary">{project.summary}</p>
             </div>
+            {project.facts.length > 0 && (
+              <ul class="facts">
+                {project.facts.map((fact) => (
+                  <li>{fact}</li>
+                ))}
+              </ul>
+            )}
           </Card>
         </li>
       ))}
@@ -266,6 +299,63 @@ const projects = entries
   .project-link:focus-visible::after {
     outline: var(--focus-ring);
     outline-offset: var(--focus-offset);
+  }
+
+  .version {
+    position: absolute;
+    inset-block-start: 1.625rem;
+    inset-inline-start: 1.625rem;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-hairline) solid var(--color-glass-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-glass);
+    color: var(--color-accent);
+    color-scheme: dark;
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-sm);
+    font-weight: var(--weight-medium);
+    line-height: 1;
+    backdrop-filter: blur(var(--blur-glass));
+  }
+
+  .version::before {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: var(--glow-dot);
+    content: "";
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .facts {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin: auto 0 0;
+    padding: var(--space-4) 0.625rem 0;
+    border-block-start: var(--border-hairline) solid var(--color-glass-border);
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+    list-style: none;
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .version::before {
+      animation: none;
+    }
   }
 
   .meta {

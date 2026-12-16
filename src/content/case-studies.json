@@ -15,7 +15,8 @@
       "stats": [
         {
           "value": "18",
-          "label": "spelvormen"
+          "label": "spelvormen",
+          "live": "gameModes"
         },
         {
           "value": "15",
@@ -196,8 +197,10 @@
           }
         ],
         "modes": {
+          "total": 18,
+          "live": "gameModes",
           "title": {
-            "lead": "18",
+            "lead": "{total}",
             "accent": "spelvormen"
           },
           "body": "Van wedstrijdspellen tot trainingsspellen, solo of tegen gasten.",
@@ -210,8 +213,7 @@
             "Bob's 27",
             "Around the Clock",
             "Baseball",
-            "Mickey Mouse",
-            "+9"
+            "Mickey Mouse"
           ]
         },
         "extra": {
@@ -309,7 +311,8 @@
       "stats": [
         {
           "value": "18",
-          "label": "game modes"
+          "label": "game modes",
+          "live": "gameModes"
         },
         {
           "value": "15",
@@ -489,8 +492,10 @@
           }
         ],
         "modes": {
+          "total": 18,
+          "live": "gameModes",
           "title": {
-            "lead": "18",
+            "lead": "{total}",
             "accent": "game modes"
           },
           "body": "From match games to training games, solo or against guests.",
@@ -503,8 +508,7 @@
             "Bob's 27",
             "Around the Clock",
             "Baseball",
-            "Mickey Mouse",
-            "+9"
+            "Mickey Mouse"
           ]
         },
         "extra": {

@@ -1,6 +1,7 @@
 ---
+import { boardRadii as radii } from "@lib/dartboard";
+
 const segmentAngle = 18;
-const radii = { bull: 6.35, outerBull: 15.9, treble: 97, trebleOuter: 107, double: 162, edge: 170 };
 const point = (radius: number, degrees: number) => {
   const angle = ((degrees - 90) * Math.PI) / 180;
   return `${(radius * Math.cos(angle)).toFixed(3)},${(radius * Math.sin(angle)).toFixed(3)}`;

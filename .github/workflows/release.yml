@@ -112,6 +112,8 @@ jobs:
 
       - name: Build
         if: steps.secrets.outputs.ready == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: pnpm build
 
       - name: Deploy the Worker

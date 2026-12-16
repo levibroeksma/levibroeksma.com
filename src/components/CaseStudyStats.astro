@@ -1,9 +1,11 @@
 ---
+import { newTabAttributes } from "@lib/externalLinks";
 import Dartboard from "./Dartboard.astro";
+import Icon from "./Icon.astro";
 import PhoneFrame from "./PhoneFrame.astro";
 import type { CaseStudyStatsProps as Props } from "./types";
 
-const { project, text, label } = Astro.props;
+const { project, text, label, liveSource } = Astro.props;
 const fan = [text.screens[0], text.screens[1], text.screens[2]].filter(
   (screen) => screen !== undefined,
 );
@@ -18,17 +20,30 @@ const fan = [text.screens[0], text.screens[1], text.screens[2]].filter(
       <Dartboard />
     </div>
   </div>
-  <dl class="numbers">
-    {text.stats.map((stat) => (
-      <div class="number">
-        <dt>// {stat.label}</dt>
-        <dd>
-          {stat.value}
-          {stat.suffix && <i>{stat.suffix}</i>}
-        </dd>
-      </div>
-    ))}
-  </dl>
+  <div class="numbers-column">
+    <dl class="numbers">
+      {text.stats.map((stat) => (
+        <div class="number">
+          <dt>// {stat.label}</dt>
+          <dd>
+            {stat.value}
+            {stat.suffix && <i>{stat.suffix}</i>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+    {liveSource && (
+      <p class="source">
+        <span class="source-dot" aria-hidden="true"></span>
+        {liveSource.text}
+        <a class="source-link" href={liveSource.href} {...newTabAttributes}>
+          {liveSource.sourceLabel}
+          <Icon name="arrow-up-right" />
+          <span class="visually-hidden">({liveSource.newTab})</span>
+        </a>
+      </p>
+    )}
+  </div>
 </section>
 
 <style>
@@ -89,6 +104,41 @@ const fan = [text.screens[0], text.screens[1], text.screens[2]].filter(
   .fan :global(.fan-phone:nth-child(3)) {
     rotate: 8deg;
     translate: 0 2rem;
+  }
+
+  .source {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin: var(--space-6) 0 0;
+    padding-block-start: var(--space-4);
+    border-block-start: var(--border-hairline) solid var(--color-glass-border);
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  .source-dot {
+    inline-size: 0.4375rem;
+    block-size: 0.4375rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: var(--glow-dot);
+  }
+
+  .source-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .source-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .numbers {

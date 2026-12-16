@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { file } from "astro/loaders";
 import { z } from "astro/zod";
+import { liveMetrics, type LiveMetricName } from "@lib/liveData";
 
 const profile = defineCollection({
   loader: file("src/content/profile.json"),
@@ -78,13 +79,22 @@ const projects = defineCollection({
     }),
 });
 
+const liveMetric = z.enum(Object.keys(liveMetrics) as [LiveMetricName, ...LiveMetricName[]]);
+
 const caseStudyText = z.object({
   tags: z.array(z.string()).min(1),
   intro: z.string(),
   repositoryLabel: z.string(),
   storyLabel: z.string(),
   stats: z
-    .array(z.object({ value: z.string(), suffix: z.string().optional(), label: z.string() }))
+    .array(
+      z.object({
+        value: z.string(),
+        suffix: z.string().optional(),
+        label: z.string(),
+        live: liveMetric.optional(),
+      }),
+    )
     .length(4),
   facts: z.array(z.object({ label: z.string(), value: z.string() })).length(4),
   chapters: z
@@ -133,7 +143,13 @@ const caseStudyText = z.object({
     items: z
       .array(z.object({ title: accentPhrase, body: z.string(), screen: z.number().int().min(0) }))
       .length(4),
-    modes: z.object({ title: accentPhrase, body: z.string(), tags: z.array(z.string()).min(1) }),
+    modes: z.object({
+      total: z.number().int().min(1),
+      live: liveMetric.optional(),
+      title: accentPhrase,
+      body: z.string(),
+      tags: z.array(z.string()).min(1),
+    }),
     extra: z.object({ title: accentPhrase, body: z.string() }),
   }),
   stack: z.object({
