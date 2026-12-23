@@ -23,12 +23,12 @@ const callouts = [
 ].map((callout, index) => {
   const stat = text.stats[index];
   const value = stat?.suffix ? Number.NaN : Number(stat?.value);
-  return { ...callout, target: boardTarget(value, callout.radius) };
+  return { ...callout, live: stat?.live, target: boardTarget(value, callout.radius) };
 });
 const layouts = ["wide", "compact"] as const;
 ---
 
-<section class="hero" aria-labelledby="case-study-title">
+<section class="hero" aria-labelledby="case-study-title" data-live-repository={repository}>
   <span class="glow" aria-hidden="true"></span>
   <div class="text">
     <p class="crumb">
@@ -40,13 +40,13 @@ const layouts = ["wide", "compact"] as const;
       <AccentText text={name} />
     </h1>
     <ul class="pills">
-      {release && (
-        <li class="pill pill-status">
-          <span class="visually-hidden">{translate("caseStudy.versionLabel")}</span>
-          {release.version}
-        </li>
-      )}
-      <li class={release ? "pill" : "pill pill-status"}>{status}</li>
+      <li class="pill pill-status" hidden={!release} data-live-release>
+        <span class="visually-hidden">{translate("caseStudy.versionLabel")}</span>
+        <span data-live-version>{release?.version}</span>
+      </li>
+      <li class={release ? "pill" : "pill pill-status"} data-live-status>
+        {status}
+      </li>
       {tags.map((tag) => (
         <li class="pill">{tag}</li>
       ))}
@@ -64,7 +64,9 @@ const layouts = ["wide", "compact"] as const;
     </div>
     <p class="release">
       <span class="release-label">{translate("caseStudy.latestRelease")}</span>
-      {release && <time datetime={release.published}>{formatDay(locale, release.published)}</time>}
+      <time datetime={release?.published} hidden={!release} data-live-release data-live-published>
+        {release && formatDay(locale, release.published)}
+      </time>
       <a class="release-link" href={changelogUrl(repository)} {...newTabAttributes}>
         {translate("caseStudy.changelog")}
         <Icon name="arrow-up-right" />
@@ -81,7 +83,12 @@ const layouts = ["wide", "compact"] as const;
         aria-hidden="true"
       >
         {callouts.map((callout) => (
-          <g>
+          <g
+            data-live-callout={callout.live}
+            data-radius={callout.radius}
+            data-x={callout[layout].x}
+            data-y={callout[layout].y}
+          >
             <polyline
               points={`${callout[layout].x},${callout[layout].y} ${callout.target.x},${callout[layout].y} ${callout.target.x},${callout.target.y}`}
             />
@@ -101,7 +108,7 @@ const layouts = ["wide", "compact"] as const;
             style={`--tag-x: ${percent(wide.x)}; --tag-y: ${percent(wide.y)}; --tag-x-compact: ${percent(compact.x)}; --tag-y-compact: ${percent(compact.y)}`}
           >
             <b>
-              {stat.value}
+              <span data-live-metric={stat.live}>{stat.value}</span>
               {stat.suffix}
             </b>
             <span>// {stat.label}</span>
@@ -252,6 +259,11 @@ const layouts = ["wide", "compact"] as const;
     text-underline-offset: 0.2em;
   }
 
+  .pill[hidden],
+  .release time[hidden] {
+    display: none;
+  }
+
   .board {
     position: absolute;
     inset-block-start: 56%;
@@ -314,7 +326,7 @@ const layouts = ["wide", "compact"] as const;
     line-height: 1;
   }
 
-  .tag span {
+  .tag > span {
     color: var(--color-ink-muted);
     font-family: var(--font-mono);
     font-size: var(--text-mono-sm);
@@ -356,6 +368,11 @@ const layouts = ["wide", "compact"] as const;
       overflow: hidden;
     }
 
+    .pill[hidden],
+    .release time[hidden] {
+      display: none;
+    }
+
     .board {
       display: none;
     }
@@ -367,3 +384,9 @@ const layouts = ["wide", "compact"] as const;
     }
   }
 </style>
+
+<script>
+  import { startLivePolling } from "@lib/livePolling";
+
+  startLivePolling();
+</script>

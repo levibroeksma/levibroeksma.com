@@ -49,7 +49,7 @@ Content lives in Astro **content collections**, with schemas defined in Zod. A w
 
 Each entry holds both languages. Short fields use `{ nl, en }` objects. Case studies are structured JSON, because their layout is made of fixed blocks (stats, chapters, features, roadmap) rather than free prose. Long-form Markdown, such as blog posts, uses one file per language (`<slug>.nl.md` and `<slug>.en.md`). The build fails if a translation is missing.
 
-Some project details are live: at build time the site reads the latest release and named metrics (such as the number of game modes) from the project's public GitHub repository, with the content value as fallback ([ADR 0022](decisions/0022-live-project-data.md)).
+Some project details are live: at build time the site reads the latest release and named metrics (such as the number of game modes) from the project's public GitHub repository, with the content value as fallback ([ADR 0022](decisions/0022-live-project-data.md)). In the browser the same data is read again on page load and every five minutes while the tab is visible ([ADR 0023](decisions/0023-live-project-data-in-the-browser.md)).
 
 ### Internationalisation
 

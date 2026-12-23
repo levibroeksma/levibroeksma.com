@@ -5,6 +5,8 @@ import {
   countGameCards,
   parseRelease,
   repositoryPath,
+  restLabel,
+  splitPlaceholder,
   type LiveCaseStudyText,
 } from "@lib/liveData";
 
@@ -90,15 +92,27 @@ describe("applyLiveNumbers", () => {
     const result = applyLiveNumbers(text, { gameModes: 32 });
     expect(result.live).toBe(true);
     expect(result.text.stats.map((stat) => stat.value)).toEqual(["32", "15"]);
-    expect(result.text.features.modes.title.lead).toBe("32");
-    expect(result.text.features.modes.tags).toEqual(["501", "121", "Cricket", "+29"]);
+    expect(result.text.features.modes.total).toBe(32);
   });
 
   it("keeps the content values without live data", () => {
     const result = applyLiveNumbers(text, {});
     expect(result.live).toBe(false);
     expect(result.text.stats.map((stat) => stat.value)).toEqual(["18", "15"]);
-    expect(result.text.features.modes.title.lead).toBe("18");
-    expect(result.text.features.modes.tags.at(-1)).toBe("+15");
+    expect(result.text.features.modes.total).toBe(18);
+  });
+});
+
+describe("restLabel", () => {
+  it("counts the modes that the tags don't name", () => {
+    expect(restLabel(33, 9)).toBe("+24");
+    expect(restLabel(9, 9)).toBe("");
+  });
+});
+
+describe("splitPlaceholder", () => {
+  it("splits a text around the placeholder", () => {
+    expect(splitPlaceholder("{total}", "total")).toEqual(["", ""]);
+    expect(splitPlaceholder("updated {date} here", "date")).toEqual(["updated ", " here"]);
   });
 });

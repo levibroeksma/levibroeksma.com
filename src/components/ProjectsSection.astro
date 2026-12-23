@@ -21,10 +21,11 @@ const liveDetails = new Map(
         latestRelease(caseStudy.data.repository),
         readLiveMetrics(text, caseStudy.data.repository),
       ]);
-      const facts = applyLiveNumbers(text, metrics)
-        .text.stats.slice(0, 2)
-        .map((stat) => `${stat.value}${stat.suffix ?? ""} ${stat.label}`);
-      return [caseStudy.id, { version: release?.version, facts }] as const;
+      const facts = applyLiveNumbers(text, metrics).text.stats.slice(0, 2);
+      return [
+        caseStudy.id,
+        { repository: caseStudy.data.repository, version: release?.version, facts },
+      ] as const;
     }),
   ),
 );
@@ -48,6 +49,7 @@ const projects = entries
       cover: data.cover,
       coverAlt: data.coverAlt[locale],
       href: data.caseStudy ? localizedPath(locale, `/projects/${id}/`) : undefined,
+      repository: details?.repository,
       version: details?.version,
       facts: details?.facts ?? [],
     };
@@ -71,7 +73,12 @@ const projects = entries
     <ul class="rail" aria-label={translate("projects.listLabel")} tabindex="0" data-carousel-rail>
       {projects.map((project, index) => (
         <li class="slide">
-          <Card as="article" class="project" active={index === 0}>
+          <Card
+            as="article"
+            class="project"
+            active={index === 0}
+            data-live-repository={project.repository}
+          >
             <Image
               class="cover"
               src={project.cover}
@@ -79,10 +86,10 @@ const projects = entries
               widths={[380, 760]}
               sizes="(width < 56em) 17rem, 22rem"
             />
-            {project.version && (
-              <p class="version">
+            {project.repository && (
+              <p class="version" hidden={!project.version} data-live-release>
                 <span class="visually-hidden">{translate("caseStudy.versionLabel")}</span>
-                {project.version}
+                <span data-live-version>{project.version}</span>
               </p>
             )}
             <div class="text">
@@ -101,7 +108,10 @@ const projects = entries
             {project.facts.length > 0 && (
               <ul class="facts">
                 {project.facts.map((fact) => (
-                  <li>{fact}</li>
+                  <li>
+                    <span data-live-metric={fact.live}>{fact.value}</span>
+                    {fact.suffix} {fact.label}
+                  </li>
                 ))}
               </ul>
             )}
@@ -153,6 +163,9 @@ const projects = entries
 
 <script>
   import { initCarousel } from "@lib/carousel";
+  import { startLivePolling } from "@lib/livePolling";
+
+  startLivePolling();
 
   for (const root of document.querySelectorAll<HTMLElement>("[data-carousel]")) {
     initCarousel(root);
@@ -322,6 +335,10 @@ const projects = entries
     backdrop-filter: blur(var(--blur-glass));
   }
 
+  .version[hidden] {
+    display: none;
+  }
+
   .version::before {
     inline-size: 0.5rem;
     block-size: 0.5rem;
@@ -353,6 +370,10 @@ const projects = entries
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .version[hidden] {
+      display: none;
+    }
+
     .version::before {
       animation: none;
     }
