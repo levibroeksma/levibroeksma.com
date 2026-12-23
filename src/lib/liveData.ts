@@ -124,8 +124,8 @@ export interface LiveCaseStudyText {
 }
 
 /**
- * Puts live numbers into a case study text. Writes `{total}` in the game modes
- * title, and adds a "+N" tag for the modes that the tags don't name.
+ * Puts live numbers into a case study text: the values of live stats and the
+ * total of the game modes card.
  * @param metrics - Live values by metric name. A missing value keeps the content value.
  * @returns The text, and `live` true if at least one live value was used.
  */
@@ -145,17 +145,21 @@ export function applyLiveNumbers<Text extends LiveCaseStudyText>(
   });
   const { modes } = text.features;
   const total = valueOf(modes.live) ?? modes.total;
-  const rest = total - modes.tags.length;
-  const resolved = {
-    ...modes,
-    total,
-    title: { ...modes.title, lead: modes.title.lead.replace("{total}", String(total)) },
-    tags: rest > 0 ? [...modes.tags, `+${rest}`] : modes.tags,
-  };
   return {
-    text: { ...text, stats, features: { ...text.features, modes: resolved } },
+    text: { ...text, stats, features: { ...text.features, modes: { ...modes, total } } },
     live,
   };
+}
+
+/** The "+N" tag for the game modes that the named tags don't show, or an empty string. */
+export function restLabel(total: number, named: number): string {
+  return total > named ? `+${total - named}` : "";
+}
+
+/** Splits a text around a placeholder such as `{total}`. */
+export function splitPlaceholder(template: string, placeholder: string): [string, string] {
+  const [before = "", after = ""] = template.split(`{${placeholder}}`);
+  return [before, after];
 }
 
 /** Reads every live metric that a case study text uses. */

@@ -33,14 +33,15 @@ const { id, data } = caseStudy;
 const release = await latestRelease(data.repository);
 const live = applyLiveNumbers(data[locale], await readLiveMetrics(data[locale], data.repository));
 const text = live.text;
-const liveSource = live.live
-  ? {
-      text: translate("caseStudy.liveSource").replace("{date}", formatDay(locale, new Date())),
-      sourceLabel: translate("caseStudy.source"),
-      newTab: translate("link.newTab"),
-      href: data.repository,
-    }
-  : undefined;
+const builtAt = new Date();
+const liveSource = {
+  live: live.live,
+  template: translate("caseStudy.liveSource"),
+  date: formatDay(locale, builtAt),
+  datetime: builtAt.toISOString(),
+  sourceLabel: translate("caseStudy.source"),
+  newTab: translate("link.newTab"),
+};
 const [problem, architecture, ai] = text.chapters;
 const name = `${data.name.lead} ${data.name.accent}`;
 ---
@@ -64,6 +65,7 @@ const name = `${data.name.lead} ${data.name.accent}`;
     project={id}
     text={text}
     label={translate("caseStudy.statsLabel")}
+    repository={data.repository}
     liveSource={liveSource}
   />
   {problem && (
@@ -81,7 +83,12 @@ const name = `${data.name.lead} ${data.name.accent}`;
       {ai.diagram && <CaseStudyDiagram project={id} diagram={ai.diagram} />}
     </CaseStudyChapter>
   )}
-  <FeatureGrid id={translate("caseStudy.featuresId")} project={id} text={text} />
+  <FeatureGrid
+    id={translate("caseStudy.featuresId")}
+    project={id}
+    repository={data.repository}
+    text={text}
+  />
   <CaseStudyChapter
     id={translate("caseStudy.stackId")}
     number={5}

@@ -1,17 +1,19 @@
 ---
 import { newTabAttributes } from "@lib/externalLinks";
+import { splitPlaceholder } from "@lib/liveData";
 import Dartboard from "./Dartboard.astro";
 import Icon from "./Icon.astro";
 import PhoneFrame from "./PhoneFrame.astro";
 import type { CaseStudyStatsProps as Props } from "./types";
 
-const { project, text, label, liveSource } = Astro.props;
+const { project, text, label, repository, liveSource } = Astro.props;
+const [sourceBefore, sourceAfter] = splitPlaceholder(liveSource.template, "date");
 const fan = [text.screens[0], text.screens[1], text.screens[2]].filter(
   (screen) => screen !== undefined,
 );
 ---
 
-<section class="stats" aria-label={label}>
+<section class="stats" aria-label={label} data-live-repository={repository}>
   <div class="fan">
     {fan.map((screen) => (
       <PhoneFrame class="fan-phone" project={project} file={screen.file} alt={screen.alt} />
@@ -26,23 +28,27 @@ const fan = [text.screens[0], text.screens[1], text.screens[2]].filter(
         <div class="number">
           <dt>// {stat.label}</dt>
           <dd>
-            {stat.value}
+            <span data-live-metric={stat.live}>{stat.value}</span>
             {stat.suffix && <i>{stat.suffix}</i>}
           </dd>
         </div>
       ))}
     </dl>
-    {liveSource && (
-      <p class="source">
-        <span class="source-dot" aria-hidden="true"></span>
-        {liveSource.text}
-        <a class="source-link" href={liveSource.href} {...newTabAttributes}>
-          {liveSource.sourceLabel}
-          <Icon name="arrow-up-right" />
-          <span class="visually-hidden">({liveSource.newTab})</span>
-        </a>
-      </p>
-    )}
+    <p class="source" hidden={!liveSource.live} data-live-source>
+      <span class="source-dot" aria-hidden="true"></span>
+      <span>
+        {sourceBefore}
+        <time datetime={liveSource.datetime} data-live-updated>
+          {liveSource.date}
+        </time>
+        {sourceAfter}
+      </span>
+      <a class="source-link" href={repository} {...newTabAttributes}>
+        {liveSource.sourceLabel}
+        <Icon name="arrow-up-right" />
+        <span class="visually-hidden">({liveSource.newTab})</span>
+      </a>
+    </p>
   </div>
 </section>
 
@@ -118,6 +124,10 @@ const fan = [text.screens[0], text.screens[1], text.screens[2]].filter(
     font-family: var(--font-mono);
     font-size: var(--text-mono-sm);
     font-weight: var(--weight-medium);
+  }
+
+  .source[hidden] {
+    display: none;
   }
 
   .source-dot {

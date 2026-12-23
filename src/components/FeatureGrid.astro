@@ -1,15 +1,24 @@
 ---
+import { restLabel, splitPlaceholder } from "@lib/liveData";
 import AccentText from "./AccentText.astro";
 import Card from "./Card.astro";
 import PhoneFrame from "./PhoneFrame.astro";
 import type { FeatureGridProps as Props } from "./types";
 
-const { project, text, id } = Astro.props;
+const { project, repository, text, id } = Astro.props;
 const { features, screens } = text;
 const items = features.items.map((item) => ({ ...item, screen: screens[item.screen] }));
+const { modes } = features;
+const [totalBefore, totalAfter] = splitPlaceholder(modes.title.lead, "total");
+const rest = restLabel(modes.total, modes.tags.length);
 ---
 
-<section id={id} class="features" aria-labelledby={`${id}-heading`}>
+<section
+  id={id}
+  class="features"
+  aria-labelledby={`${id}-heading`}
+  data-live-repository={repository}
+>
   <span class="number" aria-hidden="true">
     04
   </span>
@@ -41,14 +50,23 @@ const items = features.items.map((item) => ({ ...item, screen: screens[item.scre
     <Card as="li" class="feature feature-wide">
       <div>
         <h3>
-          <AccentText text={features.modes.title} />
+          <AccentText text={modes.title}>
+            <Fragment slot="lead">
+              {totalBefore}
+              <span data-live-metric={modes.live}>{modes.total}</span>
+              {totalAfter}
+            </Fragment>
+          </AccentText>
         </h3>
         <p>{features.modes.body}</p>
       </div>
       <ul class="tags">
-        {features.modes.tags.map((tag) => (
+        {modes.tags.map((tag) => (
           <li>{tag}</li>
         ))}
+        <li hidden={rest === ""} data-live-rest={modes.live} data-named={modes.tags.length}>
+          {rest}
+        </li>
       </ul>
     </Card>
     <Card as="li" class="feature feature-plain">
@@ -191,6 +209,10 @@ const items = features.items.map((item) => ({ ...item, screen: screens[item.scre
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .tags li[hidden] {
+    display: none;
   }
 
   .tags li {

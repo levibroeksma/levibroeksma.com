@@ -241,13 +241,22 @@ export interface PhoneFrameProps extends HTMLAttributes<"figure"> {
  * @property project - Case study id, for the image folder.
  * @property text - Case study text in the page language.
  * @property label - Accessible name of the section.
- * @property liveSource - Note under the numbers when some of them are live: its text, link label, new-tab note and the repository URL.
+ * @property repository - URL of the source code, where the live numbers come from.
+ * @property liveSource - Note under the numbers: `live` shows it at once, `template` holds `{date}` for the time of `datetime`.
  */
 export interface CaseStudyStatsProps {
   project: string;
   text: CaseStudyText;
   label: string;
-  liveSource?: { text: string; sourceLabel: string; newTab: string; href: string } | undefined;
+  repository: string;
+  liveSource: {
+    live: boolean;
+    template: string;
+    date: string;
+    datetime: string;
+    sourceLabel: string;
+    newTab: string;
+  };
 }
 
 /**
@@ -306,11 +315,13 @@ export interface CaseStudyPipelineProps {
  * Props of the FeatureGrid component.
  * @property id - Section id, for links to the section.
  * @property project - Case study id, for the image folder.
+ * @property repository - URL of the source code, where the live numbers come from.
  * @property text - Case study text in the page language.
  */
 export interface FeatureGridProps {
   id: string;
   project: string;
+  repository: string;
   text: CaseStudyText;
 }
 

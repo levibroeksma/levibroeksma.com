@@ -1,6 +1,6 @@
 # 0022. Live project data from GitHub at build time
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by [0023](0023-live-project-data-in-the-browser.md)
 - **Date:** 2026-12-16
 
 ## Context
